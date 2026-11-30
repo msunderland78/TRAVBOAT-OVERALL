@@ -31,6 +31,12 @@ simulated inputs where practical. Record tested versions, load, permissions,
 storage ownership, and supported browser paths. Choose implementation order
 according to available hardware and user priorities.
 
+For the electrical proof, start with
+[Victron's Node-RED nodes](https://github.com/victronenergy/node-red-contrib-victron)
+and their documentation/examples. Evaluate the upstream-recommended Venus OS
+Large deployment on the Cerbo GX MK3, establish the Pi integration boundary,
+and record compatible versions before adapting boat-specific flows.
+
 ## Phase 4 — alarms and controlled responses
 
 Specify alarm ownership, thresholds, hysteresis, acknowledgement, and event

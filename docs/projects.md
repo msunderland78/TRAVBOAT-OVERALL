@@ -90,6 +90,28 @@ the device's supported deployment options. The electrical scope is
 behavior for charging, source loss, undervoltage, overload, and manual override
 only after the actual installation is documented.
 
+The selected upstream starting points are the
+[Victron Energy GitHub organization](https://github.com/victronenergy) and
+[node-red-contrib-victron](https://github.com/victronenergy/node-red-contrib-victron).
+The latter supplies Victron input/output and virtual-device nodes for Node-RED.
+Use its [installation guide](https://github.com/victronenergy/node-red-contrib-victron/blob/master/docs/INSTALL.md),
+[user guide](https://github.com/victronenergy/node-red-contrib-victron/blob/master/docs/USER_GUIDE.md),
+and [example flows](https://github.com/victronenergy/node-red-contrib-victron/wiki/Example-Flows)
+as the initial implementation references.
+
+Upstream recommends Venus OS Large, which includes Node-RED and these nodes.
+Evaluate that deployment on the specified Cerbo and its firmware first. The
+manual installation path requires GX D-Bus access; a Pi-hosted runtime would
+therefore need an explicit connection and access design. This is an evaluation
+direction, not a completed installation or a final host/interface decision.
+
+Keep boat-specific flows, configuration templates, and integration code in the
+independent `VICTRON-NODE-RED` Gitea repository once its URL is supplied. The
+registry's upstream URLs identify references/dependencies; `repository_url`
+remains reserved for that boat-specific repository. Record tested GX firmware,
+Node-RED and node-package versions, and retain upstream license notices when
+reusing code. Review example flows against the actual equipment and circuit map.
+
 Start with telemetry and simulated responses. Each control rule must identify
 its sole controller, prerequisites, timeout behavior, and measured feedback.
 Store flow source separately from credentials and runtime context. Initial

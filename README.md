@@ -36,6 +36,12 @@ commands will have separate responsibilities and access controls.
 The intended navigation name is recorded as **qtVlm**, while the existing folder
 spelling is preserved.
 
+The Victron/Node-RED project will start with the
+[Victron Energy GitHub organization](https://github.com/victronenergy), especially
+[node-red-contrib-victron](https://github.com/victronenergy/node-red-contrib-victron).
+See the [electrical project scope](docs/projects.md#electrical--projectsvictron-node-red)
+for upstream documentation and the initial evaluation approach.
+
 ## Repository boundaries
 
 This repository owns the Pi/Ubuntu setup, network design, shared Compose and
