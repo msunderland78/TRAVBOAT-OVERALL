@@ -26,10 +26,15 @@ permissions restricted to the owner. Ignored local storage directories exist.
 The owner requires AI work to be visibly attributed to CODEX. New Codex work
 must use `scripts/commit-ai.sh`, setting both author and committer to
 `CODEX <noreply@openai.com>` and adding an AI trailer. Normal human Git settings
-remain intact. Ten earlier AI commits used the owner's identity; their hashes
-are recorded in the [AI attribution audit](operations/ai-attribution.md).
-Their published metadata has not been rewritten. Pushes still authenticate as
-the owner through Gitea; GitHub mirror execution has not been inspected here.
+remain intact. With explicit owner approval, the ten earlier AI commits were
+corrected to CODEX, and the next commit was recreated with its updated parent.
+The [AI attribution audit](operations/ai-attribution.md) records the completed
+repair and old/new commit mapping. All original file trees and dates, plus the
+original human test commit, were preserved. Gitea and the GitHub mirror were
+verified at correction checkpoint `3c98293229d14a46c6de3245d138f69308ec56ea`.
+A verified pre-repair bundle remains in ignored `backups/`. Existing clones
+with the old history need realignment; do not merge that history back into main.
+Pushes still authenticate as the owner through Gitea.
 
 ## Decisions to carry forward
 
