@@ -1,7 +1,8 @@
 # System architecture
 
 Status: proposed architecture, except for the repository boundaries accepted in
-[ADR 0001](decisions/0001-repository-boundaries.md).
+[ADR 0001](decisions/0001-repository-boundaries.md) and Cerbo Node-RED runtime
+placement accepted in [ADR 0002](decisions/0002-cerbo-node-red-runtime.md).
 
 ## Target and ownership
 
@@ -16,6 +17,10 @@ shell, and system operations. Applications own their acquisition/decoding,
 domain logic, storage migrations, and application-specific tests. A shared
 service must have one named owner even when several applications consume it.
 
+Electrical Node-RED flows will execute on the Cerbo GX MK3 using Venus OS Large.
+The Pi hosts the shared portal and integration services. Their communication
+interface and failure behavior still need specification.
+
 ## Proposed flow
 
 ```mermaid
@@ -24,7 +29,7 @@ flowchart LR
   entry --> portal[Portal and browser APIs]
   portal --> docs[Documents and maintenance]
   nmea[NMEA 2000 / ESP32 adapter] --> exchange[Shared telemetry interfaces]
-  victron[Cerbo GX MK3 / Node-RED integration] --> exchange
+  victron[Node-RED on Cerbo GX MK3] --> exchange
   sdr[SDR / AIS decoders] --> exchange
   exchange --> portal
   exchange --> nav[Navigation integration]

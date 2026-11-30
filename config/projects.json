@@ -30,6 +30,7 @@
       "name": "Raymarine Quantum radar",
       "path": "PROJECTS/RAYMARINE-RADAR",
       "repository_url": null,
+      "upstream_repository_url": "https://github.com/sailingexodus/exodus-radar",
       "proposed_portal_route": "/radar/",
       "status": "planned"
     },
@@ -46,6 +47,7 @@
       "name": "Victron and Node-RED electrical systems",
       "path": "PROJECTS/VICTRON-NODE-RED",
       "repository_url": null,
+      "planned_runtime_host": "Victron Cerbo GX MK3",
       "upstream_organization_url": "https://github.com/victronenergy",
       "upstream_repository_url": "https://github.com/victronenergy/node-red-contrib-victron",
       "proposed_portal_route": "/electrical/",

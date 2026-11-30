@@ -11,7 +11,7 @@ schemas, and service endpoints remain to be chosen.
 | Position, heading, speed, instrument and autopilot state | NMEA 2000 adapter | Navigation, instruments, alarms, radar alignment where supported |
 | Decoded AIS targets | Radio/AIS or a configured NMEA source | Navigation, portal, alarm policies |
 | Radar state and visualization | Radar | Radar page and possible chart overlay |
-| Electrical measurements and circuit state | Victron/Node-RED | Portal, history, electrical policy engine |
+| Electrical measurements and circuit state | Victron / Node-RED on Cerbo GX MK3 | Portal, history, electrical policy engine |
 | Alarm transitions | The configured domain alarm owner | Shared alarm view, audit log, explicitly configured response policy |
 | Authorized command and outcome | Owning domain controller | Requesting client, audit log, state updates |
 
@@ -19,6 +19,11 @@ Choose one authoritative source or an explicit priority policy when the same
 measurement arrives from several sources. Preserve provenance. Avoid forwarding
 loops, duplicated AIS targets, conflicting alarm rules, and two controllers
 issuing commands to the same circuit.
+
+Electrical automation runs on the Cerbo GX MK3. The Pi integrates its telemetry,
+alarms, and authorized command interface into the portal. Define communication
+loss behavior and local control ownership as part of that boundary. See
+[ADR 0002](decisions/0002-cerbo-node-red-runtime.md).
 
 ## Interface expectations
 

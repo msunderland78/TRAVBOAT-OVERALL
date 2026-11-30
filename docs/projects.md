@@ -54,14 +54,27 @@ multicast behavior, and any MFD dependency. The intended Pi attachment is a VLAN
 subinterface; do not guess its ID or address. Evaluate decoding and rendering
 separately from transport.
 
-The upstream OpenCPN radar project and its Raymarine installation guide provide
-starting points, including Quantum-specific information. A native plugin does
-not establish that a browser implementation exists for this installation. See
-[radar_pi](https://github.com/opencpn-radar-pi/radar_pi) and the
-[Raymarine installation guide](https://opencpn-manuals.github.io/main/radar/0.1/Hardware-installation-%28Raymarine%29.html).
+The selected starting point is
+[sailingexodus/exodus-radar](https://github.com/sailingexodus/exodus-radar).
+Its browser version uses mayara's spoke stream and radar controls, with Signal K
+for boat data. The native display also has a direct Quantum decoder; upstream
+reports testing that decoder on Quantum 2, with Quantum 1 untested. Verify the
+boat's exact model and browser path separately. The upstream web service has no
+login, so integrate it behind the project's authenticated access boundary.
+
+Adapt upstream network/service assumptions to Ubuntu Server and the Pi's 802.1Q
+subinterface. Define Signal K ownership, portal proxy paths, and alarm/control
+ownership before importing flows or services. Review the
+[upstream license](https://github.com/sailingexodus/exodus-radar/blob/master/LICENSE)
+when selecting code to reuse. Keep boat-specific changes in the independent
+radar repository; its Gitea URL remains to be supplied.
+
+[radar_pi](https://github.com/opencpn-radar-pi/radar_pi) and its
+[Raymarine installation guide](https://opencpn-manuals.github.io/main/radar/0.1/Hardware-installation-%28Raymarine%29.html)
+remain supporting references.
 
 Initial proof: validate the actual VLAN/multicast path, capture permitted sample
-traffic into ignored local storage, and demonstrate a candidate rendering path.
+traffic into ignored local storage, and demonstrate the Exodus browser path.
 Document bandwidth, heading/position dependencies, control ownership, and loss of
 signal behavior before integrating the portal.
 
@@ -81,11 +94,11 @@ status or AIS stream, with measured Pi load and bounded recordings.
 
 ## Electrical — `PROJECTS/VICTRON-NODE-RED`
 
-The boat's specified GX device is a **Victron Cerbo GX MK3**. Record its firmware,
-connected Victron equipment, existing Node-RED flows, communications, sensors,
-DC buses, AC sources, relays/contactors, and interlocks. Node-RED's runtime host
-and the Cerbo-to-Pi integration interface remain to be selected after verifying
-the device's supported deployment options. The electrical scope is
+The boat's specified GX device and electrical Node-RED runtime host is a
+**Victron Cerbo GX MK3**. The Pi owns the shared portal and cross-project
+integration; the Cerbo-to-Pi interface remains to be selected. Record the GX
+firmware, connected Victron equipment, existing Node-RED flows, communications,
+sensors, DC buses, AC sources, relays/contactors, and interlocks. The electrical scope is
 **12, 24, and 48 V DC**, plus **120/240 V AC**. Record circuit-specific
 behavior for charging, source loss, undervoltage, overload, and manual override
 only after the actual installation is documented.
@@ -99,11 +112,13 @@ Use its [installation guide](https://github.com/victronenergy/node-red-contrib-v
 and [example flows](https://github.com/victronenergy/node-red-contrib-victron/wiki/Example-Flows)
 as the initial implementation references.
 
-Upstream recommends Venus OS Large, which includes Node-RED and these nodes.
-Evaluate that deployment on the specified Cerbo and its firmware first. The
-manual installation path requires GX D-Bus access; a Pi-hosted runtime would
-therefore need an explicit connection and access design. This is an evaluation
-direction, not a completed installation or a final host/interface decision.
+Use the Cerbo's Node-RED environment through Venus OS Large. Victron documents
+Node-RED as a Large-image feature in its
+[GX configuration guide](https://www.victronenergy.com/media/pg/Cerbo_GX/en/configuration.html).
+Confirm firmware/image settings during commissioning and define telemetry,
+command permissions, and connection-loss behavior at the Cerbo-to-Pi boundary.
+The runtime decision is recorded in
+[ADR 0002](decisions/0002-cerbo-node-red-runtime.md); deployment remains future work.
 
 Keep boat-specific flows, configuration templates, and integration code in the
 independent `VICTRON-NODE-RED` Gitea repository once its URL is supplied. The

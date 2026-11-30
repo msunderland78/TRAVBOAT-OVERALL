@@ -33,9 +33,13 @@ according to available hardware and user priorities.
 
 For the electrical proof, start with
 [Victron's Node-RED nodes](https://github.com/victronenergy/node-red-contrib-victron)
-and their documentation/examples. Evaluate the upstream-recommended Venus OS
-Large deployment on the Cerbo GX MK3, establish the Pi integration boundary,
-and record compatible versions before adapting boat-specific flows.
+and their documentation/examples. Configure Node-RED on the Cerbo GX MK3 with
+Venus OS Large, establish the Pi integration boundary, and record compatible
+versions before adapting boat-specific flows.
+
+For radar, start with
+[Exodus Radar](https://github.com/sailingexodus/exodus-radar) and prove its browser
+path on the Pi with the boat's VLAN, equipment, and authenticated portal access.
 
 ## Phase 4 — alarms and controlled responses
 
@@ -63,9 +67,9 @@ only after the core system's capacity and document retrieval are established.
 | Documents | Initial source set, privacy, storage volume, OCR/search needs, maintenance workflow. |
 | NMEA 2000 | ESP32/transceiver hardware, source inventory, required signals, and permitted transmission. |
 | Navigation | Confirm qtVlm evaluation scope, chart licenses, input adapters, and browser presentation expectations. |
-| Radar | Exact Quantum model/firmware, MFD relationship, and proposed web display implementation. |
+| Radar | Exact Quantum model/firmware, MFD relationship, Exodus Radar/mayara compatibility, Signal K integration, VLAN adaptation, and portal access. |
 | SDR | Receiver/antenna inventory, simultaneous modes, AIS priority, and recording retention. |
-| Electrical | Cerbo GX MK3 firmware, connected Victron equipment, Node-RED runtime host, Pi integration interface, circuit map, existing flows, and control rules for 12, 24, and 48 V DC and 120/240 V AC. |
+| Electrical | Cerbo GX MK3 firmware/image settings, connected Victron equipment, Pi integration interface, circuit map, existing flows, and control rules for 12, 24, and 48 V DC and 120/240 V AC. |
 | Portal | Users/roles, preferred visual style, TV browser/device, units, themes, and WAN control permissions. |
 | Integration | Shared marine data model, transport, historical storage, alarm ownership, and retention. |
 | Availability | Which functions must survive a Pi, browser, network, or power failure and for how long. |

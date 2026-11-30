@@ -29,9 +29,9 @@ commands will have separate responsibilities and access controls.
 | Documents and knowledge | `DOCUMENT-REPO` | Searchable manuals, datasheets, boat notes and diagrams; evaluate maintenance records and later local AI retrieval. |
 | NMEA 2000 and ESP32 | `NMEA2000-ESP32` | Acquire and normalize CAN/NMEA 2000 data, including GPS, autopilot state, and sensors; supply alarms and separately governed relay actions. |
 | Navigation | `OpenCPN-qtVLm` | Evaluate OpenCPN and qtVlm, chart availability, incoming boat data, and options for presenting navigation in the portal. |
-| Raymarine radar | `RAYMARINE-RADAR` | Integrate Quantum Ethernet multicast through an 802.1Q VLAN interface and investigate browser radar presentation. |
+| Raymarine radar | `RAYMARINE-RADAR` | Integrate Quantum Ethernet multicast through an 802.1Q VLAN interface, starting with Exodus Radar's browser interface. |
 | Software-defined radio | `SD-RADIO-AIS` | VHF, AIS, NOAA weather, aviation voice, FM/AM, amateur radio, weather satellites, and diagnostic spectrum scanning. |
-| Victron and Node-RED | `VICTRON-NODE-RED` | Victron Cerbo GX MK3 integration, electrical telemetry, and explicit control policies for 12, 24, and 48 V DC circuits and 120/240 V AC circuits. |
+| Victron and Node-RED | `VICTRON-NODE-RED` | Node-RED running on the Victron Cerbo GX MK3, electrical telemetry, and explicit control policies for 12, 24, and 48 V DC circuits and 120/240 V AC circuits. |
 
 The intended navigation name is recorded as **qtVlm**, while the existing folder
 spelling is preserved.
@@ -41,6 +41,11 @@ The Victron/Node-RED project will start with the
 [node-red-contrib-victron](https://github.com/victronenergy/node-red-contrib-victron).
 See the [electrical project scope](docs/projects.md#electrical--projectsvictron-node-red)
 for upstream documentation and the initial evaluation approach.
+
+Electrical Node-RED flows will run on the Cerbo GX MK3 using Venus OS Large;
+the Pi will provide the shared portal and cross-project integration. The radar
+project will start with
+[sailingexodus/exodus-radar](https://github.com/sailingexodus/exodus-radar).
 
 ## Repository boundaries
 
