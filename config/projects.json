@@ -1,0 +1,53 @@
+{
+  "registry_version": 1,
+  "projects": [
+    {
+      "id": "documents",
+      "name": "Documents and knowledge",
+      "path": "PROJECTS/DOCUMENT-REPO",
+      "repository_url": null,
+      "proposed_portal_route": "/documents/",
+      "status": "planned"
+    },
+    {
+      "id": "nmea2000",
+      "name": "NMEA 2000 and ESP32",
+      "path": "PROJECTS/NMEA2000-ESP32",
+      "repository_url": null,
+      "proposed_portal_route": "/instruments/",
+      "status": "planned"
+    },
+    {
+      "id": "navigation",
+      "name": "OpenCPN and qtVlm evaluation",
+      "path": "PROJECTS/OpenCPN-qtVLm",
+      "repository_url": null,
+      "proposed_portal_route": "/navigation/",
+      "status": "planned"
+    },
+    {
+      "id": "radar",
+      "name": "Raymarine Quantum radar",
+      "path": "PROJECTS/RAYMARINE-RADAR",
+      "repository_url": null,
+      "proposed_portal_route": "/radar/",
+      "status": "planned"
+    },
+    {
+      "id": "radio",
+      "name": "Software-defined radio and AIS",
+      "path": "PROJECTS/SD-RADIO-AIS",
+      "repository_url": null,
+      "proposed_portal_route": "/radio/",
+      "status": "planned"
+    },
+    {
+      "id": "electrical",
+      "name": "Victron and Node-RED electrical systems",
+      "path": "PROJECTS/VICTRON-NODE-RED",
+      "repository_url": null,
+      "proposed_portal_route": "/electrical/",
+      "status": "planned"
+    }
+  ]
+}

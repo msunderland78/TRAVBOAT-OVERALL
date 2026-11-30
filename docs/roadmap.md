@@ -1,0 +1,67 @@
+# Roadmap and open decisions
+
+## Phase 0 — workspace foundation
+
+- [x] Define parent/application repository boundaries and credential exclusions.
+- [x] Preserve the six existing application directories and create a registry.
+- [x] Add project instructions, architecture, integration, and operations outlines.
+- [x] Add local bootstrap, validation, and explicit synchronization helpers.
+- [ ] Register the six independent Gitea repository URLs as they are supplied.
+- [ ] Initialize each application's own repository and baseline when its work begins.
+
+## Phase 1 — inventory and host baseline
+
+Confirm the Ubuntu release, Pi storage/cooling/power, network topology, and attached
+hardware. Establish reproducible host setup, working CA trust, remote management,
+timekeeping, storage layout, backup and restore, and an ARM64-compatible service
+baseline. Exit with a documented, repeatable Pi installation and restore exercise.
+
+## Phase 2 — one complete read-only path
+
+Select the first telemetry adapter and shared interface. Build a small portal
+view with snapshot/stream updates, source timestamps, and disconnected/stale
+states. Add authentication and verify offline use plus PC, phone/tablet, and TV
+navigation. Exit with measured resource use and no live output controls.
+
+## Phase 3 — independent application proofs
+
+Build document search, navigation comparison, radar presentation, SDR/AIS, and
+electrical monitoring as independently testable integrations. Use recorded or
+simulated inputs where practical. Record tested versions, load, permissions,
+storage ownership, and supported browser paths. Choose implementation order
+according to available hardware and user priorities.
+
+## Phase 4 — alarms and controlled responses
+
+Specify alarm ownership, thresholds, hysteresis, acknowledgement, and event
+history. Simulate commands and failures, then introduce individually specified
+physical responses with interlocks, manual override, and recovery behavior.
+Validate one circuit or device at a time against the actual installation.
+
+## Phase 5 — whole-boat operation
+
+Exercise concurrent workloads, bounded storage, cold boot, power interruption,
+network partitions, stale data, rollback, backup restoration, and WAN access.
+Freeze a tested release manifest spanning all repositories. Evaluate local AI
+only after the core system's capacity and document retrieval are established.
+
+## Questions to resolve as details arrive
+
+| Topic | Needed detail |
+| --- | --- |
+| Ubuntu | Exact 26.x release, image, kernel, and update policy; 26.04 LTS is a candidate, not yet selected. |
+| Pi | Boot/data storage, cooling, power protection, attached interfaces, and physical recovery access. |
+| Git | Child repository URLs, branch preferences, and project licensing. |
+| Network | Physical NIC names, switch trunk, VLAN IDs, subnets, DNS, multicast behavior, and WAN access method. |
+| Certificates | Issuing CA and trust distribution for the Pi, containers, and client browsers. |
+| Documents | Initial source set, privacy, storage volume, OCR/search needs, maintenance workflow. |
+| NMEA 2000 | ESP32/transceiver hardware, source inventory, required signals, and permitted transmission. |
+| Navigation | Confirm qtVlm evaluation scope, chart licenses, input adapters, and browser presentation expectations. |
+| Radar | Exact Quantum model/firmware, MFD relationship, and proposed web display implementation. |
+| SDR | Receiver/antenna inventory, simultaneous modes, AIS priority, and recording retention. |
+| Electrical | Confirm the repeated third DC voltage; circuit map, Victron/GX hardware, existing flows, and control rules. |
+| Portal | Users/roles, preferred visual style, TV browser/device, units, themes, and WAN control permissions. |
+| Integration | Shared marine data model, transport, historical storage, alarm ownership, and retention. |
+| Availability | Which functions must survive a Pi, browser, network, or power failure and for how long. |
+
+Unresolved entries are deliberate placeholders, not implicit configuration.

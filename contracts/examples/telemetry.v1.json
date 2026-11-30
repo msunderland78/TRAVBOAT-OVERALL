@@ -1,0 +1,21 @@
+{
+  "schema_version": "1-draft",
+  "type": "telemetry",
+  "source": {
+    "project_id": "nmea2000",
+    "adapter_id": "simulated-adapter-01",
+    "device_id": "simulated-depth-sensor-01"
+  },
+  "observed_at": "2026-11-29T12:00:00.000Z",
+  "received_at": "2026-11-29T12:00:00.020Z",
+  "clock_source": "adapter",
+  "quality": "simulated",
+  "measurements": [
+    {
+      "name": "depth_below_transducer",
+      "equipment_id": "example-depth-transducer",
+      "value": 4.2,
+      "unit": "m"
+    }
+  ]
+}

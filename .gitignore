@@ -1,0 +1,46 @@
+# Each application has its own Git repository. Never vendor it into this one.
+/PROJECTS/
+
+# Local credentials and environment files, including GLOBAL.env.
+*.[Ee][Nn][Vv]
+*.[Ee][Nn][Vv].*
+.[Ee][Nn][Vv]
+.[Ee][Nn][Vv].*
+!*.env.example
+!*.env.template
+!.env.example
+!.env.template
+
+# Private runtime state, credentials, certificates, recordings, and backups.
+/local/
+/secrets/
+/certs/
+/data/
+/logs/
+/backups/
+/tmp/
+*.key
+*.pem
+*.p12
+*.pfx
+*.keystore
+
+# Local tools and generated artifacts.
+.DS_Store
+._*
+.idea/
+.vscode/
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+coverage/
+dist/
+build/
+*.log
+*.swp
+*.swo
+*~

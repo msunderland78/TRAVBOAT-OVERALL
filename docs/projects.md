@@ -1,0 +1,97 @@
+# Initial application scopes
+
+All six applications are planned. Existing workspace directories are retained;
+their individual repository URLs, implementation stacks, and hardware inventory
+are not yet specified.
+
+## Documents — `PROJECTS/DOCUMENT-REPO`
+
+Catalog manuals, datasheets, notes, diagrams, equipment identifiers, document
+versions, and page-level references. Evaluate full-text search/OCR, annotations,
+maintenance history, and backup/export. Keep original source documents separate
+from rebuildable indexes. Private documents and licensed manuals should not be
+committed by default, especially given the GitHub mirror.
+
+Possible later AI retrieval should cite the original document and page, preserve
+access restrictions, and treat retrieved text as data. Select a repository/search
+tool before adding an AI dependency. Initial proof: find an equipment manual and
+open a relevant page through the portal while offline.
+
+## Instruments — `PROJECTS/NMEA2000-ESP32`
+
+Inventory the NMEA 2000 backbone, ESP32 board(s), CAN transceiver/isolation,
+firmware, connectivity, available signals, and device identities. Establish
+passive acquisition and timestamps first. Compare compatible existing adapters
+and marine data models before inventing a bridge.
+
+Document conversion/forwarding behavior for navigation consumers and prevent
+data loops. Autopilot observation and autopilot commands are different features.
+Alarms and relay outputs require per-rule/circuit definitions. Initial proof:
+replay or observe a few signals, show freshness, and detect a disconnected source
+without transmitting control messages.
+
+## Navigation — `PROJECTS/OpenCPN-qtVLm`
+
+Compare OpenCPN and qtVlm for the actual ARM64/Ubuntu host, chart sources and
+licenses, data inputs, native graphics requirements, route exchange, and browser
+presentation. Preserve the existing directory name. Do not assume a desktop
+application is directly embeddable as HTML or that a server OS supplies a GUI.
+
+OpenCPN identifies itself as open source. Meltemus describes qtVlm desktop and
+Raspberry versions as free; that alone does not establish open-source licensing.
+Record qtVlm's applicable license and redistribution terms before packaging.
+See [OpenCPN's project](https://github.com/OpenCPN/OpenCPN) and
+[Meltemus product terms](https://www.meltemus.com/index.php/en/meltemus-licences).
+
+Initial proof: feed the same recorded position/AIS data to each candidate and
+document chart/display behavior, supported inputs, CPU/RAM cost, and an achievable
+browser access method. This scaffold does not choose a winner.
+
+## Radar — `PROJECTS/RAYMARINE-RADAR`
+
+Identify the exact Quantum model, firmware, Ethernet topology, addressing,
+multicast behavior, and any MFD dependency. The intended Pi attachment is a VLAN
+subinterface; do not guess its ID or address. Evaluate decoding and rendering
+separately from transport.
+
+The upstream OpenCPN radar project and its Raymarine installation guide provide
+starting points, including Quantum-specific information. A native plugin does
+not establish that a browser implementation exists for this installation. See
+[radar_pi](https://github.com/opencpn-radar-pi/radar_pi) and the
+[Raymarine installation guide](https://opencpn-manuals.github.io/main/radar/0.1/Hardware-installation-%28Raymarine%29.html).
+
+Initial proof: validate the actual VLAN/multicast path, capture permitted sample
+traffic into ignored local storage, and demonstrate a candidate rendering path.
+Document bandwidth, heading/position dependencies, control ownership, and loss of
+signal behavior before integrating the portal.
+
+## Radio — `PROJECTS/SD-RADIO-AIS`
+
+Inventory receivers, frequency ranges, antennas, filters, gain control, USB
+bandwidth, and decoder support. Requested modes include marine VHF, AIS, NOAA
+weather, aviation voice, AM/FM broadcast, amateur radio, weather satellite
+reception, and diagnostic scans. Hardware and demodulator coverage are not yet
+established; do not promise every mode on one receiver at once.
+
+Define receiver scheduling and priority, particularly whether scanning can
+interrupt AIS reception. Separate decoded messages, audio, spectrum displays,
+and large IQ recordings. Default scope is reception; transmission is not part of
+the initial plan. Initial proof: one receiver/decoder feeding a browser-visible
+status or AIS stream, with measured Pi load and bounded recordings.
+
+## Electrical — `PROJECTS/VICTRON-NODE-RED`
+
+Inventory Victron/GX equipment, existing Node-RED flows, communications, sensors,
+DC buses, AC sources, relays/contactors, and interlocks. Confirm the stated
+`12, 24, and 24 V DC` list; 120/240 V AC is also in scope. Record circuit-specific
+behavior for charging, source loss, undervoltage, overload, and manual override
+only after the actual installation is documented.
+
+Start with telemetry and simulated responses. Each control rule must identify
+its sole controller, prerequisites, timeout behavior, and measured feedback.
+Store flow source separately from credentials and runtime context. Initial
+proof: display a small electrical overview and simulate an alarm/response without
+energizing real outputs.
+
+Upstream references were checked on 2026-11-29; they are research starting points,
+not compatibility certification for the boat's hardware.

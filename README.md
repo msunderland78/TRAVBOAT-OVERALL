@@ -1,0 +1,121 @@
+# TRAVBOAT — overall boat systems project
+
+The integration and operations home for a connected boat built around a
+**Raspberry Pi 5 with 16 GB RAM**, **Ubuntu Server 26.x**, and a shared browser
+interface. Docker Compose and NGINX are the intended deployment and web entry
+point, subject to validation on the actual Pi.
+
+**Status: initial project scaffold.** This repository currently contains project
+guidance, architecture proposals, integration conventions, and development
+helpers. It does not yet install software, run services, display live boat data,
+or control hardware.
+
+Gitea repository:
+<https://gitea.sundesign.local:3500/sundema/TRAVBOAT-OVERALL.git>
+
+Gitea is authoritative and manages its own GitHub mirror. The local workspace
+name `TRAVCTY-BOAT` can differ from the repository name.
+
+## What we are building
+
+A modern, responsive onboard portal for PCs, tablets, phones, and TV browsers,
+including a Fire TV/Firestick browser. It should support rapidly changing data,
+touch and remote-control navigation, local operation without internet, and
+authenticated access across the WAN when available. Telemetry, alarms, and
+commands will have separate responsibilities and access controls.
+
+| Application | Existing directory under `PROJECTS/` | Responsibility |
+| --- | --- | --- |
+| Documents and knowledge | `DOCUMENT-REPO` | Searchable manuals, datasheets, boat notes and diagrams; evaluate maintenance records and later local AI retrieval. |
+| NMEA 2000 and ESP32 | `NMEA2000-ESP32` | Acquire and normalize CAN/NMEA 2000 data, including GPS, autopilot state, and sensors; supply alarms and separately governed relay actions. |
+| Navigation | `OpenCPN-qtVLm` | Evaluate OpenCPN and qtVlm, chart availability, incoming boat data, and options for presenting navigation in the portal. |
+| Raymarine radar | `RAYMARINE-RADAR` | Integrate Quantum Ethernet multicast through an 802.1Q VLAN interface and investigate browser radar presentation. |
+| Software-defined radio | `SD-RADIO-AIS` | VHF, AIS, NOAA weather, aviation voice, FM/AM, amateur radio, weather satellites, and diagnostic spectrum scanning. |
+| Victron and Node-RED | `VICTRON-NODE-RED` | Electrical telemetry and explicit control policies for the boat's DC circuits and 120/240 V AC circuits. |
+
+The DC brief currently says **12, 24, and 24 V**. The third voltage remains
+unconfirmed; this scaffold does not assume it means 48 V. The intended navigation
+name is recorded as **qtVlm**, while the existing folder spelling is preserved.
+
+## Repository boundaries
+
+This repository owns the Pi/Ubuntu setup, network design, shared Compose and
+NGINX integration, portal shell, common contracts, and operating procedures.
+Application code and application-specific configuration belong to independent
+Gitea repositories inside `PROJECTS/`.
+
+**The entire `PROJECTS/` tree and `GLOBAL.env` are ignored by the parent Git
+repository.** Child repositories are not submodules. Their URLs have not been
+provided, so the registry leaves them unset. Cloning this parent will not clone
+the six applications; `make bootstrap` recreates their empty directories.
+
+## Layout
+
+```text
+AGENTS.md                     Instructions for future work in this repository
+GLOBAL.env.example            Safe template; GLOBAL.env stays local
+config/projects.json          Application registry and proposed portal routes
+contracts/                    Draft shared data conventions and examples
+docs/
+  architecture.md             System boundaries and proposed data flow
+  integration.md              Cross-project communication and ownership
+  projects.md                 Initial scope for all six applications
+  roadmap.md                  Work sequence and unresolved decisions
+  decisions/                  Accepted architecture decisions and a template
+  operations/                 Git/secrets, Pi commissioning, backup/restore
+infra/
+  compose/                    Future shared service orchestration
+  nginx/                      Future web entry point and proxy configuration
+  ubuntu/                     Future host provisioning and service integration
+  network/                    Future VLAN, multicast, and access configuration
+web/                          Future shared browser portal
+scripts/                      Local bootstrap, validation, and Git sync helpers
+templates/project/            Starting files for new independent applications
+PROJECTS/                     Independent repositories; ignored by this repo
+local/ secrets/ certs/         Local configuration and credentials; ignored
+data/ logs/ backups/ tmp/      Local runtime storage; ignored
+```
+
+## Getting started
+
+Git and Python 3.9+ are sufficient for the scaffold. `make` is a convenience;
+the scripts can also be invoked directly. Docker is not needed yet.
+
+```sh
+make bootstrap
+make check
+```
+
+Bootstrap creates only missing directories. It does not overwrite `GLOBAL.env`,
+initialize child Git repositories, clone software, install packages, or contact
+hardware. On a fresh checkout, create `GLOBAL.env` from `GLOBAL.env.example`
+only if it does not already exist, and fill in the local values privately.
+
+Read [architecture](docs/architecture.md),
+[integration conventions](docs/integration.md), and the
+[roadmap](docs/roadmap.md) before selecting services. The
+[project registry](config/projects.json) is the source of truth for workspace
+paths; proposed routes do not mean those pages are implemented.
+
+After reviewing and committing work, use `make sync` to fetch, fast-forward
+where possible, and push the current parent branch to Gitea. See
+[Git and secrets](docs/operations/git-and-secrets.md) for credentials, TLS trust,
+child-repository handling, and divergence. The helper never force-pushes or
+automatically commits files.
+
+## Initial direction
+
+- Keep acquisition, alarms, and control running independently of an open browser.
+- Use explicit data contracts so applications can evolve independently.
+- Evaluate existing marine data standards and tools before introducing a custom
+  bus or duplicating navigation and electrical logic.
+- Keep raw CAN, multicast radar, and hardware protocols behind server-side
+  adapters; the portal consumes authenticated browser-compatible interfaces.
+- Establish a read-only data path first, then add tested alarm and control rules.
+- Measure CPU, RAM, storage, and network load on the Pi before combining expensive
+  radar rendering, SDR processing, indexing, or a possible local AI workload.
+
+Upstream research and compatibility questions are tracked in
+[application scopes](docs/projects.md) and
+[Pi commissioning](docs/operations/pi-commissioning.md). No project license has
+been selected yet; upstream software and chart/document licenses remain distinct.

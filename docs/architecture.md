@@ -1,0 +1,90 @@
+# System architecture
+
+Status: proposed architecture, except for the repository boundaries accepted in
+[ADR 0001](decisions/0001-repository-boundaries.md).
+
+## Target and ownership
+
+The onboard host is a Raspberry Pi 5 with 16 GB RAM and 64-bit Ubuntu Server
+26.x. The exact release and storage arrangement remain open. Docker Engine with
+the Compose plugin is the intended service manager for suitable workloads;
+host services may be needed for devices, multicast, or native graphics. NGINX is
+the intended HTTP entry point. Neither has been installed by this scaffold.
+
+The overall repository owns integration, shared infrastructure, the portal
+shell, and system operations. Applications own their acquisition/decoding,
+domain logic, storage migrations, and application-specific tests. A shared
+service must have one named owner even when several applications consume it.
+
+## Proposed flow
+
+```mermaid
+flowchart LR
+  browsers[PC / tablet / phone / TV browser] --> entry[Authenticated web entry / NGINX]
+  entry --> portal[Portal and browser APIs]
+  portal --> docs[Documents and maintenance]
+  nmea[NMEA 2000 / ESP32 adapter] --> exchange[Shared telemetry interfaces]
+  victron[Victron / Node-RED adapter] --> exchange
+  sdr[SDR / AIS decoders] --> exchange
+  exchange --> portal
+  exchange --> nav[Navigation integration]
+  exchange --> alarms[Alarm evaluation]
+  alarms --> portal
+  radar[Quantum radar VLAN] --> decoder[Radar adapter / renderer]
+  decoder --> portal
+  portal --> commands[Authorized command service]
+  alarms -. explicit configured policy .-> commands
+  commands --> controls[Domain controller and hardware interlocks]
+```
+
+Boxes describe responsibilities, not a committed list of containers. The
+shared telemetry layer might use existing marine tooling, a broker, APIs, or
+a combination. Select it after comparing actual producer/consumer requirements.
+Do not create both a new data model and a new broker by default.
+
+## Data, control, and presentation
+
+Adapters translate device protocols into documented data interfaces. Producers
+identify the sensor or source, units, observation time, and quality. Consumers
+must distinguish current readings from stale, missing, simulated, and invalid
+data. Raw CAN addresses are not stable application identities.
+
+The portal gets initial state through an API and updates through a streaming
+interface where appropriate. Browser refresh rate is independent of acquisition
+rate: coalesce high-rate telemetry, preserve alarm transitions, and bound queues.
+Clients reconnect using a new snapshot or an explicit replay mechanism.
+
+Radar imagery, audio, and SDR IQ data need separate bandwidth and storage plans;
+they should not be wrapped into high-rate JSON telemetry messages. Browsers
+consume a server-produced stream, image, or renderable data format. Desktop
+navigation requires an explicit display/integration strategy.
+
+Physical commands have their own authenticated path. A reading or alarm event
+alone must not energize a relay. The owning controller validates state, command
+age, authorization, interlocks, and acknowledgement. Specify behavior for lost
+communications, restarts, and power loss before enabling an output. Equipment
+and manual controls must remain usable when the portal is unavailable.
+
+## Network and access
+
+Plan separate administration, browser-client, and equipment access boundaries.
+The Pi will need an 802.1Q subinterface on the radar subnet; the physical NIC,
+VLAN ID, addressing, switch configuration, multicast groups, and routing are
+still unknown. Keep multicast scoped to the required equipment network.
+
+The WAN path must authenticate users and encrypt traffic. A VPN or authenticated
+gateway is a candidate, not a selected product. Routine onboard operation must
+not require cloud authentication, external CDNs, or a working internet link.
+Decide viewer/operator/admin permissions before exposing write endpoints.
+
+## Resource and failure budgets
+
+Measure CPU, memory, storage writes, and bandwidth for each integration on the
+actual Pi. Account for the OS, graphics, SDR DSP, radar decoding/rendering,
+document indexing, and any future AI process; 16 GB is a constraint, not proof
+that everything can run concurrently. Make experimental workloads optional.
+
+Use persistent storage with defined retention and backup ownership. Containers
+should recover from failure without repeatedly issuing commands. Record service
+health, device freshness, disk pressure, temperature, and power-related events.
+Keep UI availability distinct from equipment health.
