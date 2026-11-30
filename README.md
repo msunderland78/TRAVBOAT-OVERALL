@@ -36,13 +36,15 @@ commands will have separate responsibilities and access controls.
 | --- | --- | --- |
 | Documents and knowledge | `DOCUMENT-REPO` | Searchable manuals, datasheets, boat notes and diagrams; evaluate maintenance records and later local AI retrieval. |
 | NMEA 2000 and ESP32 | `NMEA2000-ESP32` | Acquire CAN/NMEA 2000 data through ESP32/adapters, integrate ingestion and data mapping with Signal K, and supply alarms and separately governed relay actions. |
-| Navigation | `OpenCPN-qtVLm` | Evaluate OpenCPN and qtVlm, chart availability, incoming boat data, and options for presenting navigation in the portal. |
+| Navigation | `OpenCPN-qtVlm` | Evaluate OpenCPN and qtVlm, chart availability, incoming boat data, and options for presenting navigation in the portal. |
 | Raymarine radar | `RAYMARINE-RADAR` | Integrate Quantum Ethernet multicast through an 802.1Q VLAN interface, starting with Exodus Radar's browser interface and Signal K boat-data integration. |
 | Software-defined radio | `SD-RADIO-AIS` | VHF, AIS, NOAA weather, aviation voice, FM/AM, amateur radio, weather satellites, diagnostic spectrum scanning, and Digital Yacht AIS hardware integration. |
 | Victron and Node-RED | `VICTRON-NODE-RED` | Node-RED running on the Victron Cerbo GX MK3, electrical telemetry, and explicit control policies for 12, 24, and 48 V DC circuits and 120/240 V AC circuits. |
 
-The intended navigation name is recorded as **qtVlm**, while the existing folder
-spelling is preserved.
+The navigation software is spelled **qtVlm**, with a lowercase `l` (ell) after
+the capital `V`. The folder is `PROJECTS/OpenCPN-qtVlm`; see the
+[navigation scope](docs/projects.md#navigation--projectsopencpn-qtvlm) for the
+official product reference and evaluation plan.
 
 The Victron/Node-RED project will start with the
 [Victron Energy GitHub organization](https://github.com/victronenergy), especially

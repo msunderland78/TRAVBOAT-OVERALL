@@ -56,14 +56,19 @@ replay or observe a few signals through Signal K, show their source and freshnes
 and verify that the same data reaches the radar integration without transmitting
 control messages.
 
-## Navigation — `PROJECTS/OpenCPN-qtVLm`
+## Navigation — `PROJECTS/OpenCPN-qtVlm`
+
+The [Meltemus product](https://meltemus.com/index.php/en/) is spelled **qtVlm**,
+with a lowercase `l` (ell) after the capital `V`. Use this official spelling for
+the folder, project references, and software searches; preserve exact upstream
+package and download names.
 
 Compare OpenCPN and qtVlm for the actual ARM64/Ubuntu host, chart sources and
 licenses, data inputs, native graphics requirements, route exchange, and browser
-presentation. Preserve the existing directory name. Do not assume a desktop
+presentation. Preserve the correctly spelled directory name. Do not assume a desktop
 application is directly embeddable as HTML or that a server OS supplies a GUI.
 
-OpenCPN identifies itself as open source. Meltemus describes qtVlm desktop and
+OpenCPN identifies itself as open source. Meltemus describes its desktop and
 Raspberry versions as free; that alone does not establish open-source licensing.
 Record qtVlm's applicable license and redistribution terms before packaging.
 See [OpenCPN's project](https://github.com/OpenCPN/OpenCPN) and

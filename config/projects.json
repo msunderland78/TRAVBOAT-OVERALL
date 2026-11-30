@@ -30,7 +30,7 @@
     {
       "id": "navigation",
       "name": "OpenCPN and qtVlm evaluation",
-      "path": "PROJECTS/OpenCPN-qtVLm",
+      "path": "PROJECTS/OpenCPN-qtVlm",
       "repository_url": null,
       "proposed_portal_route": "/navigation/",
       "status": "planned"

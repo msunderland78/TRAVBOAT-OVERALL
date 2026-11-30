@@ -42,6 +42,9 @@ requirements, not evidence of installed or tested hardware/software.
 - Retain OpenCPN and qtVlm as navigation candidates. The document repository
   includes manuals, notes/diagrams, possible maintenance tracking, and possible
   future local AI retrieval. Those implementation choices remain open.
+- The navigation path is `PROJECTS/OpenCPN-qtVlm`. The official product spelling
+  uses a lowercase `l` (ell) after the capital `V`. Use that spelling consistently;
+  `docs/projects.md` links to the upstream product.
 - The portal must serve local and WAN users on PCs, tablets, phones, and TV/
   Firestick browsers, with responsive live data and offline onboard operation.
 

@@ -46,7 +46,7 @@ Pushes still authenticate as the owner through Gitea.
 | Electrical | **Cerbo GX MK3 hosts Node-RED**, using Venus OS Large; Pi hosts shared portal/integration. Scope: **12/24/48 V DC and 120/240 V AC**. |
 | Radar | Raymarine Quantum through a Pi 802.1Q interface; **Exodus Radar** is the starting point, including mayara and Signal K integration. Exact scanner and network details open. |
 | SDR/AIS | RTL-SDR.com is a broad research source. Digital Yacht hardware was called **AIS-6000** by the owner; **AIT6000** is the likely manufacturer model, still to confirm. |
-| Navigation | Evaluate OpenCPN and qtVlm. Preserve the `OpenCPN-qtVLm` directory spelling. Chart licenses and browser presentation remain open. |
+| Navigation | Evaluate OpenCPN and qtVlm. The folder is `OpenCPN-qtVlm`, using the official lowercase `l` (ell) after `V`. The folder, registry, and documentation now agree. Chart licenses and browser presentation remain open. |
 | Documents | Searchable manuals/datasheets, boat notes and diagrams, possible maintenance records and later local AI retrieval. Tool not selected. |
 | Portal | Modern live interface for PCs, tablets, phones, and Firestick/TV browsers; local/offline operation and authenticated WAN access. Framework and access model open. |
 
