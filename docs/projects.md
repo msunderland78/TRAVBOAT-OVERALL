@@ -22,13 +22,22 @@ open a relevant page through the portal while offline.
 Inventory the NMEA 2000 backbone, ESP32 board(s), CAN transceiver/isolation,
 firmware, connectivity, available signals, and device identities. Establish
 passive acquisition and timestamps first. Compare compatible existing adapters
-and marine data models before inventing a bridge.
+for feeding the selected Signal K integration.
+
+Signal K ingestion and data mapping are part of this project's scope. Start with
+the [Signal K project](https://signalk.org/) and
+[Signal K Server](https://github.com/SignalK/signalk-server). Establish the ESP32
+transport/output format, supported NMEA 2000 decoding, and mappings to Signal K
+paths, units, source identities, and timestamps. Preserve invalid/missing values
+and test disconnect/reconnect behavior. Use the shared service coordinated by
+the overall project; document the specific adapter/plugin configuration here.
 
 Document conversion/forwarding behavior for navigation consumers and prevent
 data loops. Autopilot observation and autopilot commands are different features.
 Alarms and relay outputs require per-rule/circuit definitions. Initial proof:
-replay or observe a few signals, show freshness, and detect a disconnected source
-without transmitting control messages.
+replay or observe a few signals through Signal K, show their source and freshness,
+and verify that the same data reaches the radar integration without transmitting
+control messages.
 
 ## Navigation — `PROJECTS/OpenCPN-qtVLm`
 
@@ -62,9 +71,15 @@ reports testing that decoder on Quantum 2, with Quantum 1 untested. Verify the
 boat's exact model and browser path separately. The upstream web service has no
 login, so integrate it behind the project's authenticated access boundary.
 
+Signal K work is also explicitly part of this project: configure the radar
+application's connection to the shared service, map its required position,
+heading, speed, wind, depth, and available AIS inputs, and test stale or missing
+data. Coordinate source selection with `NMEA2000-ESP32` and the radio/AIS project.
+Radar imagery and control remain on the radar/mayara path.
+
 Adapt upstream network/service assumptions to Ubuntu Server and the Pi's 802.1Q
-subinterface. Define Signal K ownership, portal proxy paths, and alarm/control
-ownership before importing flows or services. Review the
+subinterface. Agree on Signal K endpoint/authentication settings, portal proxy
+paths, and alarm/control ownership before importing flows or services. Review the
 [upstream license](https://github.com/sailingexodus/exodus-radar/blob/master/LICENSE)
 when selecting code to reuse. Keep boat-specific changes in the independent
 radar repository; its Gitea URL remains to be supplied.
@@ -133,5 +148,6 @@ Store flow source separately from credentials and runtime context. Initial
 proof: display a small electrical overview and simulate an alarm/response without
 energizing real outputs.
 
-Upstream references were checked on 2026-11-29; they are research starting points,
-not compatibility certification for the boat's hardware.
+Upstream references are research starting points, not compatibility certification
+for the boat's hardware. Recheck the relevant versions and documentation during
+implementation.

@@ -18,8 +18,9 @@ baseline. Exit with a documented, repeatable Pi installation and restore exercis
 
 ## Phase 2 — one complete read-only path
 
-Select the first telemetry adapter and shared interface. Build a small portal
-view with snapshot/stream updates, source timestamps, and disconnected/stale
+Select the first NMEA/ESP32 adapter and configure its Signal K ingestion path.
+Define the shared Signal K service deployment and access settings. Build a small
+portal view with snapshot/stream updates, source timestamps, and disconnected/stale
 states. Add authentication and verify offline use plus PC, phone/tablet, and TV
 navigation. Exit with measured resource use and no live output controls.
 
@@ -40,6 +41,10 @@ versions before adapting boat-specific flows.
 For radar, start with
 [Exodus Radar](https://github.com/sailingexodus/exodus-radar) and prove its browser
 path on the Pi with the boat's VLAN, equipment, and authenticated portal access.
+
+Complete the shared Signal K work across `NMEA2000-ESP32` and `RAYMARINE-RADAR`:
+prove ingestion, data mapping, radar consumption, and source loss/reconnection
+using the same service. Resolve AIS source priority with the radio project.
 
 ## Phase 4 — alarms and controlled responses
 
@@ -65,13 +70,13 @@ only after the core system's capacity and document retrieval are established.
 | Network | Physical NIC names, switch trunk, VLAN IDs, subnets, DNS, multicast behavior, and WAN access method. |
 | Certificates | Issuing CA and trust distribution for the Pi, containers, and client browsers. |
 | Documents | Initial source set, privacy, storage volume, OCR/search needs, maintenance workflow. |
-| NMEA 2000 | ESP32/transceiver hardware, source inventory, required signals, and permitted transmission. |
+| NMEA 2000 | ESP32/transceiver hardware, source inventory, required signals, Signal K ingestion/decoding and mappings, and permitted transmission. |
 | Navigation | Confirm qtVlm evaluation scope, chart licenses, input adapters, and browser presentation expectations. |
 | Radar | Exact Quantum model/firmware, MFD relationship, Exodus Radar/mayara compatibility, Signal K integration, VLAN adaptation, and portal access. |
 | SDR | Receiver/antenna inventory, simultaneous modes, AIS priority, and recording retention. |
 | Electrical | Cerbo GX MK3 firmware/image settings, connected Victron equipment, Pi integration interface, circuit map, existing flows, and control rules for 12, 24, and 48 V DC and 120/240 V AC. |
 | Portal | Users/roles, preferred visual style, TV browser/device, units, themes, and WAN control permissions. |
-| Integration | Shared marine data model, transport, historical storage, alarm ownership, and retention. |
+| Integration | Shared Signal K host/deployment, adapter transports/plugins, endpoints/access, source priority, historical storage, alarm ownership, and retention. |
 | Availability | Which functions must survive a Pi, browser, network, or power failure and for how long. |
 
 Unresolved entries are deliberate placeholders, not implicit configuration.

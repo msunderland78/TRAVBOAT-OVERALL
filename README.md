@@ -27,9 +27,9 @@ commands will have separate responsibilities and access controls.
 | Application | Existing directory under `PROJECTS/` | Responsibility |
 | --- | --- | --- |
 | Documents and knowledge | `DOCUMENT-REPO` | Searchable manuals, datasheets, boat notes and diagrams; evaluate maintenance records and later local AI retrieval. |
-| NMEA 2000 and ESP32 | `NMEA2000-ESP32` | Acquire and normalize CAN/NMEA 2000 data, including GPS, autopilot state, and sensors; supply alarms and separately governed relay actions. |
+| NMEA 2000 and ESP32 | `NMEA2000-ESP32` | Acquire CAN/NMEA 2000 data through ESP32/adapters, integrate ingestion and data mapping with Signal K, and supply alarms and separately governed relay actions. |
 | Navigation | `OpenCPN-qtVLm` | Evaluate OpenCPN and qtVlm, chart availability, incoming boat data, and options for presenting navigation in the portal. |
-| Raymarine radar | `RAYMARINE-RADAR` | Integrate Quantum Ethernet multicast through an 802.1Q VLAN interface, starting with Exodus Radar's browser interface. |
+| Raymarine radar | `RAYMARINE-RADAR` | Integrate Quantum Ethernet multicast through an 802.1Q VLAN interface, starting with Exodus Radar's browser interface and Signal K boat-data integration. |
 | Software-defined radio | `SD-RADIO-AIS` | VHF, AIS, NOAA weather, aviation voice, FM/AM, amateur radio, weather satellites, and diagnostic spectrum scanning. |
 | Victron and Node-RED | `VICTRON-NODE-RED` | Node-RED running on the Victron Cerbo GX MK3, electrical telemetry, and explicit control policies for 12, 24, and 48 V DC circuits and 120/240 V AC circuits. |
 
@@ -46,6 +46,12 @@ Electrical Node-RED flows will run on the Cerbo GX MK3 using Venus OS Large;
 the Pi will provide the shared portal and cross-project integration. The radar
 project will start with
 [sailingexodus/exodus-radar](https://github.com/sailingexodus/exodus-radar).
+
+[Signal K](https://signalk.org/) work spans both `NMEA2000-ESP32` and
+`RAYMARINE-RADAR`: the first supplies mapped boat data, and the second consumes
+it for radar context and overlays. This overall project coordinates the shared
+service, deployment, and access configuration; see the
+[integration responsibilities](docs/integration.md#signal-k-responsibilities).
 
 ## Repository boundaries
 

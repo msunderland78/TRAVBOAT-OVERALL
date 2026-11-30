@@ -5,10 +5,11 @@ shared by independent applications. It is the coordination point for interface
 changes; it is not a selected messaging platform.
 
 The telemetry example is a **draft illustration**, not a production schema or
-claim of compatibility with Signal K or another marine standard. Compare existing
-models first. Before implementation, select the canonical model and define
-validation schemas, transport mapping, source priority, freshness thresholds,
-ordering, identity, and compatibility/migration policy.
+claim of compatibility with Signal K or another marine standard. Signal K is
+selected for the shared NMEA/radar telemetry interface; use its model for that
+implementation rather than treating this illustration as the wire format.
+Document path/transport mapping, source priority, freshness thresholds, ordering,
+identity, and compatibility policy. Other domain contracts remain to be defined.
 
 The example uses fictional identifiers and measurements. Its fields illustrate:
 

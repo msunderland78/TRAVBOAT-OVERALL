@@ -1,14 +1,15 @@
 # Cross-project integration conventions
 
-Status: initial design conventions. Transport, implementation libraries, final
-schemas, and service endpoints remain to be chosen.
+Status: initial design conventions. Signal K is selected for shared marine
+telemetry between the NMEA 2000 and radar projects. Adapter transports,
+implementation versions, other domain contracts, and endpoints remain to be chosen.
 
 ## Ownership map
 
 | Information | Publishing owner | Expected consumers |
 | --- | --- | --- |
 | Manuals, diagrams, equipment IDs, maintenance references | Documents | Portal, electrical/instrument detail views, future local retrieval tool |
-| Position, heading, speed, instrument and autopilot state | NMEA 2000 adapter | Navigation, instruments, alarms, radar alignment where supported |
+| Position, heading, speed, instrument and autopilot state | NMEA 2000 adapter through Signal K | Navigation, instruments, alarms, radar alignment where supported |
 | Decoded AIS targets | Radio/AIS or a configured NMEA source | Navigation, portal, alarm policies |
 | Radar state and visualization | Radar | Radar page and possible chart overlay |
 | Electrical measurements and circuit state | Victron / Node-RED on Cerbo GX MK3 | Portal, history, electrical policy engine |
@@ -25,6 +26,28 @@ alarms, and authorized command interface into the portal. Define communication
 loss behavior and local control ownership as part of that boundary. See
 [ADR 0002](decisions/0002-cerbo-node-red-runtime.md).
 
+## Signal K responsibilities
+
+Signal K integration is shared work across `NMEA2000-ESP32` and
+`RAYMARINE-RADAR`, as recorded in
+[ADR 0003](decisions/0003-shared-signal-k-integration.md).
+
+| Owner | Work |
+| --- | --- |
+| NMEA2000-ESP32 | ESP32/gateway ingestion, decoding and data mapping, source identities, units, timestamps, and replay fixtures. |
+| RAYMARINE-RADAR | Connect Exodus Radar to Signal K, consume boat/target data, validate display references, and handle missing/stale inputs. |
+| Overall repository | Coordinate the shared service deployment, endpoint/access configuration, health, persistence/backups, and cross-project acceptance checks. |
+
+Use one agreed Signal K service for the initial integration. Its runtime host,
+deployment mode, versions/plugins, and client access settings remain open.
+Coordinate any existing GX Signal K service with this plan before deploying an
+additional instance. Node-RED's accepted Cerbo placement is unchanged.
+
+Acceptance covers a known NMEA/ESP32 input reaching Signal K and then the radar
+view with correct units, source, and age, followed by source loss and reconnection.
+AIS may come from the configured NMEA or radio source; define source priority and
+avoid duplicates. Raw radar spokes and radar control stay on their own interfaces.
+
 ## Interface expectations
 
 Each application will document its supported ARM64 build or host installation,
@@ -36,9 +59,9 @@ Prefer a documented API or event interface over direct access to another
 application's database or private files. Use a shared equipment identifier to
 link measurements, manual pages, diagrams, maintenance records, and alarms.
 
-Evaluate existing marine data models and adapters before standardizing a
-custom telemetry format. The example in `contracts/` illustrates the metadata
-we need; it is not a selected replacement for an existing standard.
+Use Signal K's model for the selected NMEA/radar telemetry interface. Document
+adapters at other domain boundaries as needed. The example in `contracts/`
+illustrates metadata requirements; it is not a Signal K wire-format example.
 
 ## Telemetry
 

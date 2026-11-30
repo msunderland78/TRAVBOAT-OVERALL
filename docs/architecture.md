@@ -2,7 +2,8 @@
 
 Status: proposed architecture, except for the repository boundaries accepted in
 [ADR 0001](decisions/0001-repository-boundaries.md) and Cerbo Node-RED runtime
-placement accepted in [ADR 0002](decisions/0002-cerbo-node-red-runtime.md).
+placement accepted in [ADR 0002](decisions/0002-cerbo-node-red-runtime.md), plus
+shared Signal K integration in [ADR 0003](decisions/0003-shared-signal-k-integration.md).
 
 ## Target and ownership
 
@@ -28,7 +29,8 @@ flowchart LR
   browsers[PC / tablet / phone / TV browser] --> entry[Authenticated web entry / NGINX]
   entry --> portal[Portal and browser APIs]
   portal --> docs[Documents and maintenance]
-  nmea[NMEA 2000 / ESP32 adapter] --> exchange[Shared telemetry interfaces]
+  nmea[NMEA 2000 / ESP32 adapter] --> signalk[Shared Signal K service]
+  signalk --> exchange[Shared telemetry interfaces]
   victron[Node-RED on Cerbo GX MK3] --> exchange
   sdr[SDR / AIS decoders] --> exchange
   exchange --> portal
@@ -36,16 +38,17 @@ flowchart LR
   exchange --> alarms[Alarm evaluation]
   alarms --> portal
   radar[Quantum radar VLAN] --> decoder[Radar adapter / renderer]
+  signalk -->|Boat data| decoder
   decoder --> portal
   portal --> commands[Authorized command service]
   alarms -. explicit configured policy .-> commands
   commands --> controls[Domain controller and hardware interlocks]
 ```
 
-Boxes describe responsibilities, not a committed list of containers. The
-shared telemetry layer might use existing marine tooling, a broker, APIs, or
-a combination. Select it after comparing actual producer/consumer requirements.
-Do not create both a new data model and a new broker by default.
+Boxes describe responsibilities, not a committed list of containers. Signal K
+is selected for the NMEA-to-radar boat-data path. Its runtime host, deployment
+mode, and endpoint configuration remain to be selected. Other domain interfaces
+may use adapters or APIs; avoid duplicating the selected marine data model.
 
 ## Data, control, and presentation
 
