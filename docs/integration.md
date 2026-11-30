@@ -10,7 +10,7 @@ implementation versions, other domain contracts, and endpoints remain to be chos
 | --- | --- | --- |
 | Manuals, diagrams, equipment IDs, maintenance references | Documents | Portal, electrical/instrument detail views, future local retrieval tool |
 | Position, heading, speed, instrument and autopilot state | NMEA 2000 adapter through Signal K | Navigation, instruments, alarms, radar alignment where supported |
-| Decoded AIS targets | Radio/AIS or a configured NMEA source | Navigation, portal, alarm policies |
+| Decoded AIS targets | Radio/AIS hardware or a configured NMEA/SDR source | Navigation, radar overlays, portal, alarm policies |
 | Radar state and visualization | Radar | Radar page and possible chart overlay |
 | Electrical measurements and circuit state | Victron / Node-RED on Cerbo GX MK3 | Portal, history, electrical policy engine |
 | Alarm transitions | The configured domain alarm owner | Shared alarm view, audit log, explicitly configured response policy |
@@ -36,6 +36,7 @@ Signal K integration is shared work across `NMEA2000-ESP32` and
 | --- | --- |
 | NMEA2000-ESP32 | ESP32/gateway ingestion, decoding and data mapping, source identities, units, timestamps, and replay fixtures. |
 | RAYMARINE-RADAR | Connect Exodus Radar to Signal K, consume boat/target data, validate display references, and handle missing/stale inputs. |
+| SD-RADIO-AIS | Integrate the specified Digital Yacht AIS hardware feed and coordinate source priority against NMEA/SDR duplicates. |
 | Overall repository | Coordinate the shared service deployment, endpoint/access configuration, health, persistence/backups, and cross-project acceptance checks. |
 
 Use one agreed Signal K service for the initial integration. Its runtime host,
@@ -47,6 +48,11 @@ Acceptance covers a known NMEA/ESP32 input reaching Signal K and then the radar
 view with correct units, source, and age, followed by source loss and reconnection.
 AIS may come from the configured NMEA or radio source; define source priority and
 avoid duplicates. Raw radar spokes and radar control stay on their own interfaces.
+
+The specified Digital Yacht AIS hardware adds a dedicated data source to this
+plan. Confirm its exact model and connection path before configuring adapters;
+retain source identity when that hardware's data also appears on NMEA 2000.
+Coordinate its alarms with application alarms to avoid duplicate notifications.
 
 ## Interface expectations
 

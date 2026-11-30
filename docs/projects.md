@@ -95,17 +95,41 @@ signal behavior before integrating the portal.
 
 ## Radio — `PROJECTS/SD-RADIO-AIS`
 
+[RTL-SDR.com](https://www.rtl-sdr.com/) is a selected research source across the
+SDR scope. Use its articles and tutorials to discover receivers, software,
+decoders, antenna/filter approaches, satellite reception, and diagnostic tools.
+Keep links to useful articles as each capability is developed, and verify
+implementation details against the selected software's upstream documentation
+and the actual hardware, Ubuntu release, and ARM64 support.
+
+The owner specified **Digital Yacht AIS-6000** hardware. Digital Yacht's
+[manufacturer listing is AIT6000](https://digitalyacht.eu/product/ait6000/), the
+likely intended model; confirm the exact unit before selecting its configuration
+and interfaces. The listed AIT6000 is an AIS transponder with NMEA 2000,
+NMEA 0183, USB, and Wi-Fi interfaces. Its product page links manuals/downloads
+for the hardware integration work.
+
+Plan the dedicated AIS hardware feed into the shared boat-data integration,
+coordinating with `NMEA2000-ESP32`, Signal K, navigation, and radar consumers.
+Choose the actual connection path after confirming the unit and installation.
+Define source priority, duplicate-target handling, own-vessel identification,
+data freshness, and alarm ownership when the same data arrives through NMEA,
+the transponder's other interfaces, or an SDR decoder.
+
 Inventory receivers, frequency ranges, antennas, filters, gain control, USB
 bandwidth, and decoder support. Requested modes include marine VHF, AIS, NOAA
 weather, aviation voice, AM/FM broadcast, amateur radio, weather satellite
-reception, and diagnostic scans. Hardware and demodulator coverage are not yet
+reception, and diagnostic scans. SDR receiver and demodulator coverage are not yet
 established; do not promise every mode on one receiver at once.
 
-Define receiver scheduling and priority, particularly whether scanning can
-interrupt AIS reception. Separate decoded messages, audio, spectrum displays,
-and large IQ recordings. Default scope is reception; transmission is not part of
-the initial plan. Initial proof: one receiver/decoder feeding a browser-visible
-status or AIS stream, with measured Pi load and bounded recordings.
+Define SDR receiver scheduling and priority, particularly whether scanning can
+interrupt an SDR-based AIS feed. Keep dedicated AIS hardware integration distinct
+from SDR reception/scanning. Separate decoded messages, audio, spectrum displays,
+and large IQ recordings. Initial SDR experiments are receive-only; document the
+AIS transponder's installation and configuration as its own hardware task.
+Initial proofs: one SDR receiver/decoder feeding a browser-visible status or
+stream, plus a verified AIS hardware data path to shared consumers, with measured
+Pi load and bounded recordings.
 
 ## Electrical — `PROJECTS/VICTRON-NODE-RED`
 

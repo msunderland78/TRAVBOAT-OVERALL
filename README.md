@@ -30,7 +30,7 @@ commands will have separate responsibilities and access controls.
 | NMEA 2000 and ESP32 | `NMEA2000-ESP32` | Acquire CAN/NMEA 2000 data through ESP32/adapters, integrate ingestion and data mapping with Signal K, and supply alarms and separately governed relay actions. |
 | Navigation | `OpenCPN-qtVLm` | Evaluate OpenCPN and qtVlm, chart availability, incoming boat data, and options for presenting navigation in the portal. |
 | Raymarine radar | `RAYMARINE-RADAR` | Integrate Quantum Ethernet multicast through an 802.1Q VLAN interface, starting with Exodus Radar's browser interface and Signal K boat-data integration. |
-| Software-defined radio | `SD-RADIO-AIS` | VHF, AIS, NOAA weather, aviation voice, FM/AM, amateur radio, weather satellites, and diagnostic spectrum scanning. |
+| Software-defined radio | `SD-RADIO-AIS` | VHF, AIS, NOAA weather, aviation voice, FM/AM, amateur radio, weather satellites, diagnostic spectrum scanning, and Digital Yacht AIS hardware integration. |
 | Victron and Node-RED | `VICTRON-NODE-RED` | Node-RED running on the Victron Cerbo GX MK3, electrical telemetry, and explicit control policies for 12, 24, and 48 V DC circuits and 120/240 V AC circuits. |
 
 The intended navigation name is recorded as **qtVlm**, while the existing folder
@@ -52,6 +52,11 @@ project will start with
 it for radar context and overlays. This overall project coordinates the shared
 service, deployment, and access configuration; see the
 [integration responsibilities](docs/integration.md#signal-k-responsibilities).
+
+The radio/AIS project will use [RTL-SDR.com](https://www.rtl-sdr.com/) as a broad
+research source and include the specified Digital Yacht AIS hardware. See the
+[radio project scope](docs/projects.md#radio--projectssd-radio-ais) for references,
+the model-name clarification, and integration work.
 
 ## Repository boundaries
 

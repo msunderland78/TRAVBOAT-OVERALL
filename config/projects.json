@@ -41,6 +41,14 @@
       "name": "Software-defined radio and AIS",
       "path": "PROJECTS/SD-RADIO-AIS",
       "repository_url": null,
+      "research_sources": ["https://www.rtl-sdr.com/"],
+      "specified_hardware": [
+        {
+          "owner_label": "Digital Yacht AIS-6000",
+          "manufacturer_model_to_confirm": "Digital Yacht AIT6000",
+          "reference_url": "https://digitalyacht.eu/product/ait6000/"
+        }
+      ],
       "proposed_portal_route": "/radio/",
       "status": "planned"
     },

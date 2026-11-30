@@ -46,6 +46,11 @@ Complete the shared Signal K work across `NMEA2000-ESP32` and `RAYMARINE-RADAR`:
 prove ingestion, data mapping, radar consumption, and source loss/reconnection
 using the same service. Resolve AIS source priority with the radio project.
 
+For radio/AIS, use [RTL-SDR.com](https://www.rtl-sdr.com/) for research and confirm
+the specified Digital Yacht AIS-6000 against the manufacturer's AIT6000 model.
+Inventory its interfaces and prove a data path to shared consumers alongside
+the SDR receiver/decoder proof, including duplicate-source and freshness handling.
+
 ## Phase 4 — alarms and controlled responses
 
 Specify alarm ownership, thresholds, hysteresis, acknowledgement, and event
@@ -73,7 +78,7 @@ only after the core system's capacity and document retrieval are established.
 | NMEA 2000 | ESP32/transceiver hardware, source inventory, required signals, Signal K ingestion/decoding and mappings, and permitted transmission. |
 | Navigation | Confirm qtVlm evaluation scope, chart licenses, input adapters, and browser presentation expectations. |
 | Radar | Exact Quantum model/firmware, MFD relationship, Exodus Radar/mayara compatibility, Signal K integration, VLAN adaptation, and portal access. |
-| SDR | Receiver/antenna inventory, simultaneous modes, AIS priority, and recording retention. |
+| SDR/AIS | Confirm Digital Yacht AIS-6000/AIT6000 model and connection path; receiver/antenna inventory, simultaneous modes, AIS source/alarm priority, and recording retention. |
 | Electrical | Cerbo GX MK3 firmware/image settings, connected Victron equipment, Pi integration interface, circuit map, existing flows, and control rules for 12, 24, and 48 V DC and 120/240 V AC. |
 | Portal | Users/roles, preferred visual style, TV browser/device, units, themes, and WAN control permissions. |
 | Integration | Shared Signal K host/deployment, adapter transports/plugins, endpoints/access, source priority, historical storage, alarm ownership, and retention. |
