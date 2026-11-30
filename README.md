@@ -16,6 +16,14 @@ Gitea repository:
 Gitea is authoritative and manages its own GitHub mirror. The local workspace
 name `TRAVCTY-BOAT` can differ from the repository name.
 
+## Resuming work
+
+Start with the [session handoff](docs/handoff.md) for the current checkpoint,
+remaining decisions, and next steps. [AGENTS.md](AGENTS.md) contains development
+instructions and the established hardware/integration choices. Detailed scopes
+and source links live in [project notes](docs/projects.md); the
+[roadmap](docs/roadmap.md) tracks implementation work.
+
 ## What we are building
 
 A modern, responsive onboard portal for PCs, tablets, phones, and TV browsers,
@@ -86,6 +94,7 @@ docs/
   integration.md              Cross-project communication and ownership
   projects.md                 Initial scope for all six applications
   roadmap.md                  Work sequence and unresolved decisions
+  handoff.md                  Current checkpoint and next-session starting point
   decisions/                  Accepted architecture decisions and a template
   operations/                 Git/secrets, Pi commissioning, backup/restore
 infra/
@@ -126,7 +135,9 @@ After reviewing and committing work, use `make sync` to fetch, fast-forward
 where possible, and push the current parent branch to Gitea. See
 [Git and secrets](docs/operations/git-and-secrets.md) for credentials, TLS trust,
 child-repository handling, and divergence. The helper never force-pushes or
-automatically commits files.
+automatically commits files. A standard Git connection issue was observed on
+this workstation; the operations guide records the working HTTPS transport and
+verification method used for synchronization.
 
 ## Initial direction
 

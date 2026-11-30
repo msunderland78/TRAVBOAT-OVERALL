@@ -4,6 +4,11 @@ This directory will own the overall portal shell, shared navigation, connection
 state, alarm view, and integration with the six application pages. Application
 implementations remain in their independent repositories.
 
+Current integration choices include Signal K for instrument/radar boat data,
+Exodus Radar's browser interface, and electrical Node-RED running on the Cerbo
+GX MK3. The portal's connection to those services is future work; see the
+[project scopes](../docs/projects.md) and [integration plan](../docs/integration.md).
+
 No frontend framework or build system has been selected. Initial requirements:
 
 - Responsive PC, tablet, phone, and TV browser views with touch, keyboard, and

@@ -1,7 +1,14 @@
 # Shared Compose integration
 
 Reserved for the overall deployment composition. No runnable Compose file is
-included yet because services, images, ports, storage, and networks are undecided.
+included yet because runtime placement, images, ports, storage, and networks
+are not finalized.
+
+Signal K is selected as a shared integration for the instruments and radar
+projects; coordinate its deployment here once its host/mode is chosen.
+Electrical Node-RED runs on the Cerbo GX MK3. The Pi deployment integrates with
+that runtime through an interface still to be specified. See the
+[integration responsibilities](../../docs/integration.md).
 
 Applications will own their build definitions and application-specific service
 configuration. This directory will coordinate tested versions, shared networks,

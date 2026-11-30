@@ -71,6 +71,44 @@ connection failure before the TLS handshake is not fixed by a CA certificate.
 Check the configured hostname/port and network path before changing trust.
 Do not work around errors using `http.sslVerify=false` or `curl -k`.
 
+## Known workstation connection issue
+
+Observed during initialization on 2026-11-29 and rechecked on 2026-11-30:
+the standard Git client fails to connect to `gitea.sundesign.local:3500` before
+the TLS handshake. Both the default and system Git were tried during the session.
+The same workstation's `/usr/bin/curl` successfully reached Gitea over HTTPS
+with certificate verification enabled. The underlying Git connection cause has
+not been established; do not label it a certificate or token failure without
+new evidence.
+
+Initialization commits were synchronized using Git smart HTTP over the working
+curl transport. These were normal commit/pack transfers preserving remote
+history, not API-created replacement commits or force-pushes. The one-off
+transport code is not installed in `scripts/sync.sh`; `make sync` still uses
+standard Git. Prefer repairing normal Git connectivity for ongoing work.
+
+If the same verified fallback is needed, preserve these checks:
+
+1. Read only `GITEA_TOKEN` as data. Supply HTTPS Basic credentials for the Gitea
+   username through a temporary curl configuration on stdin; never expose the
+   token in arguments, URLs, files, logs, or persistent Git configuration.
+2. Use `/usr/bin/curl -q --http1.1` with normal certificate verification and
+   bounded timeouts. Keep requests on the configured Gitea origin.
+3. Discover refs using the repository's `info/refs?service=git-receive-pack`
+   endpoint. Compare remote `main` with the expected old commit. Stop and fetch/
+   reconcile if it changed; verify the old commit is an ancestor of local HEAD.
+4. Let Git generate the object pack. Send a smart HTTP ref-update request with
+   the expected old and new IDs to `git-receive-pack`, requesting `report-status`.
+   The initial history was fetched through `git-upload-pack` and checked with
+   `git index-pack --strict`.
+5. Require successful unpack/ref status and confirm the new SHA through
+   `/api/v1/repos/sundema/TRAVBOAT-OVERALL/branches/main`. Only then update local
+   `origin/main` and report synchronization. After an ambiguous network failure,
+   inspect the remote before retrying.
+
+This documents the observed recovery method. Do not assume the standard Git
+helper works merely because a previous HTTPS fallback push succeeded.
+
 ## Before every push
 
 The parent check confirms common exclusion rules and rejects already tracked

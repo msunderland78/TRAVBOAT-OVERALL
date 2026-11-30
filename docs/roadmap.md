@@ -6,6 +6,8 @@
 - [x] Preserve the six existing application directories and create a registry.
 - [x] Add project instructions, architecture, integration, and operations outlines.
 - [x] Add local bootstrap, validation, and explicit synchronization helpers.
+- [x] Capture selected hardware, upstream sources, accepted decisions, and a session handoff.
+- [ ] Resolve the workstation's standard Git connection issue; verified HTTPS synchronization has succeeded.
 - [ ] Register the six independent Gitea repository URLs as they are supplied.
 - [ ] Initialize each application's own repository and baseline when its work begins.
 

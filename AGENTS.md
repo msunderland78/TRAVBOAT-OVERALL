@@ -2,9 +2,12 @@
 
 ## Purpose and scope
 
-This is the overall boat integration repository, `TRAVBOAT-OVERALL`. Read
-`README.md`, `docs/architecture.md`, and `docs/integration.md` before making
-architectural changes. The target is a Raspberry Pi 5 with 16 GB RAM running
+This is the overall boat integration repository, `TRAVBOAT-OVERALL`. Start each
+session with `docs/handoff.md`, `README.md`, and `git status`. Use
+`config/projects.json` for exact paths and reference metadata, `docs/projects.md`
+for application scopes and upstream links, and `docs/roadmap.md` for open work.
+Read `docs/architecture.md`, `docs/integration.md`, and the relevant accepted ADRs
+before making architectural changes. The target is a Raspberry Pi 5 with 16 GB RAM running
 64-bit Ubuntu Server 26.x. Docker Compose and NGINX are intended components;
 the exact release, versions, and deployment model still need selection.
 
@@ -14,6 +17,37 @@ is an independent application repository. The parent ignores that entire tree;
 do not add submodules, nested repository contents, or forced additions here.
 Read an application's own instructions before changing it. Commit and synchronize
 changes in the repository that owns them.
+
+## Established context
+
+Preserve these owner decisions unless the user changes them. They are plans and
+requirements, not evidence of installed or tested hardware/software.
+
+- ESP32 hardware: **Waveshare ESP32-S3-POE-ETH-8DI-8DO**. Its eight digital
+  outputs use transistor stages. Use the selected model's documentation and
+  resource links; external relay/contactors require their own interface design.
+- Electrical Node-RED runs on the **Victron Cerbo GX MK3**, using Venus OS Large.
+  The Pi owns the portal and overall integration. Electrical scope is
+  **12, 24, and 48 V DC**, plus **120/240 V AC**.
+- Signal K work belongs to both `NMEA2000-ESP32` (ingestion/mapping) and
+  `RAYMARINE-RADAR` (consumption). The parent coordinates the shared service;
+  its host, deployment mode, versions, and access configuration remain open.
+- Radar starts with `sailingexodus/exodus-radar`, with its mayara/Signal K
+  integration. The Pi needs an 802.1Q radar interface; exact Quantum model,
+  VLAN/addressing, and tested compatibility remain open.
+- Victron work starts with `victronenergy/node-red-contrib-victron` and the
+  Victron organization. SDR research uses RTL-SDR.com. Keep the owner's
+  **Digital Yacht AIS-6000** label and the likely **AIT6000** match distinct
+  until the model is confirmed.
+- Retain OpenCPN and qtVlm as navigation candidates. The document repository
+  includes manuals, notes/diagrams, possible maintenance tracking, and possible
+  future local AI retrieval. Those implementation choices remain open.
+- The portal must serve local and WAN users on PCs, tablets, phones, and TV/
+  Firestick browsers, with responsive live data and offline onboard operation.
+
+Detailed sources and integration boundaries live in the linked project docs.
+Record new decisions there and keep this summary aligned when they affect
+future work. Do not reopen settled model/voltage/runtime choices as unknowns.
 
 ## Working agreements
 
@@ -54,6 +88,22 @@ changes in the repository that owns them.
   access fails, retain the local commit and report that synchronization is pending.
 - `make sync` synchronizes this repository only and requires a clean worktree;
   it does not create commits or synchronize child repositories.
+- Read the known workstation connection note in
+  `docs/operations/git-and-secrets.md` before diagnosing a Gitea connection
+  failure. Prior verified HTTPS synchronization succeeded even when the
+  standard Git client's TCP connection failed; do not assume a CA problem.
+
+## Session handoff
+
+When stopping or completing a substantial milestone, update `docs/handoff.md`
+with actual state, unresolved issues, validation, and the next useful work.
+Update the README/registry/scopes when requirements change and add an ADR for a
+consequential architecture decision. Keep temporary blockers out of permanent
+design rules. Confirm the remote commit before reporting synchronization.
+
+The initial child directories have no implementation or independent Git setup;
+check their current contents before work. Their scope is saved in the parent
+docs. Create their own README/AGENTS/ignore rules when initializing each child.
 
 ## Verification and reporting
 
