@@ -17,13 +17,10 @@
       "specified_hardware": [
         {
           "manufacturer": "Waveshare",
-          "model": "ESP32-S3-POE-ETH-8DI-8RO-C",
-          "reference_url": "https://www.waveshare.com/esp32-s3-eth-8di-8ro-c.htm?sku=31284",
-          "documentation_url": "https://www.waveshare.com/wiki/ESP32-S3-ETH-8DI-8RO-C",
-          "related_reference_urls": [
-            "https://www.waveshare.com/product/esp32-related/boards-kits/esp32-s3/esp32-s3-poe-eth-8di-8do.htm",
-            "https://docs.waveshare.com/ESP32-S3-POE-ETH-8DI-8DO/Resources-And-Documents"
-          ]
+          "model": "ESP32-S3-POE-ETH-8DI-8DO",
+          "reference_url": "https://www.waveshare.com/product/esp32-related/boards-kits/esp32-s3/esp32-s3-poe-eth-8di-8do.htm",
+          "documentation_url": "https://docs.waveshare.com/ESP32-S3-POE-ETH-8DI-8DO",
+          "resources_url": "https://docs.waveshare.com/ESP32-S3-POE-ETH-8DI-8DO/Resources-And-Documents"
         }
       ],
       "shared_integrations": ["Signal K"],

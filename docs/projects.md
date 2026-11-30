@@ -19,29 +19,26 @@ open a relevant page through the portal while offline.
 
 ## Instruments — `PROJECTS/NMEA2000-ESP32`
 
-The specified board is **Waveshare ESP32-S3-POE-ETH-8DI-8RO-C**. Waveshare lists
-this PoE variant with isolated CAN, eight digital inputs, eight relay outputs,
-and W5500 Ethernet. Use the
-[exact variant listing](https://www.waveshare.com/esp32-s3-eth-8di-8ro-c.htm?sku=31284)
-and [8RO-C documentation](https://www.waveshare.com/wiki/ESP32-S3-ETH-8DI-8RO-C)
-for implementation.
-
-The owner also supplied the
-[8DO product-family page](https://www.waveshare.com/product/esp32-related/boards-kits/esp32-s3/esp32-s3-poe-eth-8di-8do.htm)
-and [resources/documents page](https://docs.waveshare.com/ESP32-S3-POE-ETH-8DI-8DO/Resources-And-Documents).
-Keep these as related references; check each example, pin mapping, and output
-driver against the selected 8RO-C board and revision before use.
+The specified board is **Waveshare ESP32-S3-POE-ETH-8DI-8DO**. Waveshare documents
+eight digital inputs, eight optocoupler-isolated Darlington transistor outputs,
+isolated CAN and RS485, W5500 Ethernet, and IEEE 802.3af PoE. Use the supplied
+[product page](https://www.waveshare.com/product/esp32-related/boards-kits/esp32-s3/esp32-s3-poe-eth-8di-8do.htm),
+[board documentation](https://docs.waveshare.com/ESP32-S3-POE-ETH-8DI-8DO), and
+[resources/documents page](https://docs.waveshare.com/ESP32-S3-POE-ETH-8DI-8DO/Resources-And-Documents)
+for implementation. Check examples, pin mappings, and output drivers against
+the actual board revision.
 
 Record board revision, firmware/toolchain, CAN pin mapping and termination,
-backbone connection, power/PoE arrangement, Ethernet configuration, input and
-relay assignments, available signals, and device identities. Establish passive
-acquisition and timestamps first. The onboard CAN hardware still needs the
+backbone connection, power/PoE arrangement, Ethernet configuration, digital-input
+and digital-output assignments, available signals, and device identities.
+Establish passive acquisition and timestamps first. The onboard CAN hardware still needs the
 NMEA 2000 firmware/adapter path and Signal K integration to be implemented.
 
-Waveshare lists a 7–36 V terminal supply and relay contact ratings up to 30 V DC
-or 250 V AC. Record circuit/load requirements and any interface components before
-assigning outputs; the boat's 48 V DC system needs a compatible interface design.
-These manufacturer limits are planning inputs, not approval of a circuit design.
+Waveshare lists a 7–36 V terminal supply. The digital outputs are current-sinking
+transistor stages; any external relays/contactors need their own load ratings
+and interface design. Verify power, output voltage/current, and circuit/load
+requirements before assigning outputs, including interfaces to the boat's 48 V DC
+system. Board specifications are planning inputs, not approval of a circuit design.
 
 Signal K ingestion and data mapping are part of this project's scope. Start with
 the [Signal K project](https://signalk.org/) and
@@ -53,7 +50,8 @@ the overall project; document the specific adapter/plugin configuration here.
 
 Document conversion/forwarding behavior for navigation consumers and prevent
 data loops. Autopilot observation and autopilot commands are different features.
-Alarms and relay outputs require per-rule/circuit definitions. Initial proof:
+Alarms, digital outputs, and any external relays require per-rule/circuit
+definitions. Initial proof:
 replay or observe a few signals through Signal K, show their source and freshness,
 and verify that the same data reaches the radar integration without transmitting
 control messages.
