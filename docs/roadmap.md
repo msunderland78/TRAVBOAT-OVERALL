@@ -59,7 +59,7 @@ only after the core system's capacity and document retrieval are established.
 | Navigation | Confirm qtVlm evaluation scope, chart licenses, input adapters, and browser presentation expectations. |
 | Radar | Exact Quantum model/firmware, MFD relationship, and proposed web display implementation. |
 | SDR | Receiver/antenna inventory, simultaneous modes, AIS priority, and recording retention. |
-| Electrical | Circuit map, Victron/GX hardware, existing flows, and control rules for 12, 24, and 48 V DC and 120/240 V AC. |
+| Electrical | Cerbo GX MK3 firmware, connected Victron equipment, Node-RED runtime host, Pi integration interface, circuit map, existing flows, and control rules for 12, 24, and 48 V DC and 120/240 V AC. |
 | Portal | Users/roles, preferred visual style, TV browser/device, units, themes, and WAN control permissions. |
 | Integration | Shared marine data model, transport, historical storage, alarm ownership, and retention. |
 | Availability | Which functions must survive a Pi, browser, network, or power failure and for how long. |

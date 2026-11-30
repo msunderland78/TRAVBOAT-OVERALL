@@ -24,7 +24,7 @@ flowchart LR
   entry --> portal[Portal and browser APIs]
   portal --> docs[Documents and maintenance]
   nmea[NMEA 2000 / ESP32 adapter] --> exchange[Shared telemetry interfaces]
-  victron[Victron / Node-RED adapter] --> exchange
+  victron[Cerbo GX MK3 / Node-RED integration] --> exchange
   sdr[SDR / AIS decoders] --> exchange
   exchange --> portal
   exchange --> nav[Navigation integration]

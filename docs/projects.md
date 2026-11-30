@@ -81,8 +81,11 @@ status or AIS stream, with measured Pi load and bounded recordings.
 
 ## Electrical — `PROJECTS/VICTRON-NODE-RED`
 
-Inventory Victron/GX equipment, existing Node-RED flows, communications, sensors,
-DC buses, AC sources, relays/contactors, and interlocks. The electrical scope is
+The boat's specified GX device is a **Victron Cerbo GX MK3**. Record its firmware,
+connected Victron equipment, existing Node-RED flows, communications, sensors,
+DC buses, AC sources, relays/contactors, and interlocks. Node-RED's runtime host
+and the Cerbo-to-Pi integration interface remain to be selected after verifying
+the device's supported deployment options. The electrical scope is
 **12, 24, and 48 V DC**, plus **120/240 V AC**. Record circuit-specific
 behavior for charging, source loss, undervoltage, overload, and manual override
 only after the actual installation is documented.
