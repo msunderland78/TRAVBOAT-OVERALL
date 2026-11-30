@@ -31,11 +31,10 @@ commands will have separate responsibilities and access controls.
 | Navigation | `OpenCPN-qtVLm` | Evaluate OpenCPN and qtVlm, chart availability, incoming boat data, and options for presenting navigation in the portal. |
 | Raymarine radar | `RAYMARINE-RADAR` | Integrate Quantum Ethernet multicast through an 802.1Q VLAN interface and investigate browser radar presentation. |
 | Software-defined radio | `SD-RADIO-AIS` | VHF, AIS, NOAA weather, aviation voice, FM/AM, amateur radio, weather satellites, and diagnostic spectrum scanning. |
-| Victron and Node-RED | `VICTRON-NODE-RED` | Electrical telemetry and explicit control policies for the boat's DC circuits and 120/240 V AC circuits. |
+| Victron and Node-RED | `VICTRON-NODE-RED` | Electrical telemetry and explicit control policies for 12, 24, and 48 V DC circuits and 120/240 V AC circuits. |
 
-The DC brief currently says **12, 24, and 24 V**. The third voltage remains
-unconfirmed; this scaffold does not assume it means 48 V. The intended navigation
-name is recorded as **qtVlm**, while the existing folder spelling is preserved.
+The intended navigation name is recorded as **qtVlm**, while the existing folder
+spelling is preserved.
 
 ## Repository boundaries
 

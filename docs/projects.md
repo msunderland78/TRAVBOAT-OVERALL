@@ -82,8 +82,8 @@ status or AIS stream, with measured Pi load and bounded recordings.
 ## Electrical — `PROJECTS/VICTRON-NODE-RED`
 
 Inventory Victron/GX equipment, existing Node-RED flows, communications, sensors,
-DC buses, AC sources, relays/contactors, and interlocks. Confirm the stated
-`12, 24, and 24 V DC` list; 120/240 V AC is also in scope. Record circuit-specific
+DC buses, AC sources, relays/contactors, and interlocks. The electrical scope is
+**12, 24, and 48 V DC**, plus **120/240 V AC**. Record circuit-specific
 behavior for charging, source loss, undervoltage, overload, and manual override
 only after the actual installation is documented.
 
