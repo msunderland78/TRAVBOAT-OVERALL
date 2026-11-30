@@ -18,7 +18,8 @@ baseline. Exit with a documented, repeatable Pi installation and restore exercis
 
 ## Phase 2 — one complete read-only path
 
-Select the first NMEA/ESP32 adapter and configure its Signal K ingestion path.
+Bring up the specified Waveshare ESP32-S3-POE-ETH-8DI-8RO-C and select its
+NMEA firmware/adapter path, then configure Signal K ingestion.
 Define the shared Signal K service deployment and access settings. Build a small
 portal view with snapshot/stream updates, source timestamps, and disconnected/stale
 states. Add authentication and verify offline use plus PC, phone/tablet, and TV
@@ -75,7 +76,7 @@ only after the core system's capacity and document retrieval are established.
 | Network | Physical NIC names, switch trunk, VLAN IDs, subnets, DNS, multicast behavior, and WAN access method. |
 | Certificates | Issuing CA and trust distribution for the Pi, containers, and client browsers. |
 | Documents | Initial source set, privacy, storage volume, OCR/search needs, maintenance workflow. |
-| NMEA 2000 | ESP32/transceiver hardware, source inventory, required signals, Signal K ingestion/decoding and mappings, and permitted transmission. |
+| NMEA 2000 | Waveshare ESP32-S3-POE-ETH-8DI-8RO-C board revision, firmware/toolchain, CAN/backbone connection, power/PoE, input/relay assignments, source inventory, Signal K mappings, and permitted transmission. |
 | Navigation | Confirm qtVlm evaluation scope, chart licenses, input adapters, and browser presentation expectations. |
 | Radar | Exact Quantum model/firmware, MFD relationship, Exodus Radar/mayara compatibility, Signal K integration, VLAN adaptation, and portal access. |
 | SDR/AIS | Confirm Digital Yacht AIS-6000/AIT6000 model and connection path; receiver/antenna inventory, simultaneous modes, AIS source/alarm priority, and recording retention. |

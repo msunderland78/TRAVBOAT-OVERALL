@@ -53,6 +53,10 @@ it for radar context and overlays. This overall project coordinates the shared
 service, deployment, and access configuration; see the
 [integration responsibilities](docs/integration.md#signal-k-responsibilities).
 
+The selected ESP32 board is the **Waveshare ESP32-S3-POE-ETH-8DI-8RO-C**.
+Its variant-specific references and the supplied Waveshare resource pages are
+recorded in the [instruments scope](docs/projects.md#instruments--projectsnmea2000-esp32).
+
 The radio/AIS project will use [RTL-SDR.com](https://www.rtl-sdr.com/) as a broad
 research source and include the specified Digital Yacht AIS hardware. See the
 [radio project scope](docs/projects.md#radio--projectssd-radio-ais) for references,

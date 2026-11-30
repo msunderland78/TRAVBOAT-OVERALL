@@ -26,6 +26,12 @@ alarms, and authorized command interface into the portal. Define communication
 loss behavior and local control ownership as part of that boundary. See
 [ADR 0002](decisions/0002-cerbo-node-red-runtime.md).
 
+`NMEA2000-ESP32` owns firmware and CAN/digital-input/relay interfaces for the
+specified Waveshare ESP32-S3-POE-ETH-8DI-8RO-C. If Cerbo Node-RED uses these
+outputs, define one command owner per circuit and the interface between the two
+projects. Record startup, watchdog, communications-loss, and feedback behavior
+before enabling physical outputs; circuit assignments remain open.
+
 ## Signal K responsibilities
 
 Signal K integration is shared work across `NMEA2000-ESP32` and

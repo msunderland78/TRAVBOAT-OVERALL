@@ -19,10 +19,29 @@ open a relevant page through the portal while offline.
 
 ## Instruments — `PROJECTS/NMEA2000-ESP32`
 
-Inventory the NMEA 2000 backbone, ESP32 board(s), CAN transceiver/isolation,
-firmware, connectivity, available signals, and device identities. Establish
-passive acquisition and timestamps first. Compare compatible existing adapters
-for feeding the selected Signal K integration.
+The specified board is **Waveshare ESP32-S3-POE-ETH-8DI-8RO-C**. Waveshare lists
+this PoE variant with isolated CAN, eight digital inputs, eight relay outputs,
+and W5500 Ethernet. Use the
+[exact variant listing](https://www.waveshare.com/esp32-s3-eth-8di-8ro-c.htm?sku=31284)
+and [8RO-C documentation](https://www.waveshare.com/wiki/ESP32-S3-ETH-8DI-8RO-C)
+for implementation.
+
+The owner also supplied the
+[8DO product-family page](https://www.waveshare.com/product/esp32-related/boards-kits/esp32-s3/esp32-s3-poe-eth-8di-8do.htm)
+and [resources/documents page](https://docs.waveshare.com/ESP32-S3-POE-ETH-8DI-8DO/Resources-And-Documents).
+Keep these as related references; check each example, pin mapping, and output
+driver against the selected 8RO-C board and revision before use.
+
+Record board revision, firmware/toolchain, CAN pin mapping and termination,
+backbone connection, power/PoE arrangement, Ethernet configuration, input and
+relay assignments, available signals, and device identities. Establish passive
+acquisition and timestamps first. The onboard CAN hardware still needs the
+NMEA 2000 firmware/adapter path and Signal K integration to be implemented.
+
+Waveshare lists a 7–36 V terminal supply and relay contact ratings up to 30 V DC
+or 250 V AC. Record circuit/load requirements and any interface components before
+assigning outputs; the boat's 48 V DC system needs a compatible interface design.
+These manufacturer limits are planning inputs, not approval of a circuit design.
 
 Signal K ingestion and data mapping are part of this project's scope. Start with
 the [Signal K project](https://signalk.org/) and
