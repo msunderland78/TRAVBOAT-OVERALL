@@ -22,8 +22,11 @@ data exclusions before the first child commit.
 3. Make and validate a focused change. In the parent, run `make check`.
 4. Review `git diff`, explicitly stage intended paths, and inspect
    `git diff --cached --stat` and the staged diff before committing.
-5. Commit the completed work, then run `make sync` in the parent. In a child,
-   use its equivalent fetch/fast-forward/push workflow.
+5. Commit the completed work with the correct attribution. For Codex-generated
+   changes, use `bash scripts/commit-ai.sh -m "Message"` or `-F message-file`,
+   then inspect `git log -1 --format=fuller`. Follow the
+   [AI attribution policy](ai-attribution.md). Run `make sync` in the parent;
+   in a child, use its equivalent fetch/fast-forward/push workflow.
 
 `make sync` requires a clean tracked/untracked worktree (ignored files do not
 count), an existing commit, an attached branch, and `origin`. It fetches first,
@@ -46,7 +49,8 @@ or supply the Gitea username and token through Git's credential prompt or a
 temporary askpass helper. Do not put the token in a URL, command argument, Git
 configuration, documentation, CI output, or a committed script. Do not shell
 `source` an environment file. Parse required keys as data and keep values out of
-tool output. `GITEA_EMAIL` may be used as local commit identity when appropriate.
+tool output. `GITEA_EMAIL` is the owner's account email; do not use it for
+Codex authorship. Push authentication and commit identity are separate.
 
 The scaffold's scripts do not read credentials. Runtime services must receive
 only their own environment variables or secret files. Never use `GLOBAL.env`

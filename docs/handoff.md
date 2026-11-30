@@ -23,6 +23,14 @@ The parent ignores the entire tree. `GLOBAL.env` exists locally, is ignored,
 and contains the Gitea tooling credentials; its contents were preserved and
 permissions restricted to the owner. Ignored local storage directories exist.
 
+The owner requires AI work to be visibly attributed to CODEX. New Codex work
+must use `scripts/commit-ai.sh`, setting both author and committer to
+`CODEX <noreply@openai.com>` and adding an AI trailer. Normal human Git settings
+remain intact. Ten earlier AI commits used the owner's identity; their hashes
+are recorded in the [AI attribution audit](operations/ai-attribution.md).
+Their published metadata has not been rewritten. Pushes still authenticate as
+the owner through Gitea; GitHub mirror execution has not been inspected here.
+
 ## Decisions to carry forward
 
 | Area | Established direction |
@@ -67,6 +75,9 @@ Scaffold checks, JSON syntax, local documentation links, exact hardware metadata
 and Git exclusions were validated. The sync helper was previously exercised
 against temporary repositories for initial push, fast-forward, dirty-tree
 rejection, and divergence rejection. None of these are hardware acceptance tests.
+The AI commit helper was tested in a temporary repository: author/committer and
+trailer, preserved human configuration and unstaged files, multiline messages,
+and rejection of amend arguments and an in-progress merge.
 
 Suggested next session:
 

@@ -80,6 +80,18 @@ future work. Do not reopen settled model/voltage/runtime choices as unknowns.
   local storage or the owning application's documented storage.
 - Gitea is the authoritative remote; Gitea handles the GitHub mirror. Assume
   anything committed could be mirrored. Do not push directly to GitHub.
+- Attribute Codex-generated work to **CODEX <noreply@openai.com>** as both
+  author and committer, with `AI-Generated-By: OpenAI Codex` in the message.
+  After reviewing and staging only the intended AI work, use
+  `bash scripts/commit-ai.sh -m "Message"` (or `-F message-file`). The helper
+  acts on the current repository. Carry this policy into each child's own
+  instructions when it is initialized. See `docs/operations/ai-attribution.md`.
+- Keep the owner's Git identity available for human work. Do not globally or
+  locally replace it with the AI identity, use `GITEA_EMAIL` for AI authorship,
+  relabel imported/upstream commits, or label unrelated human work as AI work.
+  For mixed work, preserve the human author and disclose Codex with
+  a `Co-authored-by: CODEX <noreply@openai.com>` trailer. Verify the actual
+  author, committer, and message after each AI commit and before pushing.
 - Keep TLS certificate verification enabled. Configure the appropriate CA trust
   if required; never embed credentials in a remote URL or Git configuration.
 - After an authorized unit of work, run the relevant checks, review the diff,

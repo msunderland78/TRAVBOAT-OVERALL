@@ -37,3 +37,9 @@ startup/failure behavior, backup/restore, and upgrade/rollback instructions.
 This directory is a separate repository. The parent's `PROJECTS/` ignore does
 not protect commits made here. Review this repository's own ignore rules before
 adding secrets, captures, source manuals, chart data, or runtime volumes.
+
+Copy and customize the accompanying `AGENTS.md`. Codex-generated commits use
+`CODEX <noreply@openai.com>` as author and committer, plus the
+`AI-Generated-By: OpenAI Codex` trailer. From this child repository, the parent
+helper can be invoked as `bash ../../scripts/commit-ai.sh -m "Message"`.
+Provide an equivalent helper if this repository is used outside that workspace.
