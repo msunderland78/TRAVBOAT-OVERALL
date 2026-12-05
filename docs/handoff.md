@@ -79,9 +79,18 @@ used the existing token through a temporary askpass helper; no secret values or
 Git identity/configuration changes were introduced.
 
 The prior failure was in the shared-daemon execution path. That daemon survived
-CLI and VS Code restarts, while direct CLI mode produced a new process ancestry
-and working network access. The daemon itself remains uncorrected; use the
-verified direct startup for this workstation and future children. The
+CLI and VS Code restarts. A subsequent direct app-server `command/exec` probe
+reproduced the failure and confirmed no loaded daemon sessions. Running
+`codex app-server daemon restart` from the working VS Code terminal replaced
+the serving process and restored TCP access. Authenticated ref checks, fetches,
+and push dry-runs then passed for both repositories through the daemon itself,
+with TLS verification enabled. CLI and daemon remained at version 0.174.0.
+
+Normal daemon mode now works. Use `codex --yolo` / `codex --yolo resume` for the
+owner's requested permissions; `--no-daemon` is no longer required for this
+workstation or future children. No global configuration, OS security, trust,
+or credential change was needed. The exact OS reason for the old process's
+network failure remains unproven. The
 [Git operations note](operations/git-and-secrets.md#known-workstation-connection-issue)
 records the workflow and historical curl fallback. `make sync` uses standard Git
 and still requires credentials to be supplied independently of `GLOBAL.env`.
@@ -95,7 +104,7 @@ guide checksum is unchanged. Navigation's initialization was pushed and its Gite
 and context update was separately pushed and verified at
 `0c49336cbc77627a74b7ff2e2859a83dbaa790ca`. This handoff update follows those
 checkpoints. The initial smart-HTTP fallback preserved history and TLS checks;
-subsequent direct CLI tests established working standard Git access. Generated commits have
+subsequent direct CLI and repaired-daemon tests established working standard Git access. Generated commits have
 CODEX author/committer identity and AI trailers. GitHub sync remains with the owner.
 
 Scaffold checks, JSON syntax, local documentation links, exact hardware metadata,
@@ -108,7 +117,7 @@ and rejection of amend arguments and an in-progress merge.
 
 Suggested next session:
 
-1. Start with `codex --no-daemon` (or `codex --no-daemon resume`) on this workstation,
+1. Start with `codex --yolo` (or `codex --yolo resume`) on this workstation,
    read the checkpoint, and inspect current Git/remote state with protected authentication.
 2. Verify the reported BOATPI5 Ubuntu 26.04/Docker/Compose baseline and SSH key
    access, then inventory storage/power, networking, and available equipment.

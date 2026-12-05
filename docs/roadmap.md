@@ -8,7 +8,7 @@
 - [x] Add local bootstrap, validation, and explicit synchronization helpers.
 - [x] Capture selected hardware, upstream sources, accepted decisions, and a session handoff.
 - [x] Verify standard Git access for parent/navigation using direct Codex CLI (`--no-daemon`).
-- [ ] Repair and retest the shared Codex daemon's LAN access if daemon mode is needed; its underlying permission/filter behavior remains undiagnosed.
+- [x] Restore shared Codex daemon LAN access with its supported restart; verify authenticated standard Git for parent/navigation through that daemon. No routine `--no-daemon` flag is needed.
 - [ ] Register the six independent Gitea repository URLs as they are supplied.
 - [ ] Initialize each application's own repository and baseline when its work begins.
 

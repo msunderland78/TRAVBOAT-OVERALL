@@ -79,32 +79,35 @@ Do not work around errors using `http.sslVerify=false` or `curl -k`.
 
 ## Known workstation connection issue
 
-**Working execution mode verified on 2026-12-04:** start Codex CLI directly from
-the project's directory in VS Code's terminal with:
+**Normal shared-daemon access restored on 2026-12-04.** Start Codex CLI from
+the project's directory in VS Code's terminal. For the owner's requested YOLO mode:
 
 ```sh
-codex --no-daemon
+codex --yolo
 # To resume an existing conversation instead:
-codex --no-daemon resume
+codex --yolo resume
 ```
 
-The installed CLI 0.174.0 supports this flag. It runs without the shared background
-server, including when that server is already running; see the
+`--yolo` controls sandboxing and approval prompts; it does not require bypassing
+the daemon or changing Git authentication. The installed CLI 0.174.0 supports
+these options; see the
 [official CLI reference](https://learn.chatgpt.com/docs/cli/reference).
-This startup method applies to the overall repository and independent children
-on this workstation. Each repository still needs its own correct Gitea `origin`
-and authorized credentials. No per-repository network workaround is needed in
-the verified direct CLI mode. This note does not change global Codex configuration.
+Ordinary `codex` / `codex resume` also use the repaired shared daemon with their
+configured permissions. `--no-daemon` is no longer required. This recovery applies
+to the overall repository and independent children on this workstation. Each
+repository still needs its own correct Gitea `origin` and authorized credentials.
+No per-repository network workaround or global Codex configuration change was needed.
 
 Normal Git `ls-remote`, `fetch origin`, and `push --dry-run` succeeded for both
-`TRAVBOAT-OVERALL` and `TRAVBOAT-NAVSOFT` in the direct session. The tests kept TLS
+`TRAVBOAT-OVERALL` and `TRAVBOAT-NAVSOFT` through the restarted shared daemon.
+The tests kept TLS
 verification enabled and used a temporary askpass helper that read only
 `GITEA_TOKEN` as data, with username `sundema`. The helper passed the token to Git
 without exposing it in arguments, logs, persistent configuration, or files.
 Git does not load `GLOBAL.env` automatically; supply credentials through a
 trusted helper or the documented temporary askpass workflow for unattended sync.
 
-### Failure isolated to the prior shared-daemon execution path
+### Verified daemon recovery
 
 Observed from 2026-11-29 through the initial 2026-12-04 session: agent-run Git
 resolved Gitea correctly but failed before TLS with `No route to host`. Both
@@ -114,12 +117,37 @@ successfully authenticated with the existing token.
 
 CLI and VS Code restarts left the same background Codex server running. After
 starting with `--no-daemon`, command ancestry ran directly under VS Code and
-normal Git succeeded. This establishes a working execution mode; the underlying
-shared daemon's macOS permission/network-filter behavior has not been repaired
-or conclusively diagnosed. Do not claim a certificate, token, Gitea server, or
-particular app permission was the cause. If daemon mode is needed, investigate
-and test that path separately. Recheck the actual command process and connection
-before changing permissions or repeatedly restarting the CLI.
+normal Git succeeded. That established a temporary workaround.
+
+On 2026-12-04, an independent probe connected to the existing daemon's Unix
+WebSocket using the documented [app-server protocol](https://learn.chatgpt.com/docs/app-server).
+`thread/loaded/list` reported zero loaded sessions. `command/exec`, with the
+owner-requested unrestricted execution policy, reproduced `No route to host`
+for a direct TCP connection and the Git connection failure. The serving process
+had started on December 3 under a background process from November 30.
+
+From the working VS Code terminal, this supported command replaced the serving
+process:
+
+```sh
+codex app-server daemon restart
+```
+
+The same daemon probe then established TCP access and completed authenticated
+Git ref checks, fetches, and push dry-runs for both repositories. The CLI and
+daemon were both version 0.174.0 before and after the restart. The tests executed
+inside the daemon without creating model turns; they did not merely recheck the
+working direct CLI environment. TLS verification remained enabled, and no token,
+CA, firewall, Git identity, or global Codex configuration was changed.
+
+The old process's precise macOS permission/filter cause remains unproven, but
+the observed connection failure is resolved. Do not infer a certificate, token,
+Gitea server, or particular app permission was the cause. If it recurs, inspect
+the command's actual process ancestry and daemon status with
+`codex app-server daemon version`; compare TCP/TLS/authentication failures before
+changing settings. Coordinate with active daemon sessions before restarting.
+`--no-daemon` remains available for diagnosis or temporary recovery, not routine
+startup. A VS Code or CLI restart alone is not a daemon restart.
 
 ### Historical fallback
 
@@ -127,7 +155,7 @@ Initialization commits were synchronized using Git smart HTTP over the working
 curl transport. These were normal commit/pack transfers preserving remote
 history, not API-created replacement commits or force-pushes. The one-off
 transport code is not installed in `scripts/sync.sh`; `make sync` uses standard
-Git. Prefer the verified direct CLI mode for ongoing work.
+Git. Use the repaired normal daemon mode for ongoing work.
 
 If the same verified fallback is needed, preserve these checks:
 
