@@ -1,7 +1,8 @@
 # Pi commissioning outline
 
-Status: planning checklist, not an installer. No host changes are performed by
-the current scaffold.
+Status: commissioning checklist. The first [bench inventory](boatpi5-bench-inventory.md)
+is complete; navigation has a dedicated isolated proof and boot-service workflow.
+Full host/hardware commissioning is not complete.
 
 ## Confirm the platform
 

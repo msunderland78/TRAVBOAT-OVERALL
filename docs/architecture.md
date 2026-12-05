@@ -3,14 +3,16 @@
 Status: proposed architecture, except for the repository boundaries accepted in
 [ADR 0001](decisions/0001-repository-boundaries.md) and Cerbo Node-RED runtime
 placement accepted in [ADR 0002](decisions/0002-cerbo-node-red-runtime.md), plus
-shared Signal K integration in [ADR 0003](decisions/0003-shared-signal-k-integration.md).
+shared Signal K integration in [ADR 0003](decisions/0003-shared-signal-k-integration.md). The isolated navigation
+bench access boundary is accepted in [ADR 0004](decisions/0004-navigation-bench-access.md).
 
 ## Target and ownership
 
 The owner reports the onboard host BOATPI5 is a Raspberry Pi 5 with 16 GB RAM
 running Ubuntu Server 26.04, with Docker and Compose configured and workstation
-SSH public-key access. Direct verification of architecture/versions and the
-storage arrangement remains pending. Docker/Compose is available for suitable
+SSH public-key access. The [2026-12-04 inventory](operations/boatpi5-bench-inventory.md) directly verified
+Pi 5/ARM64, Ubuntu 26.04.1, Docker 29.10.1, Compose 5.8.1 and NVMe storage.
+Full host commissioning remains pending. Docker/Compose is available for suitable
 workloads; host services may be needed for devices, multicast, or native graphics.
 NGINX is the intended HTTP entry point. This scaffold has not installed these
 components or commissioned the host.

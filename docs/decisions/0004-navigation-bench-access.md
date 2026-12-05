@@ -8,8 +8,9 @@
 ## Decision
 
 Start the navigation workbook with one isolated Xfce/TigerVNC desktop and a
-separate TLS noVNC helper. Publish their selected host ports on IPv4 loopback
-only. Reach both through the existing verified SSH connection, including over
+separate TLS noVNC helper. Expose mode-0600 Unix sockets beneath owner-only host
+directories; publish no Pi TCP ports. Reach both through the existing verified
+SSH connection with local Mac TCP-to-remote-socket forwarding, including over
 the owner's external routed VPN infrastructure. Keep an internal Docker bridge,
 no navigation feeds, no mapped USB/DRI, and no new Pi VPN or LAN listener.
 
@@ -38,3 +39,11 @@ Parent HTTPS/NGINX, authenticated shared access, denied-source testing, IPv6,
 Tailscale and DMVPN route proofs remain separate acceptance work. The MacBook
 is first; the owner reports an iPad Air M4 on iPadOS 27.2.1 for later tests.
 Neither chart usability nor navigation-data acceptance follows from this proof.
+
+## Runtime refinement
+
+The initial Docker 29.10.1 experiment accepted requested loopback port bindings
+but created no host listeners for containers attached only to the internal
+bridge. Rather than adding an externally connected network, use the supported
+TigerVNC and websockify Unix sockets with OpenSSH forwarding. Record this failed
+experiment and validate native/TLS/WebSocket access through the replacement.

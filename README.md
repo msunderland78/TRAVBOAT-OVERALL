@@ -3,13 +3,14 @@
 The integration and operations home for a connected boat built around a
 **BOATPI5: Raspberry Pi 5 with 16 GB RAM**, **Ubuntu Server 26.04**, and a shared
 browser interface. The owner reports Docker and Compose are configured and
-workstation SSH public-key access is available. Direct host verification remains
-pending; NGINX is the intended web entry point.
+workstation SSH public-key access is available. The [first host inventory](docs/operations/boatpi5-bench-inventory.md) has directly
+verified the platform and tools; full commissioning remains pending. NGINX is
+the intended shared web entry point.
 
 **Status: initial project scaffold.** This repository currently contains project
 guidance, architecture proposals, integration conventions, and development
-helpers. It does not yet install software, run services, display live boat data,
-or control hardware.
+helpers. A parent boot unit now coordinates the navigation repository’s isolated desktop
+proof. The portal, live boat data and hardware control remain unimplemented.
 
 Gitea repository:
 <https://gitea.sundesign.local:3500/sundema/TRAVBOAT-OVERALL.git>
@@ -35,7 +36,8 @@ commands will have separate responsibilities and access controls.
 
 The owner already has Tailscale and Cisco DMVPN on dedicated hardware outside
 BOATPI5. Navigation has a researched, proposed container-desktop design and
-acceptance plan in its independent repository; implementation has not begun.
+acceptance plan in its independent repository; the isolated desktop proof is now
+being implemented and tested, with all navigation inputs disabled.
 The parent coordinates the existing VPN routes, shared web entry, storage mounts,
 and marine-data services needed by that plan.
 

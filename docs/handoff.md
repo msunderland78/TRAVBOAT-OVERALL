@@ -1,7 +1,41 @@
 # Session handoff
 
-Updated: 2026-12-04. Navigation now has an independent repository scaffold.
+Updated: 2026-12-04. Navigation now has an isolated desktop proof on BOATPI5.
 Recheck `git status`, remote state, and child directories at the next session.
+
+## Current BOATPI5 / navigation implementation checkpoint
+
+The owner authorized implementation and MacBook-first testing. The first
+[direct inventory](operations/boatpi5-bench-inventory.md) verified Pi 5 Model B
+Rev 1.1, Ubuntu 26.04.1 ARM64, kernel 7.0.0-1024-raspi, Docker 29.10.1,
+Compose 5.8.1 and 465.8 GiB NVMe storage. Existing key SSH works. Docker requires
+sudo; the owner explicitly authorized its GLOBAL.env password for sudo only.
+No Docker group, sudoers, SSH trust, routing or VPN configuration was changed.
+
+The parent owns an enabled `navigation-probe.service` and private unit paths;
+the child supplies the images/Compose from source
+`00f21adf8c09dc7871102253633dd2ebb3dd1ce6`. The isolated Xfce/TigerVNC/noVNC proof
+uses owner-only Unix access sockets forwarded over SSH, an internal Docker
+bridge, no published host TCP ports and no mapped devices or marine inputs.
+See [ADR 0004](decisions/0004-navigation-bench-access.md) and the
+[child test record](../PROJECTS/OpenCPN-qtVlm/docs/testing/2026-12-04-desktop-probe.md).
+
+Server/protocol checks, helper isolation, clean stop/start and saved-file
+persistence after desktop recreation passed. A stopped backup was copied to the
+Mac and its hash verified; it predates the final health-check correction and
+is not a release restore proof. Host reboot, offline/full restore/soak, actual
+Mac/iPad comfort, VPN paths and boat/data integration remain untested. G1 is open;
+OpenCPN and qtVlm are not installed. Parent shared HTTPS/NGINX remains future work.
+
+The MacBook is first. The owner reports an iPad Air M4 on iPadOS 27.2.1 for later
+testing. Continue the child Mac guide, not another initial inventory. Hardware
+recovery access must be confirmed before a later reboot. Credentials/raw host
+settings remain ignored; Gitea ownership and independent history are unchanged.
+
+## Historical planning context
+
+The following planning/initialization observations predate that implementation;
+the checkpoint above supersedes their NOT RUN statements.
 
 Navigation subsequently completed research and a
 [deployment/acceptance plan](../PROJECTS/OpenCPN-qtVlm/docs/deployment-plan.md)
@@ -27,7 +61,7 @@ hardware outside BOATPI5. This is established context; the exact routes, source
 NAT, firewall rules and application endpoints still need inspection. The parent
 coordinates these boundaries and shared services; no Pi VPN deployment is planned.
 
-## Current state
+## Historical initialization state
 
 The overall repository is initialized on `main` with Gitea `origin` at
 `https://gitea.sundesign.local:3500/sundema/TRAVBOAT-OVERALL.git`. The owner manages
@@ -46,7 +80,7 @@ On 2026-12-04, `PROJECTS/OpenCPN-qtVlm` was initialized independently as
 `https://gitea.sundesign.local:3500/sundema/TRAVBOAT-NAVSOFT.git`. It has its own
 README/AGENTS, deployment/configuration folders, handoff/operations/integration
 notes, exclusions, and checks. The owner-supplied Webtop deployment reference was
-preserved unchanged and subsequently reviewed in the deployment plan. The registry records its URL and scaffold
+preserved unchanged and subsequently reviewed in the deployment plan. The registry records its URL and desktop-proof
 status; the other five repository URLs remain unset. The parent still ignores
 the entire tree, with no submodules or child contents tracked here.
 
@@ -143,11 +177,11 @@ Suggested next session:
 
 1. Start with `codex --yolo` (or `codex --yolo resume`) on this workstation,
    read the checkpoint, and inspect current Git/remote state with protected authentication.
-2. Verify the reported BOATPI5 Ubuntu 26.04/Docker/Compose baseline and SSH key
-   access, then inventory storage/power, networking, and available equipment.
-3. Continue navigation in its own repository using workbook Steps 00–01 when
-   implementation is requested: prepare test records and inspect BOATPI5 read-only.
-   Then prove desktop access and both applications without navigation inputs;
+2. Review the completed BOATPI5 inventory and navigation proof; physical
+   power/recovery commissioning and external VPN routes remain unverified.
+3. Continue navigation in its own repository at the MacBook operator test and
+   workbook Steps 03–04. The desktop proof runs; applications wait for G1.
+   Prove desktop access and both applications without navigation inputs;
    actual data is the final campaign after software acceptance. The original Webtop
    guide is an unchanged Gemini reference, not executable instructions.
    Register/initialize other children as needed.

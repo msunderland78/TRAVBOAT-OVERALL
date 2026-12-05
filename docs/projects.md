@@ -1,8 +1,8 @@
 # Initial application scopes
 
 All six workspace directories are retained. Navigation has an independent
-repository scaffold; the other five remain planned. Application implementation
-stacks and directly verified hardware inventory remain to be established.
+repository and isolated desktop proof; the other five remain planned. The first
+BOATPI5 inventory is recorded; application/hardware acceptance remains open.
 
 ## Documents — `PROJECTS/DOCUMENT-REPO`
 
@@ -61,11 +61,13 @@ control messages.
 Repository:
 [TRAVBOAT-NAVSOFT](https://gitea.sundesign.local:3500/sundema/TRAVBOAT-NAVSOFT).
 Initialized on 2026-12-04 with its own README, instructions, deployment/configuration
-folders, operations notes, and checks. This is a scaffold, not a deployed service.
+folders, operations notes, and checks. The first isolated desktop proof now runs;
+OpenCPN and qtVlm installation still awaits the desktop/client gate.
 The owner-supplied `Deploy OpenCPN on Ubuntu Webtop.txt` is preserved unchanged
 and reviewed as a Gemini research input. The owner reports the primary host BOATPI5 is a Raspberry Pi 5 with
 16 GB RAM running Ubuntu Server 26.04, with Docker/Compose configured and
-workstation SSH public-key access; direct host inspection is pending.
+workstation SSH public-key access. The [first inventory](operations/boatpi5-bench-inventory.md)
+now directly verifies those facts and exact versions.
 
 Navigation's [deployment and acceptance plan](../PROJECTS/OpenCPN-qtVlm/docs/deployment-plan.md)
 is now available in the standard workspace, or in
@@ -73,14 +75,16 @@ is now available in the standard workspace, or in
 It proposes two persistent desktop containers, VNC/noVNC sharing each app's
 session, and an optional xrdp gateway to validate. It includes network/optional USB inputs,
 local chart/state persistence, native qtVlm mobile workflows, future SMB/NFS,
-and staged deployment/acceptance tests. The owner requested planning only;
-the ADR remains proposed and no service has been installed.
+and staged deployment/acceptance tests. The owner subsequently authorized implementation. The desktop prototype is
+accepted for testing; application and production access decisions still need
+workbook evidence.
 
 The separate [implementation workbook](../PROJECTS/OpenCPN-qtVlm/docs/implementation-workbook.md)
 ([Gitea copy](https://gitea.sundesign.local:3500/sundema/TRAVBOAT-NAVSOFT/src/branch/main/docs/implementation-workbook.md))
 turns that design into ordered actions, test records, usability/performance targets,
 diagnosis and acceptance gates. The owner requires software validation first,
-with actual navigation data last. All workbook execution steps are NOT RUN.
+with actual navigation data last. Steps 00–02 have a Mac-only bench baseline;
+Step 03 has server/protocol evidence. G1 remains open pending real-client tests.
 
 The owner already supplies Tailscale and Cisco DMVPN through dedicated hardware
 outside BOATPI5. The parent owns route/firewall, web-entry and host-mount

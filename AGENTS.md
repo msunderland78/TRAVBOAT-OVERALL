@@ -9,8 +9,9 @@ for application scopes and upstream links, and `docs/roadmap.md` for open work.
 Read `docs/architecture.md`, `docs/integration.md`, and the relevant accepted ADRs
 before making architectural changes. The owner reports BOATPI5 is a Raspberry
 Pi 5 with 16 GB RAM running Ubuntu Server 26.04, with Docker/Compose configured
-and workstation SSH public-key access. Direct host/version verification remains
-pending. NGINX is intended; application deployment models and exact software
+and workstation SSH public-key access. The [first host inventory](docs/operations/boatpi5-bench-inventory.md) now verifies
+Pi 5/ARM64, Ubuntu 26.04.1, Docker 29.10.1, Compose 5.8.1 and NVMe storage.
+Full host/hardware commissioning remains pending. NGINX is intended; application deployment models and exact software
 versions still need selection.
 
 This repository owns shared infrastructure, the future browser portal,
