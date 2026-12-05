@@ -1,0 +1,18 @@
+[Unit]
+Description=TRAVBOAT isolated navigation applications bench
+Requires=docker.service
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+# Root-owned mode-0600 file containing reviewed Compose project and paths only.
+EnvironmentFile=/etc/travboat/navigation.env
+ExecStart=/usr/bin/docker compose --project-name ${NAV_COMPOSE_PROJECT} --project-directory ${NAV_REPO_DIR} --env-file ${NAV_SETTINGS_FILE} -f ${NAV_COMPOSE_FILE} up -d --no-build --pull never --wait --wait-timeout 120
+ExecStop=/usr/bin/docker compose --project-name ${NAV_COMPOSE_PROJECT} --project-directory ${NAV_REPO_DIR} --env-file ${NAV_SETTINGS_FILE} -f ${NAV_COMPOSE_FILE} stop --timeout 45
+TimeoutStartSec=150
+TimeoutStopSec=70
+
+[Install]
+WantedBy=multi-user.target
