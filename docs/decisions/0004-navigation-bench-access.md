@@ -64,6 +64,8 @@ The focused comparison subsequently passed with actual OpenCPN V3D rendering,
 corrected chart display, authentication and recreation. The parent application
 service now selects that project on the existing sockets; the software baseline
 is stopped with separate state and saved selectors. This selects a bench runtime,
-not full software acceptance. Operator comfort and the broader workbook remain
-open. See the child's current handoff for the immutable runtime revision and
-its application record for GPU settings, failures and rollback.
+not full software acceptance. The owner subsequently confirms both Mac clients
+are much better, with TigerVNC perhaps slightly faster than Firefox. Formal
+workflow ratings and the broader workbook remain open. See the child's current
+handoff for the immutable runtime revision and its application record for GPU
+settings, failures and rollback.

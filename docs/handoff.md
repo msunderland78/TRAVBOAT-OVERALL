@@ -43,8 +43,11 @@ correctness guarantee.
 
 The owner's prior software-canvas rating was 7–8/10 with similar pan/zoom lag in
 TigerVNC and Firefox. The corrected GPU benchmark shows quicker panning and
-lower app CPU use, but final zoom redraw was not faster. The owner GPU comfort
-retest is pending. Existing Mac URLs/password and key SSH tunnel are unchanged.
+lower app CPU use, but final zoom redraw was not faster. The owner now reports
+both clients are much better with V3D, with TigerVNC perhaps slightly faster than
+Firefox. Retain this positive qualitative result and the selected graphics
+settings; no new numeric score or full workflow acceptance was supplied.
+Existing Mac URLs/password and key SSH tunnel are unchanged.
 Ten-minute unsaved-session continuity previously passed by owner report. Mac-only
 single-operator access supports Step 05; full G1, iPad/observer tests and optional
 RDP remain open. An iPad Air M4 / 27.2.1 is reported for later work.

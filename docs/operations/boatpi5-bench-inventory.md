@@ -67,7 +67,9 @@ software project/profile/image is stopped and retained. Actual OpenCPN logs
 identify V3D 7.1.10.2, OpenGL 3.1 and GLSL 1.40 using Mesa 25.2.8 and upstream
 TigerVNC 1.16.2 in Ubuntu 24.04 userspace. Focused chart rendering and recreation
 pass with Xfce compositing and OpenCPN's artifact-producing cached-pan option
-disabled. Both existing Mac endpoints remain available. Operator comfort,
-headless boot, sustained load, moving targets and radar remain untested. See the
+disabled. Both existing Mac endpoints remain available. The owner reports both
+clients are much better, with TigerVNC perhaps slightly faster than Firefox.
+Formal workflow ratings, headless boot, sustained load, moving targets and radar
+remain untested. See the
 [child record](../../PROJECTS/OpenCPN-qtVlm/deployment/opencpn/README.md) for pins,
 permissions, actual measurements and retained failure evidence.
