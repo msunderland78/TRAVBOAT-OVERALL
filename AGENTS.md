@@ -54,6 +54,10 @@ requirements, not evidence of installed or tested hardware/software.
   BOATPI5. Navigation's proposed remote desktops use that routed access; do not
   assume the Pi has a VPN interface or deploy a replacement VPN as part of it.
   Its implementation/acceptance plan and proposed ADR live in the navigation repo.
+- Navigation's implementation workbook requires software usability, offline
+  operation and recovery on the bench with inputs disabled first. Isolated
+  replay follows software acceptance; actual navigation feeds and boat/USB
+  integration are last. Do not make marine data a prerequisite of its desktop proof.
 
 Detailed sources and integration boundaries live in the linked project docs.
 Record new decisions there and keep this summary aligned when they affect

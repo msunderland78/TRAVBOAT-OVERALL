@@ -11,6 +11,17 @@ persistent application desktops, native VNC/noVNC and an optional xrdp gateway
 to validate, with network/USB input, local state/charts, native qtVlm mobile, and
 later host-managed SMB/NFS. No host inspection, image build or deployment occurred.
 
+The owner subsequently requested a separate
+[step-by-step implementation/test workbook](../PROJECTS/OpenCPN-qtVlm/docs/implementation-workbook.md)
+([Gitea copy](https://gitea.sundesign.local:3500/sundema/TRAVBOAT-NAVSOFT/src/branch/main/docs/implementation-workbook.md)).
+It now defines software usability, client/VPN, persistence/offline, recovery and
+soak tests first, with all navigation inputs disabled. Isolated replay follows
+software acceptance; actual navigation data and boat/USB integration are last.
+The owner endorsed the high-level goals, not an already tested implementation.
+All execution steps remain NOT RUN; this update is documentation only.
+Both repository checks passed, including the child's local documentation links;
+future command examples were syntax-checked without running them on BOATPI5.
+
 The owner clarified that Tailscale and Cisco DMVPN already run on dedicated
 hardware outside BOATPI5. This is established context; the exact routes, source
 NAT, firewall rules and application endpoints still need inspection. The parent
@@ -134,9 +145,10 @@ Suggested next session:
    read the checkpoint, and inspect current Git/remote state with protected authentication.
 2. Verify the reported BOATPI5 Ubuntu 26.04/Docker/Compose baseline and SSH key
    access, then inventory storage/power, networking, and available equipment.
-3. Continue navigation in its own repository using the completed deployment plan
-   when implementation is requested: inspect BOATPI5, prove a shared desktop on
-   Mac/iPad, then validate application packaging and licenses. The original Webtop
+3. Continue navigation in its own repository using workbook Steps 00–01 when
+   implementation is requested: prepare test records and inspect BOATPI5 read-only.
+   Then prove desktop access and both applications without navigation inputs;
+   actual data is the final campaign after software acceptance. The original Webtop
    guide is an unchanged Gemini reference, not executable instructions.
    Register/initialize other children as needed.
 4. Choose the shared Signal K placement and implement a small read-only

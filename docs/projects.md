@@ -76,6 +76,12 @@ local chart/state persistence, native qtVlm mobile workflows, future SMB/NFS,
 and staged deployment/acceptance tests. The owner requested planning only;
 the ADR remains proposed and no service has been installed.
 
+The separate [implementation workbook](../PROJECTS/OpenCPN-qtVlm/docs/implementation-workbook.md)
+([Gitea copy](https://gitea.sundesign.local:3500/sundema/TRAVBOAT-NAVSOFT/src/branch/main/docs/implementation-workbook.md))
+turns that design into ordered actions, test records, usability/performance targets,
+diagnosis and acceptance gates. The owner requires software validation first,
+with actual navigation data last. All workbook execution steps are NOT RUN.
+
 The owner already supplies Tailscale and Cisco DMVPN through dedicated hardware
 outside BOATPI5. The parent owns route/firewall, web-entry and host-mount
 coordination for the navigation design. Do not assume a Pi VPN interface.
@@ -96,9 +102,12 @@ Record qtVlm's applicable license and redistribution terms before packaging.
 See [OpenCPN's project](https://github.com/OpenCPN/OpenCPN) and
 [Meltemus product terms](https://www.meltemus.com/index.php/en/meltemus-licences).
 
-Initial proof: feed the same recorded position/AIS data to each candidate and
-document chart/display behavior, supported inputs, CPU/RAM cost, and an achievable
-browser access method. This scaffold does not choose a winner.
+Initial proof: validate both applications with static charts, invented routes,
+saved weather files, native/browser access, persistence, offline startup, recovery
+and measured usability, with all navigation inputs disabled. After software
+acceptance, test isolated recorded/synthetic position/AIS and failure behavior.
+Actual feeds, optional USB and boat integration are the final stage. This
+scaffold does not choose a winner or establish boat readiness.
 
 ## Radar — `PROJECTS/RAYMARINE-RADAR`
 
