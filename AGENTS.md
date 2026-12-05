@@ -95,8 +95,12 @@ Subsequent file work now provides an owner-selected Finder share under
 [ADR 0008](docs/decisions/0008-navigation-exchange-smb.md). The owner explicitly
 authorized the same BOATPI5 username/full password and `192.168.0.0/16` restriction.
 Parent `navigation-smb.service` exports the child exchange directory only, private
-TCP 445 with required SMB3 encryption/signing; live profiles/charts/secrets stay
-outside. Distro Samba units remain masked. Preserve this policy and consult
+TCP 445 with required SMB3 encryption/signing; live profiles/secrets and original
+ENC libraries stay outside. The owner's later legacy RNC request adds only
+`Charts/NOAA-RNC/{Archives,Charts}` within the existing exchange directory; the
+child registers the latter for chart reading. That RNC library is deliberately
+Finder-writable; archive receipt/extraction/rendering remain pending.
+Distro Samba units remain masked. Preserve this policy and consult
 [operations](docs/operations/navigation-smb.md). Password rotation must update the
 separate passdb explicitly. The child records Mac transfer/reconnect and isolated
 object-database restore/layer tests; full archive/upgrade rollback and new-service

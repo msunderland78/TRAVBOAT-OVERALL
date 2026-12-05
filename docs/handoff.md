@@ -1,5 +1,16 @@
 # Session handoff
 
+## Navigation RNC staging follow-up
+
+The owner requested space for a legacy NOAA RNC archive that is still downloading.
+The child prepared `Charts/NOAA-RNC/{Archives,Charts}` inside the existing exchange
+share and registered only the extracted `Charts` directory in OpenCPN. This
+specific RNC library is intentionally Finder-writable. No parent service, export,
+mount or access-policy change occurred; original ENC libraries/profiles remain
+private. A small SMB upload matched inside the container; bulk transfer,
+extraction and chart validation remain pending. See the
+[child file guide](../PROJECTS/OpenCPN-qtVlm/docs/opencpn-file-management.md#legacy-noaa-raster-chart-library).
+
 ## Current navigation internet checkpoint
 
 The owner explicitly wants normal outbound internet behind the upstream firewall.

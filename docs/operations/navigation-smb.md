@@ -20,6 +20,15 @@ object versus file operations, backups, layers and known import limitations.
 Use unique versioned filenames; network-file deletion/overwrite has no configured
 server recycle bin. The share contains no live database or secret-bearing archive.
 
+The owner's subsequent legacy NOAA RNC request uses
+`Charts/NOAA-RNC/Archives` for the download and `Charts/NOAA-RNC/Charts` for
+extracted charts within this same export. OpenCPN registers the latter directory
+through its existing local `/exchange` mount. Thus this specific chart library is
+Finder-writable; the original ENC libraries and profiles remain outside the share.
+No Samba service/configuration or source-policy change was needed. The folders
+and small SMB/container transfer check pass; the 5.7 GB archive is still downloading,
+so bulk transfer/extraction/rendering are pending in the child file guide.
+
 ## Installation and boundary
 
 Installed from signed Ubuntu resolute-security ARM64 packages: `samba` and
