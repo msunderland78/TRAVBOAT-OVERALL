@@ -1,7 +1,9 @@
 # AI work attribution
 
-Policy established by the owner on 2026-11-30: work produced by Codex must be
-clearly identifiable as AI work in Git, Gitea, and the GitHub mirror.
+Policy established by the owner on 2026-11-30 and extended on 2026-12-05:
+work produced with Codex must remain clearly identifiable as AI work and credit
+the owner's collaboration on GitHub. This applies to TRAVBOAT-OVERALL, all six
+registered sub-projects, and future TRAVBOAT sub-projects.
 
 ## New commits
 
@@ -10,6 +12,13 @@ For Codex-generated work, use:
 - Author: `CODEX <noreply@openai.com>`
 - Committer: `CODEX <noreply@openai.com>`
 - Commit-message trailer: `AI-Generated-By: OpenAI Codex`
+- Owner trailer: `Co-authored-by: Matthew Sunderland <210285349+msunderland78@users.noreply.github.com>`
+
+The owner's public GitHub account is `msunderland78`, ID `210285349`. Its
+ID-based noreply address follows [GitHub's documented format](https://docs.github.com/en/account-and-profile/reference/email-addresses-reference).
+Use this address for the co-author trailer; do not substitute Gitea credentials
+or the owner's unlinked work email. The helper adds both trailers without
+duplicating identical existing trailers, including with `-F` messages.
 
 Review and stage the intended files, then run from the repository being changed:
 
@@ -27,8 +36,17 @@ the standard workspace can call `bash ../../scripts/commit-ai.sh` from its root.
 Use ordinary Git with the owner's identity for the owner's own work. Separate
 contributions where practical; for mixed human/AI work, preserve the human
 author and include `Co-authored-by: CODEX <noreply@openai.com>` in the message.
+For mixed owner/AI work whose original human email is unlinked on GitHub, retain
+the original author and add the owner's GitHub-linked co-author trailer too.
 Do not relabel upstream commits as AI work. These are attribution records, not
 cryptographic signatures or evidence of human review.
+
+Only navigation currently has an initialized application repository. The other
+five registered directories were checked on 2026-12-05; four contain local
+reference material and electrical is empty, with no independent Git histories.
+Their future initialization must use the updated `templates/project/AGENTS.md`
+and README plus the parent helper or an equivalent local copy. Preserve unrelated
+upstream authorship and keep local manuals/reference archives out of the parent.
 
 ## Gitea and GitHub identities
 
@@ -36,16 +54,64 @@ The existing Gitea credential authenticates pushes as `sundema`. The author and
 committer stored inside each commit are separate from that pushing account.
 The mirror carries those commit fields and messages to GitHub.
 
-GitHub associates commits with accounts by their author email, so changing only
-the name while retaining the owner's email would not separate attribution.
+GitHub associates authors and co-authors through their email addresses, separately
+from the pushing account. CODEX remains the original author/committer and the
+owner is additionally credited as co-author for their collaborative work.
 See [GitHub's commit-email documentation](https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address).
 The CODEX identity and trailer explicitly disclose AI work; they do not create
 a Gitea bot account, authenticate as an OpenAI GitHub App, or guarantee a GitHub
-bot badge. The GitHub API confirmed the corrected commits' author and committer
-fields on 2026-11-30. A dedicated push account can be configured separately if
-the owner also wants Gitea activity attributed to an automation account.
+bot badge or a separate GitHub AI-usage statistic. GitHub currently associates
+`noreply@openai.com` with `codex`. Co-authorship gives `msunderland78` contribution
+credit while retaining that AI attribution. See [GitHub's co-author documentation](https://docs.github.com/en/pull-requests/how-tos/commit-changes/creating-a-commit-with-multiple-authors).
+The profile graph can take up to 24 hours to refresh after eligible commits
+arrive; see [missing contributions](https://docs.github.com/en/account-and-profile/how-tos/contribution-settings/troubleshooting-missing-contributions).
+
+## Authorized co-authorship correction — 2026-12-05
+
+The owner explicitly requested co-authorship for existing and future work and
+confirmed that it covers the parent and all sub-projects. Before correction,
+all 55 commits already existed in Gitea and GitHub with identical histories:
+29 overall and 26 navigation. Both mirrors had sync-on-commit enabled, a one-hour
+interval and no recorded error. The missing personal contribution credit was
+an attribution issue, not missing synchronization.
+
+The repair adds the owner's GitHub-linked trailer to 28 overall commits and all
+26 navigation commits. Of these, 53 retain CODEX authorship; the navigation
+reference import retains its original human author and existing CODEX co-author.
+The original overall human test commit is unchanged and already associated
+with `msunderland78`. Every original file tree, author/committer identity,
+author/committer date, and original message text is preserved. Only co-author
+trailers and consequent parent references/commit IDs change.
+
+| Repository | Previous main | Rewritten historical checkpoint |
+| --- | --- | --- |
+| TRAVBOAT-OVERALL | `583a689a76a48119106197b2a57faaade72ca9af` | `41c913925adda62de866de1af2d185dd56278f83` |
+| TRAVBOAT-NAVSOFT | `d9b59b0a10871c7a7653896b2d2549a6ef4e07bb` | `1d89b65f32a2b7fdb0e29e3688ba43fee34775f5` |
+
+The [overall commit map](coauthorship-map-2026-12-05.json) and navigation's
+`docs/coauthorship-map-2026-12-05.json` preserve exact old/new mappings. Verified
+pre-repair bundles remain in each repository's ignored
+`backups/coauthorship-2026-12-05/` directory. Both Gitea updates used explicit
+leases against the previous main IDs; GitHub received the correction through
+the existing mirrors. No direct GitHub push or mirror-setting change was used.
+The complete histories and owner co-author recognition were verified on GitHub
+at the rewritten checkpoints above. Subsequent policy/documentation commits
+use the updated helper and normal fast-forward synchronization.
+
+Old clones must preserve local work and deliberately realign, or be replaced by
+fresh clones. Do not merge superseded history back into main. The 2026-11-30
+correction below remains a historical record; its replacement IDs now map through
+the 2026-12-05 map. This specific owner approval is not standing permission to
+rewrite future history or resolve divergence by force.
+
+BOATPI5 was not accessed or changed. Recorded release IDs, runtime selectors,
+images and settings stay as deployed; use the maps to find equivalent new source
+commits without pretending the historical deployment used different IDs.
 
 ## Completed initialization attribution correction
+
+Historical record: these 2026-11-30 replacement IDs were subsequently mapped
+by the authorized 2026-12-05 co-authorship correction above.
 
 On 2026-11-30, the owner explicitly approved correcting the ten initialization
 commits that had inherited the owner's author and committer identity. Those

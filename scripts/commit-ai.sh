@@ -21,5 +21,8 @@ export GIT_AUTHOR_EMAIL='noreply@openai.com'
 export GIT_COMMITTER_NAME='CODEX'
 export GIT_COMMITTER_EMAIL='noreply@openai.com'
 
-exec git commit --author='CODEX <noreply@openai.com>' \
-  --trailer='AI-Generated-By: OpenAI Codex' "$@"
+# Shared attribution for owner-directed work across all TRAVBOAT repositories.
+exec git -c trailer.ifExists=addIfDifferent -c trailer.ifMissing=add \
+  commit --author='CODEX <noreply@openai.com>' \
+  --trailer='AI-Generated-By: OpenAI Codex' \
+  --trailer='Co-authored-by: Matthew Sunderland <210285349+msunderland78@users.noreply.github.com>' "$@"

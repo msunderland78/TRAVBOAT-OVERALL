@@ -9,13 +9,18 @@ deployment procedures when initializing its independent repository.
 - Review and stage intended files explicitly; preserve unrelated work.
 - Codex-generated commits must have author and committer
   `CODEX <noreply@openai.com>` and the `AI-Generated-By: OpenAI Codex` trailer.
+  Include `Co-authored-by: Matthew Sunderland <210285349+msunderland78@users.noreply.github.com>`
+  for owner-directed collaborative work. This policy covers every TRAVBOAT
+  sub-project, including newly initialized repositories.
   In the standard workspace, run
   `bash ../../scripts/commit-ai.sh -m "Message"` from this repository root.
   Use `-F message-file` for longer messages. Provide the same process-scoped
-  identity and trailer if working without the parent helper.
+  identity and both trailers if working without the parent helper.
 - Preserve the owner's normal Git configuration for human commits. For mixed
   contributions, preserve the human author and disclose Codex with
   `Co-authored-by: CODEX <noreply@openai.com>`. Preserve upstream authorship.
+  Use the owner's GitHub-linked co-author trailer for mixed owner/AI work if
+  the original owner email is unlinked. Do not relabel unrelated upstream work.
 - Inspect `git log -1 --format=fuller` before pushing. The Gitea token controls
   push authentication, not authorship. Keep tokens out of commits and output.
 - Follow this repository's own ignore rules; the parent's exclusions do not

@@ -1,0 +1,213 @@
+{
+  "repository": "TRAVBOAT-OVERALL",
+  "date": "2026-12-05",
+  "old_head": "583a689a76a48119106197b2a57faaade72ca9af",
+  "rewritten_head": "41c913925adda62de866de1af2d185dd56278f83",
+  "coauthor": "Co-authored-by: Matthew Sunderland <210285349+msunderland78@users.noreply.github.com>",
+  "backup": "backups/coauthorship-2026-12-05/TRAVBOAT-OVERALL.bundle",
+  "commits": [
+    {
+      "old": "35385275344f38ea24044e8bf54cb7c360957617",
+      "new": "35385275344f38ea24044e8bf54cb7c360957617",
+      "tree": "c9e1cd2d012d408d08c783a461f34c354a04a54b",
+      "owner_coauthor_added": false,
+      "subject": "Add test.txt"
+    },
+    {
+      "old": "8df24043498e1c20e6173a0ba225a34f5e240a2a",
+      "new": "66f7cd5dc9ccff56bc26b85c9e2631595fd8aaf2",
+      "tree": "9272394c66d0ab5e5a8f5d6803e03a6f401c9692",
+      "owner_coauthor_added": true,
+      "subject": "Initialize overall boat integration workspace"
+    },
+    {
+      "old": "4fd59d3a4e6b1426c4e944cafc666c6512e75222",
+      "new": "b92ea597f8d63a7dc02a9cd8f63e8ba9c1232d18",
+      "tree": "156f69b42bc2e3cdd4952ac240b25f5c5963098f",
+      "owner_coauthor_added": true,
+      "subject": "Confirm 12, 24, and 48 volt DC electrical scope"
+    },
+    {
+      "old": "e3b9e20337f1730ccb9bd7f557c83b707db97059",
+      "new": "6e868623ec71eda1f0abdf5a47618a69ddc13232",
+      "tree": "69e29fd3a5cf4cb251afc54c2268a65c5433b252",
+      "owner_coauthor_added": true,
+      "subject": "Record Victron Cerbo GX MK3 as specified boat hardware"
+    },
+    {
+      "old": "622c0578281d4b4cbeba495c1a62875c6c3c3a98",
+      "new": "ff7203f5ea3c2a93023e8b7ac9faa215d593c630",
+      "tree": "929f6a34fee2b210e47524adf569b25258847159",
+      "owner_coauthor_added": true,
+      "subject": "Record Victron Node-RED upstream starting points"
+    },
+    {
+      "old": "3e2c14821d4c74a62907912f1755a03ce463fe6e",
+      "new": "f5b487499fc9f50cd16002132b54729cedaa2844",
+      "tree": "9ca96398035d6a45466718c2eccc9f304bca10f0",
+      "owner_coauthor_added": true,
+      "subject": "Confirm Cerbo Node-RED runtime and Exodus Radar starting point"
+    },
+    {
+      "old": "e8091f5ceb7b0fce591db17208d54d7141fb76d3",
+      "new": "3ae91b0e73e459dbf1bace1dc8ca92181a147f15",
+      "tree": "59a1f61c9f93d31b8a4cf48413349b44c96e4cb2",
+      "owner_coauthor_added": true,
+      "subject": "Add shared Signal K work to NMEA and radar project scopes"
+    },
+    {
+      "old": "d0e19ac186d52e284a8607be94b7d99adc405b3b",
+      "new": "c1c3a9b463da9f1e4e88ab25993bab32b987e37b",
+      "tree": "907f615a9140f8c8a59a610ac3c61caab7e81adb",
+      "owner_coauthor_added": true,
+      "subject": "Add RTL-SDR research source and Digital Yacht AIS hardware scope"
+    },
+    {
+      "old": "caee12063918f469021a6bfb6713697bf95cbf6b",
+      "new": "4a974ed721519ab52983e8b225f8cba05a551cec",
+      "tree": "e5c8e53af0c6c86b66145ceb3514b141fb5154bd",
+      "owner_coauthor_added": true,
+      "subject": "Specify Waveshare PoE CAN relay board and documentation"
+    },
+    {
+      "old": "829574bb33a0b10906844cf2ab4ac8ddaa4182dd",
+      "new": "cd1e0afcdba92fe9cadc0fce4fdb5e2263edd14a",
+      "tree": "445e5391c78220fcfcd49f433441956dff6d5df8",
+      "owner_coauthor_added": true,
+      "subject": "Correct Waveshare board selection to ESP32-S3-POE-ETH-8DI-8DO"
+    },
+    {
+      "old": "41e5324a4d9b43fa1c287ce4fa5af4bb8696890a",
+      "new": "4a45919501c68a9e7e44df251d87fdb27bf92087",
+      "tree": "5ec2aeab1aa56be78b5c2a21e2c01bd479f1f682",
+      "owner_coauthor_added": true,
+      "subject": "Consolidate project context and add session handoff"
+    },
+    {
+      "old": "3c98293229d14a46c6de3245d138f69308ec56ea",
+      "new": "d58555e89828047ae26a3ad4c0e3288404ca49bd",
+      "tree": "2cb5590c483d0e2d69b5c611e2ddaf78ee38fe35",
+      "owner_coauthor_added": true,
+      "subject": "Record CODEX authorship and preserve AI work provenance"
+    },
+    {
+      "old": "dc359bfc70dbc476832c0432617e1fdbad46e564",
+      "new": "2d64f41356d9816505b63cdef246b979f5c61c29",
+      "tree": "1484b3bc15a776ca9b4f3338eaca8b9d881de07b",
+      "owner_coauthor_added": true,
+      "subject": "Document completed CODEX attribution correction"
+    },
+    {
+      "old": "b62ed855c4e272f4dc05809d4b1ac3d61924de70",
+      "new": "2648ddaf40809e0bd901c11a7aac31bed3117668",
+      "tree": "cfe517000f8690700f36fe3b6d5f7f0698985609",
+      "owner_coauthor_added": true,
+      "subject": "Correct qtVlm navigation directory and references"
+    },
+    {
+      "old": "0c49336cbc77627a74b7ff2e2859a83dbaa790ca",
+      "new": "9ffa58d88c3f0a4a1996b7a97dd748654ce3640a",
+      "tree": "d69c73f20eadff6f43d4c55f8496b1b62626ed2a",
+      "owner_coauthor_added": true,
+      "subject": "Register navigation repository and reported BOATPI5 baseline"
+    },
+    {
+      "old": "bc7852a1952c190c80fc9cba2831c6c6fd82d288",
+      "new": "74387f155ad922db13041479952de437a30081db",
+      "tree": "1b54ad6d0d9016eeba041c1847e47c7e8c03ab6b",
+      "owner_coauthor_added": true,
+      "subject": "Record verified navigation and parent synchronization"
+    },
+    {
+      "old": "64d1865d0827fe607ba625e146209b65ca633256",
+      "new": "226ff360dc04f2bf316a77eebca77bf705ac5522",
+      "tree": "5ec0046bff1ecabb035d27f19c0587be20bfb29f",
+      "owner_coauthor_added": true,
+      "subject": "Document working Codex CLI startup for all boat projects"
+    },
+    {
+      "old": "79050a6b8817f7526bd69e8082b13e3f69362d7c",
+      "new": "f2d3e010065ce74a42f09e1a4c2cd69ce84a0513",
+      "tree": "48946acc7f35ec988c27e6d78239146e189530f4",
+      "owner_coauthor_added": true,
+      "subject": "Document repaired shared-daemon Git access for all boat projects"
+    },
+    {
+      "old": "09f5a4976bee974fc238525ecd8225058ee72926",
+      "new": "b1ae7569bff52f952146f93cfc275b01976fe273",
+      "tree": "9201057ae9381582dcb3e86d04f8277007b4e535",
+      "owner_coauthor_added": true,
+      "subject": "Record navigation design plan and existing external VPN access"
+    },
+    {
+      "old": "2d12d4b794f3b75db585f12ff24336f80a0b2640",
+      "new": "7fed9887b757dadfaec7107d7dc05d1fa2150f89",
+      "tree": "093f102c91a7936304151bfd3984e9a14a304ede",
+      "owner_coauthor_added": true,
+      "subject": "Align navigation context with software-first validation sequence"
+    },
+    {
+      "old": "c305bc7ac888d5548b3db9994c3e7d7949f73242",
+      "new": "9f4fcc1b6d11865410952d7a68d12d81766a73eb",
+      "tree": "c522bc4d532178318f1e35045e25995df6a22e6c",
+      "owner_coauthor_added": true,
+      "subject": "Define isolated navigation bench access and boot service"
+    },
+    {
+      "old": "70e0abc13442299e7026ffd837edad68ad78bb45",
+      "new": "ce10f7855315b09cd201ebda94fa27fd194e25d8",
+      "tree": "742f660d1df56a39f5bab1d89cfcc6ad725d27bc",
+      "owner_coauthor_added": true,
+      "subject": "Record verified BOATPI5 baseline and navigation bench deployment"
+    },
+    {
+      "old": "40789132e10e3efebfdb8c0701d3e09da9163730",
+      "new": "e2538f73a8b5edc76aae2d78f32cfe16b23c3b55",
+      "tree": "a1e09f68e7fec5bcf41662b2e0a94eb9c24ee977",
+      "owner_coauthor_added": true,
+      "subject": "Add boot unit for the isolated navigation application bench"
+    },
+    {
+      "old": "5005a5890685951a3a9587702fda14b993a4aef0",
+      "new": "59a7067c848d6dd54629443ae0a8a3e77d1ab15d",
+      "tree": "e9be55c944f4ee9329fe9295c3634843399296b4",
+      "owner_coauthor_added": true,
+      "subject": "Record active OpenCPN bench service and host ownership"
+    },
+    {
+      "old": "0e118e83f48858648f4d3622660ff112d7a35c8f",
+      "new": "b04366905ae70904be407044cf8aa7d8246bd949",
+      "tree": "d82730a9d150f682fd079628c324799ad344bb60",
+      "owner_coauthor_added": true,
+      "subject": "Record navigation performance concern and GPU comparison priority"
+    },
+    {
+      "old": "ec64f560102ee115346c50e79dd6a919f2e33e58",
+      "new": "b5539bb6c4a48ffe8fa101be850d1e25c952d304",
+      "tree": "4ad4b44f551274e11203ed524ad0e1187f4ceb2f",
+      "owner_coauthor_added": true,
+      "subject": "Authorize scoped render-node access for navigation GPU comparison"
+    },
+    {
+      "old": "eb54ba1658981ef444e3fedbb63fd3ffd4360f8a",
+      "new": "741fe5a537e147015f09225f4d6a4536bf6f57a1",
+      "tree": "99096d126933f37641d880315fb0632647e9f7cf",
+      "owner_coauthor_added": true,
+      "subject": "Record navigation V3D service selection and scoped GPU access"
+    },
+    {
+      "old": "8dd08b6209c840d583db1aaaebada319674cb99c",
+      "new": "b253a9b6c8f33af6e47b82f52014058c3f0a0717",
+      "tree": "66b1338428b4fb4cf110d06ca43755655c5435c7",
+      "owner_coauthor_added": true,
+      "subject": "Record positive navigation GPU client feedback"
+    },
+    {
+      "old": "583a689a76a48119106197b2a57faaade72ca9af",
+      "new": "41c913925adda62de866de1af2d185dd56278f83",
+      "tree": "decfcdd804af86e03ecf3e4b470af4b6874004da",
+      "owner_coauthor_added": true,
+      "subject": "Save overall navigation checkpoint and next-session instructions"
+    }
+  ]
+}

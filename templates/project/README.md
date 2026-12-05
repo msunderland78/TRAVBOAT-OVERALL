@@ -40,6 +40,8 @@ adding secrets, captures, source manuals, chart data, or runtime volumes.
 
 Copy and customize the accompanying `AGENTS.md`. Codex-generated commits use
 `CODEX <noreply@openai.com>` as author and committer, plus the
-`AI-Generated-By: OpenAI Codex` trailer. From this child repository, the parent
-helper can be invoked as `bash ../../scripts/commit-ai.sh -m "Message"`.
+`AI-Generated-By: OpenAI Codex` trailer and
+`Co-authored-by: Matthew Sunderland <210285349+msunderland78@users.noreply.github.com>`.
+This shared attribution applies to all TRAVBOAT sub-projects. From this child
+repository, invoke the parent helper as `bash ../../scripts/commit-ai.sh -m "Message"`.
 Provide an equivalent helper if this repository is used outside that workspace.

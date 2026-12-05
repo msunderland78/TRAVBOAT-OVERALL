@@ -156,11 +156,13 @@ Read [architecture](docs/architecture.md),
 [project registry](config/projects.json) is the source of truth for workspace
 paths; proposed routes do not mean those pages are implemented.
 
-Codex-generated commits use **CODEX** as author and committer and carry an
-explicit AI trailer. The [AI attribution policy](docs/operations/ai-attribution.md)
-documents the commit helper, GitHub identity implications, and the completed
-correction of earlier AI commits initially recorded under the owner's identity.
-The corrected history was verified on both Gitea and its GitHub mirror.
+Codex-generated commits use **CODEX** as author and committer, carry an explicit
+AI trailer, and credit **Matthew Sunderland (`msunderland78`)** as co-author.
+The owner approved this for existing and future collaborative work in the parent
+and all sub-projects. The [AI attribution policy](docs/operations/ai-attribution.md)
+documents the helper, GitHub contribution credit, backups and commit-ID maps.
+Older clones must be realigned deliberately after the authorized history correction;
+the running navigation deployment retains its recorded source IDs and settings.
 
 After reviewing and committing work, use `make sync` to fetch, fast-forward
 where possible, and push the current parent branch to Gitea. See

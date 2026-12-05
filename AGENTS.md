@@ -122,6 +122,9 @@ future work. Do not reopen settled model/voltage/runtime choices as unknowns.
   anything committed could be mirrored. Do not push directly to GitHub.
 - Attribute Codex-generated work to **CODEX <noreply@openai.com>** as both
   author and committer, with `AI-Generated-By: OpenAI Codex` in the message.
+  Also include `Co-authored-by: Matthew Sunderland <210285349+msunderland78@users.noreply.github.com>`
+  for the owner's collaborative work. This owner-approved policy applies to
+  this project, all six registered sub-projects, and future sub-projects.
   After reviewing and staging only the intended AI work, use
   `bash scripts/commit-ai.sh -m "Message"` (or `-F message-file`). The helper
   acts on the current repository. Carry this policy into each child's own
@@ -132,12 +135,18 @@ future work. Do not reopen settled model/voltage/runtime choices as unknowns.
   For mixed work, preserve the human author and disclose Codex with
   a `Co-authored-by: CODEX <noreply@openai.com>` trailer. Verify the actual
   author, committer, and message after each AI commit and before pushing.
+  Retain the owner's GitHub-linked co-author trailer on mixed owner/AI work
+  when its original author email is not linked to the owner's GitHub account.
+  Do not apply owner co-authorship to unrelated imported/upstream work.
 - Keep TLS certificate verification enabled. Configure the appropriate CA trust
   if required; never embed credentials in a remote URL or Git configuration.
 - After an authorized unit of work, run the relevant checks, review the diff,
   and commit/push the completed changes to its Gitea repository. Preserve unrelated
   work. Never force-push or rewrite remote history to resolve divergence. If
   access fails, retain the local commit and report that synchronization is pending.
+  The 2026-12-05 co-authorship history correction was explicitly authorized;
+  it is not standing permission for future history rewrites. See the attribution
+  audit before realigning any clone based on the former history.
 - `make sync` synchronizes this repository only and requires a clean worktree;
   it does not create commits or synchronize child repositories.
 - Read the known workstation connection note in

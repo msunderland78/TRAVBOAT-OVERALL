@@ -1,7 +1,43 @@
 # Session handoff
 
-Updated: 2026-12-04 local / 2026-12-05 UTC. OpenCPN now uses BOATPI5 V3D graphics.
+Updated: 2026-12-05. Shared GitHub co-authorship repaired; navigation unchanged.
 Recheck Git status, remote state and child directories at the next session.
+
+## GitHub co-authorship checkpoint
+
+The owner requested existing and future AI collaboration to count on their
+GitHub profile while keeping CODEX attribution, explicitly covering this project
+and all sub-projects. The audit found all 55 existing commits already mirrored
+correctly (29 parent, 26 navigation). The issue was attribution, not transport.
+The authorized repair adds Matthew Sunderland's GitHub-linked co-author trailer
+to 54 commits while preserving all original trees, identities and dates; the
+original parent human-only commit remains unchanged. Both helpers, instructions,
+READMEs and future-child templates now specify the shared policy. Human Git
+configuration is unchanged and unrelated upstream work retains its provenance.
+
+Gitea and GitHub histories were verified at rewritten parent checkpoint
+`41c913925adda62de866de1af2d185dd56278f83` and child checkpoint
+`1d89b65f32a2b7fdb0e29e3688ba43fee34775f5`; GitHub recognizes `msunderland78`
+as co-author alongside CODEX. This documentation/helper update follows those
+checkpoints; subsequent work uses normal synchronization. The profile graph may take up
+to 24 hours to refresh. [The attribution audit](operations/ai-attribution.md)
+records the policy, backups, maps and clone recovery cautions.
+
+Both repositories' `make check` passed. Temporary Git-repository tests verified
+both helpers' `-m`/`-F` handling, duplicate-trailer prevention, preservation of
+unstaged work and human configuration, and rejection of amend/in-progress merge
+operations. All 55 historical commits passed exact tree/header/message checks.
+
+The navigation child is the only initialized application repository. Four other
+registered directories contain local reference material, and electrical is
+empty; none has its own Git history yet. The policy applies when each is
+initialized, using the updated project templates and commit helper.
+
+No BOATPI5 access, deployment, service changes or navigation tests were part of
+this repair. All historical deployed source IDs below remain accurate to the
+running releases; map them to their new equivalent IDs when needed. Preserve
+old-clone work before realigning and never merge superseded history into main.
+The next navigation task remains workbook Step 05 as recorded below.
 
 ## End-of-day handoff
 
