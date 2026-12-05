@@ -59,7 +59,20 @@ active/enabled; the child guide records its primary/secondary VNC split. Read th
 changing its service/config/certificates. qtVlm is not installed. All
 navigation inputs, replay and physical outputs remain disabled; overall software
 and boat acceptance remain open. Credentials and raw evidence stay in the child's
-ignored storage; its README/handoff identify the existing Mac tunnel and login file.
+ignored storage; its README/handoff identify current direct access and the login file.
+
+A controlled host reboot on December 5 now passes: navigation/app/HTTPS recovered
+automatically, with verified HTTPS back in 46.5 seconds. The owner confirmed
+physical recovery access; no hard power interruption or restore was tested.
+The legacy Mac tunnel ended at reboot. Bench root/native/HTTPS certificates now
+expire December 31, 2028 at 18:11:27 UTC; internal backend TLS expires 29 seconds
+later. The Mac scoped CA is updated; earlier device profiles need replacement.
+Existing keys/names, listeners/source policies and runtime images are preserved.
+See the child [recovery/file record](PROJECTS/OpenCPN-qtVlm/docs/testing/2026-12-05-recovery-and-files.md).
+The owner handles chart coverage/preferences and defers further access/VPN checks.
+Continue file/object management and a disposable restore/rollback drill. Repeated
+track import/deletion has an observed persistence issue; do not assume apparent
+duplicate deletion is safe. The test track was restored and restart-verified.
 
 ## Established context
 

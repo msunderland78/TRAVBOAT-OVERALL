@@ -36,6 +36,10 @@ Continue OpenCPN work in
 the checkpoint now covers route editing/restarts, a GPX speed workaround,
 isolated chart startup, display resizing and the private HTTPS browser path.
 The child has login/trust references, mobile results and retained rollback setup.
+Clean host reboot now passes; bench certificates run through December 31, 2028.
+Current work covers files/objects and a disposable restore drill, with an observed
+duplicate-track import/deletion issue recorded in the child. The owner handles
+chart preferences/coverage and defers further access/VPN checks.
 Do not repeat completed route tests or start qtVlm while it is on hold.
 
 ## What we are building

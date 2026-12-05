@@ -96,12 +96,17 @@ and reload NGINX, then disable/stop the helper. This restores the prior two-prom
 flow without changing either password or disturbing the desktop.
 
 Temporary trust uses a self-signed root and a server certificate with the
-inspected IP SAN, serverAuth, SKI and AKI, valid for 30 days. The root signing key
-stays on the Mac. The private CSR/server key are retained for the owner's later
+inspected IP SAN, serverAuth, SKI and AKI. At the owner's request both were renewed
+through **December 31, 2028 at 18:11:27 UTC**, retaining existing keys and names.
+The internal localhost backend and its verification copy were also renewed, through
+18:11:56 UTC that day. The root signing key stays on the Mac. The private CSR/server key are retained for the owner's later
 internal-CA process; confirm SANs before signing. The downloadable Apple profile
 contains only the public root certificate, no management payload/private key.
 The owner handles installation and [Apple's explicit trust step](https://support.apple.com/en-us/102390).
-Replace temporary trust through the internal CA before expiry.
+The served profile matches the renewed root. Earlier device profiles still expire
+January 4, 2027; install/trust the replacement to obtain the extended lifetime.
+The Mac scoped native CA is already updated. Internal-CA replacement remains
+available later; do not disable verification to bypass a stale trust profile.
 
 ## Validation and operations
 
@@ -149,5 +154,10 @@ Preserve explicit HTTP/1.1, WebSocket headers and timeouts per
 backend certificate verification. Stop/disable only this unit to remove the
 HTTPS entry; the existing Mac SSH paths and desktop remain available.
 Do not unmask the default site or expose raw VNC as a workaround. Back up private
-config/certificates outside Git. Host reboot, VPN/IPv6, full mobile acceptance,
-production roles/rate policy, recovery and soak remain open.
+config/certificates outside Git. A clean host reboot now passes: verified HTTPS
+returned in 46.5 seconds, services/app started automatically and saved state was
+retained. Renewed live TLS and authenticated handoff were rechecked; the
+[child record](../../PROJECTS/OpenCPN-qtVlm/docs/testing/2026-12-05-recovery-and-files.md)
+indexes the consistent archive and private evidence. No power interruption or
+archive restore was tested. Further access/VPN checks are owner-deferred; IPv6,
+full mobile acceptance, production roles/rate policy, restore and soak remain open.

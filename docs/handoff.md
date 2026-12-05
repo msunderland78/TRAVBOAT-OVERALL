@@ -1,6 +1,37 @@
 # Session handoff
 
-Updated: 2026-12-05. Direct native TLS implemented and owner-confirmed.
+Updated: 2026-12-05. Navigation certificates extended through December 31, 2028;
+controlled host reboot and saved-state recovery passed.
+
+## Navigation renewal and recovery checkpoint
+
+At the owner's request, the self-signed bench root and native/HTTPS server leaf
+now expire **2028-12-31 18:11:27 UTC**, with internal backend TLS expiring 29
+seconds later. Existing keys and names were retained; CA private key stays on the
+Mac. Scoped native trust is updated, live served certificate/profile match, and
+verified HTTPS authentication/handoff checks pass. Earlier iPad/iPhone profiles
+still expire January 4, 2027 and need owner replacement/trust for the longer life.
+
+The owner confirmed physical recovery access. After graceful app/stack shutdown
+and a consistent off-Pi hash-verified backup, `systemctl reboot` recovered SSH
+in **25.1 seconds** and verified HTTPS in **46.5 seconds**. Navigation, credential
+helper, HTTPS, native socket and OpenCPN/V3D started automatically; both containers
+were healthy. Saved routes/charts/indexes persisted. The runtime/images and source
+policies are unchanged. The legacy Mac SSH tunnel ended; direct access needs none.
+This proves clean restart only, not power interruption, full restore or soak.
+
+The child also verified mark/static-track files and a complete final object
+backup. Reimport of an existing track produced duplicate UI entries; deleting
+one removed the stored track. It was restored from GPX and survived normal app
+restart. Do not use duplicate deletion on owner data pending investigation. See
+the [child record](../PROJECTS/OpenCPN-qtVlm/docs/testing/2026-12-05-recovery-and-files.md)
+and [file guide](../PROJECTS/OpenCPN-qtVlm/docs/opencpn-file-management.md).
+
+Chart coverage and boat preferences are owner-handled, further access/VPN checks
+are deferred to the owner, and qtVlm stays on hold. Next work is a disposable
+restore/rollback drill and the duplicate-track issue. All inputs/replay/outputs
+remain off. Private backups, certificate rollback artifacts and raw evidence are
+indexed by the child handoff. Earlier checkpoints below remain historical.
 
 ## Direct native navigation access
 

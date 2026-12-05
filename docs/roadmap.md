@@ -2,9 +2,13 @@
 
 Direct native navigation TLS is now owner-confirmed, with the requested
 192.168/16 restriction and preserved browser access. See
-[native access](operations/navigation-native-vnc.md). Renew/migrate temporary
-trust for both clients before expiry; wider routed-device, recovery and soak
-gates remain open.
+[native access](operations/navigation-native-vnc.md). Bench certificates have
+been renewed through December 31, 2028; earlier device profiles need replacement.
+A clean host reboot now verifies automatic navigation/app/HTTPS recovery. Hard
+power recovery, backup restoration and soak remain open. Further access/VPN
+checks are owner-deferred; the child records file/object tests and an unresolved
+duplicate-track import/deletion issue. See its
+[recovery record](../PROJECTS/OpenCPN-qtVlm/docs/testing/2026-12-05-recovery-and-files.md).
 
 ## Phase 0 — workspace foundation
 

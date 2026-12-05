@@ -18,7 +18,9 @@ There is no extra NGINX stream module or new host package. The socket uses
 `FreeBind=yes` for its exact private address so it can start before the address
 is assigned. It does not order itself after a normal service/network-online,
 which would conflict with the socket target during boot. The activated proxy
-service waits for navigation instead; a full host reboot is still an open test.
+service waits for navigation instead. A controlled host reboot on December 5
+verified automatic navigation/socket startup and successful native TLS access;
+no manual service start or viewer was needed for OpenCPN to start.
 
 The socket has `IPAddressAllow=192.168.0.0/16`, `IPAddressDeny=any`, and IP
 accounting. The service repeats the restriction for sockets it creates. On
@@ -76,8 +78,11 @@ must keep HTTPS hash, native hash and legacy VNC secret coherent; recreate the
 container when replacing bind-mounted secret inodes.
 
 The same private-IP server certificate is used for browser and native TLS.
-Its temporary private-CA chain expires after 30 days; move to the owner's internal
-CA or renew before expiry. Scope client CA trust; never disable name/chain checks.
+Its renewed private-CA chain expires **December 31, 2028 at 18:11:27 UTC**.
+The Mac scoped CA has been replaced; earlier client roots/profiles retain their
+original January 4, 2027 expiry and need replacement for the longer lifetime.
+Move to the owner's internal CA or renew before expiry. Scope client CA trust;
+never disable name/chain checks.
 The issuing private key remains on the Mac. No credentials or certificates are
 committed. Private deployment/rollback/evidence paths are indexed in the child's
 handoff and ignored validation directory.
@@ -89,7 +94,10 @@ installed, restore the saved earlier selectors, then start it on the retained
 image. Restore the Mac's prior default if returning to SSH-native use. Do not
 start retained old software/proof stacks against the selected access sockets.
 
-Reboot, recovery/restore, wider routed clients, CA migration and soak remain open.
+Clean host reboot and certificate extension now pass; see the child
+[recovery record](../../PROJECTS/OpenCPN-qtVlm/docs/testing/2026-12-05-recovery-and-files.md).
+Hard power recovery/restore, wider routed clients, CA migration and soak remain open.
+Further access/VPN checks are owner-deferred.
 All marine feeds, replay and physical outputs remain disabled.
 
 Primary references: [systemd socket configuration](https://www.freedesktop.org/software/systemd/man/latest/systemd.socket.html),
