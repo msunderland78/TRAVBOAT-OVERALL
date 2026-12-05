@@ -62,6 +62,12 @@ Coordinate its alarms with application alarms to avoid duplicate notifications.
 
 ## Interface expectations
 
+Navigation's owner-selected Finder workflow uses the parent
+[encrypted exchange share](operations/navigation-smb.md). The child owns GPX/object
+import/export and its local exchange bind; the parent owns Samba credentials,
+listeners, filtering, permissions and host backup. Live profiles/databases/charts
+are not exported. This adds no marine feed or remote-storage startup dependency.
+
 Each application will document its supported ARM64 build or host installation,
 startup requirements, device permissions, persistent storage, health checks,
 ports, browser embedding strategy, and shutdown/recovery behavior. Register its

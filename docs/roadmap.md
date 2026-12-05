@@ -1,11 +1,18 @@
 # Roadmap and open decisions
 
+Encrypted Finder exchange is implemented under
+[ADR 0008](decisions/0008-navigation-exchange-smb.md), with actual Mac transfers,
+permission/authentication/source checks and independent service restart/reconnect.
+The child also proved same-version object restore and layer lifecycle in a
+disposable clone. Full host archive/upgrade rollback and boot/soak with the newly
+added service remain open; see [operations](operations/navigation-smb.md).
+
 Direct native navigation TLS is now owner-confirmed, with the requested
 192.168/16 restriction and preserved browser access. See
 [native access](operations/navigation-native-vnc.md). Bench certificates have
 been renewed through December 31, 2028; earlier device profiles need replacement.
 A clean host reboot now verifies automatic navigation/app/HTTPS recovery. Hard
-power recovery, backup restoration and soak remain open. Further access/VPN
+power recovery, full archive restoration and soak remain open. Further access/VPN
 checks are owner-deferred; the child records file/object tests and an unresolved
 duplicate-track import/deletion issue. See its
 [recovery record](../PROJECTS/OpenCPN-qtVlm/docs/testing/2026-12-05-recovery-and-files.md).

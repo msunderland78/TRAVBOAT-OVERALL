@@ -82,6 +82,13 @@ and manual controls must remain usable when the portal is unavailable.
 
 ## Network and access
 
+The owner-selected navigation exchange share is implemented under
+[ADR 0008](decisions/0008-navigation-exchange-smb.md): parent-owned standalone
+SMB3 on private TCP 445, required encryption/signing and `192.168.0.0/16` sources.
+It exports only the child's existing local exchange directory. Application
+profiles/charts remain local and unshared; an SMB outage does not prevent desktop
+startup. This is explicit file transfer, not a shared live navigation database.
+
 Plan separate administration, browser-client, and equipment access boundaries.
 The Pi will need an 802.1Q subinterface on the radar subnet; the physical NIC,
 VLAN ID, addressing, switch configuration, multicast groups, and routing are

@@ -1,0 +1,51 @@
+# Render only inspected non-secret paths/identity. Passwords live in Samba's
+# private passdb, never here. This is a standalone exchange-only service.
+[global]
+    server role = standalone server
+    security = user
+    workgroup = WORKGROUP
+    netbios name = BOATPI5
+    interfaces = @@BIND_ADDRESS@@/32
+    bind interfaces only = yes
+    smb ports = 445
+    disable netbios = yes
+    multicast dns register = no
+    hosts allow = 192.168.0.0/255.255.0.0
+    hosts deny = ALL
+    server min protocol = SMB3_00
+    server smb encrypt = required
+    server signing = mandatory
+    map to guest = Never
+    restrict anonymous = 2
+    load printers = no
+    disable spoolss = yes
+    printing = bsd
+    printcap name = /dev/null
+    unix password sync = no
+    pam password change = no
+    passdb backend = tdbsam:@@STATE_DIR@@/private/passdb.tdb
+    private dir = @@STATE_DIR@@/private
+    state directory = @@STATE_DIR@@/state
+    cache directory = @@STATE_DIR@@/cache
+    lock directory = /run/navigation-smb
+    pid directory = /run/navigation-smb
+    ncalrpc dir = /run/navigation-smb/ncalrpc
+    log file = /var/log/navigation-smb/log.%m
+    max log size = 1000
+    logging = file
+
+[OpenCPN-Exchange]
+    comment = OpenCPN imports, exports and object backups
+    path = @@EXCHANGE_DIR@@
+    valid users = @@LOGIN_USER@@
+    guest ok = no
+    read only = no
+    browseable = yes
+    access based share enum = yes
+    create mask = 0600
+    force create mode = 0600
+    directory mask = 0700
+    force directory mode = 0700
+    follow symlinks = no
+    wide links = no
+    vfs objects = fruit streams_xattr

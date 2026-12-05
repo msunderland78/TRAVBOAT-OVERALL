@@ -1,5 +1,32 @@
 # Session handoff
 
+## Current navigation file-sharing checkpoint
+
+The owner selected a Finder share and approved the existing BOATPI5 login with
+`192.168.0.0/16` access. Parent `navigation-smb.service` is active/enabled, exporting
+only `OpenCPN-Exchange` on private IPv4 TCP 445. SMB3 encryption/signing are required;
+guest, old protocols, symlinks, NetBIOS, printers and discovery are disabled. Ubuntu
+ARM64 Samba/smbclient were installed at `2:4.23.6+dfsg-1ubuntu2.4`; distro services
+are masked. Read [ADR 0008](decisions/0008-navigation-exchange-smb.md) and
+[service operations](operations/navigation-smb.md) before changing this endpoint.
+
+Actual Mac SMB 3.1.1/AES-128-GCM, visible Finder files, bidirectional hashes,
+UID/modes, full-password/guest/protocol/source negatives and service stop/start
+with Mac reconnect pass. OpenCPN remained healthy without SMB; live desktop
+identity and saved objects/settings/charts were unchanged. The child verified
+same-version object-database restoration in an isolated offline clone and tested
+layer lifecycle. Visibility/list selections reset after layer reload. Full archive
+and image/state upgrade rollback remain open, as does the duplicate-track issue.
+
+The protected installed-SMB config/passdb backup was copied off the Pi and
+hash-verified in the child's ignored `backups/opencpn/2026-12-05/`; the preboot
+archive predates Samba. Exact access details and raw evidence remain child-private.
+See the [child record](../PROJECTS/OpenCPN-qtVlm/docs/testing/2026-12-05-files-transfer.md).
+The owner clarified both native/browser are smooth again; no further performance
+change was made. qtVlm stays on hold and all marine feeds/replay/outputs stay off.
+New-service boot, broad clients/load and soak remain open. Earlier sections are
+historical where superseded here.
+
 ## Current navigation browser checkpoint
 
 The owner reports browser pan/zoom is **“Smooth again”** after the child replaced

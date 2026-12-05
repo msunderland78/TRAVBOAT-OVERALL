@@ -24,6 +24,12 @@ name `TRAVCTY-BOAT` can differ from the repository name.
 
 ## Resuming work
 
+Navigation file transfers now use the encrypted **OpenCPN-Exchange** Finder share:
+Command-K → `smb://<BOATPI5_IP>/OpenCPN-Exchange`, Registered User and the usual
+BOATPI5 login. No tunnel is needed; sources are limited to `192.168.0.0/16`.
+See [file-sharing operations](docs/operations/navigation-smb.md) and the child
+[file/object guide](PROJECTS/OpenCPN-qtVlm/docs/opencpn-file-management.md).
+
 Start with the [session handoff](docs/handoff.md) for the current checkpoint,
 remaining decisions, and next steps. [AGENTS.md](AGENTS.md) contains development
 instructions and the established hardware/integration choices. Detailed scopes

@@ -77,9 +77,20 @@ That renewal preserved keys/names, listeners/source policies and runtime images.
 The later browser-only image change is recorded above; its recovery/soak is open.
 See the child [recovery/file record](PROJECTS/OpenCPN-qtVlm/docs/testing/2026-12-05-recovery-and-files.md).
 The owner handles chart coverage/preferences and defers further access/VPN checks.
-Continue file/object management and a disposable restore/rollback drill. Repeated
+Continue broader recovery as recorded below. Repeated
 track import/deletion has an observed persistence issue; do not assume apparent
 duplicate deletion is safe. The test track was restored and restart-verified.
+
+Subsequent file work now provides an owner-selected Finder share under
+[ADR 0008](docs/decisions/0008-navigation-exchange-smb.md). The owner explicitly
+authorized the same BOATPI5 username/full password and `192.168.0.0/16` restriction.
+Parent `navigation-smb.service` exports the child exchange directory only, private
+TCP 445 with required SMB3 encryption/signing; live profiles/charts/secrets stay
+outside. Distro Samba units remain masked. Preserve this policy and consult
+[operations](docs/operations/navigation-smb.md). Password rotation must update the
+separate passdb explicitly. The child records Mac transfer/reconnect and isolated
+object-database restore/layer tests; full archive/upgrade rollback and new-service
+boot/soak remain open. Both native/browser are again smooth by owner clarification.
 
 ## Established context
 
