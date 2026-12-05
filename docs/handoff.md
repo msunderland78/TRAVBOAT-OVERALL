@@ -31,8 +31,10 @@ later. The 30-day bench trust profile contains only a public root certificate;
 its signing key remains on the Mac. URLs and secrets are in the child's ignored
 access file; private server config/key/certificates remain outside Git. HTTPS,
 WebSocket authentication, wrong-password rejection and denied-source checks pass.
-The owner has the mobile URL (also copied to the Mac clipboard); real mobile
-results are pending here and will be recorded in the child when received.
+The owner has the mobile URL (also copied to the Mac clipboard) and confirms the
+website works great, scales perfectly and the certificate worked fine. This is
+acceptance of the informal browser trial; the reply does not distinguish devices.
+The full mobile matrix is deferred at the owner's request.
 
 No host reboot, full-site WAN outage, restore or soak is claimed. Continue
 OpenCPN-only recovery/chart work and the requested informal client trials.

@@ -42,8 +42,10 @@ Replace temporary trust through the internal CA before expiry.
 NGINX syntax, exact private binding, verified HTTPS, fresh noVNC HTML/JS/CSS,
 authenticated WebSocket/RFB and wrong-password rejection passed. A loopback-bound
 source received 403; private Mac access succeeded. The public profile matched
-the local artifact. OpenCPN and its two containers remain healthy. Real mobile
-results belong in the child handoff; the owner requested an informal trial.
+the local artifact. OpenCPN and its two containers remain healthy. The owner
+reports the supplied website works great, scales perfectly and the certificate
+worked fine. The informal browser trial is accepted; device-specific results
+were not supplied, and the full mobile matrix is deferred.
 
 Initial startup rejected read-only default FastCGI temp paths; all temporary
 paths now use the service runtime directory. Strict Python 3.14 TLS rejected
