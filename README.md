@@ -24,6 +24,11 @@ name `TRAVCTY-BOAT` can differ from the repository name.
 
 ## Resuming work
 
+OpenCPN now has normal outbound internet as requested. The `online-20261205`
+profile fixes Chart Downloader's former DNS/default-route failure, retaining the
+existing images and inbound access protections. See
+[ADR 0009](docs/decisions/0009-navigation-outbound-internet.md).
+
 Navigation file transfers now use the encrypted **OpenCPN-Exchange** Finder share:
 Command-K → `smb://<BOATPI5_IP>/OpenCPN-Exchange`, Registered User and the usual
 BOATPI5 login. No tunnel is needed; sources are limited to `192.168.0.0/16`.

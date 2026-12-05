@@ -1,5 +1,25 @@
 # Session handoff
 
+## Current navigation internet checkpoint
+
+The owner explicitly wants normal outbound internet behind the upstream firewall.
+The child's former internal-only desktop bridge blocked DNS and the NOAA chart
+catalog. Under [ADR 0009](decisions/0009-navigation-outbound-internet.md), the
+desktop now also has a normal Docker bridge/default gateway; no download proxy,
+allowlist or extra outbound blocking was added. Keep existing inbound access
+policies and disabled marine feeds. Do not re-isolate the desktop as cleanup.
+
+Parent `navigation.service` now selects child release `online-20261205`, profile
+`navigation-online.yaml`, with the same `config/opencpn-fast-web.env` and images.
+The attachment was live: no container/app restart or new published port. Actual
+Chart Downloader update succeeds and displays 195 Lake Michigan charts; existing
+objects and access services are retained. See the
+[child record](../PROJECTS/OpenCPN-qtVlm/docs/testing/2026-12-05-chart-download.md).
+Saved selector/inspection is in host private `config/online-before-20261205/`.
+New-profile boot/soak remains untested; offline usability is a WAN-loss test,
+not a permanent download restriction. Earlier runtime-selection references below
+are historical where superseded here.
+
 ## Current navigation file-sharing checkpoint
 
 The owner selected a Finder share and approved the existing BOATPI5 login with

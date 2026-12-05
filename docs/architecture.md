@@ -82,6 +82,12 @@ and manual controls must remain usable when the portal is unavailable.
 
 ## Network and access
 
+The navigation desktop now has normal outbound internet under owner-requested
+[ADR 0009](decisions/0009-navigation-outbound-internet.md). The upstream firewall
+is owner-managed. Its internal display bridge and authenticated inbound services
+remain; no proxy/allowlist or extra outbound filtering layer was introduced.
+Offline behavior is tested under WAN loss rather than enforced permanently.
+
 The owner-selected navigation exchange share is implemented under
 [ADR 0008](decisions/0008-navigation-exchange-smb.md): parent-owned standalone
 SMB3 on private TCP 445, required encryption/signing and `192.168.0.0/16` sources.

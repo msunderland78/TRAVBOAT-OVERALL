@@ -1,5 +1,10 @@
 # ADR 0004 — isolated navigation bench access
 
+The desktop's internal-only internet isolation was subsequently refined by
+[ADR 0009](0009-navigation-outbound-internet.md) at the owner's explicit request
+for normal outbound internet/chart downloads. Keep the internal display bridge
+and current inbound access protections; do not restore the old download block.
+
 The native SSH-only restriction in this checkpoint was subsequently refined by
 [ADR 0006](0006-navigation-native-tls.md) for owner-authorized direct X509Plain
 access restricted to 192.168/16. Other decisions below retain their scope.

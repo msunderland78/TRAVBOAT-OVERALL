@@ -23,6 +23,16 @@ changes in the repository that owns them.
 
 ## Navigation continuation checkpoint
 
+Current network selection is child `online-20261205` / `navigation-online.yaml`,
+using unchanged fast-web settings/images. The owner explicitly requests normal
+internet access behind the upstream firewall. A normal outbound Docker bridge on
+the desktop fixes Chart Downloader DNS/default-route failure; the actual NOAA
+catalog update passes. [ADR 0009](docs/decisions/0009-navigation-outbound-internet.md)
+supersedes permanent desktop internet isolation. Do not restore that restriction
+as routine cleanup; retain inbound TLS/login policies and disabled marine feeds.
+The bridge was attached without app/container restart. Earlier profile selections
+below are historical where superseded by this paragraph.
+
 OpenCPN 5.14.2 now runs on BOATPI5 with actual V3D 7.1.10.2 rendering, Ubuntu
 24.04 ARM64 container userspace and the unchanged Ubuntu 26.04.1 host. The parent
 `navigation.service` is active/enabled and selects the child GPU project through
