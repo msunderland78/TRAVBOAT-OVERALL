@@ -3,6 +3,29 @@
 Updated: 2026-12-04 local / 2026-12-05 UTC. OpenCPN now uses BOATPI5 V3D graphics.
 Recheck Git status, remote state and child directories at the next session.
 
+## End-of-day handoff
+
+The owner requested all context saved and AGENTS.md/README updates, then ended
+work until tomorrow. Both repositories' instructions and entry points now point
+to the current OpenCPN V3D installation and positive owner feedback. This closeout
+is documentation only; the running service was left unchanged and no unattended
+test, overnight soak, shutdown or reboot was started.
+
+Resume in `PROJECTS/OpenCPN-qtVlm` with its
+[next-session checklist](../PROJECTS/OpenCPN-qtVlm/docs/handoff.md#next-session-checklist).
+Check the existing state and reconnect the Mac tunnel if it ended during sleep;
+do not redeploy just because documentation HEAD is newer than the pinned runtime.
+Continue workbook Step 05 with `BENCH-OPENCPN-01`: five waypoints, editing,
+save/reopen, export/import and route persistence across deliberate restarts.
+Keep all inputs/outputs disabled and preserve the working GPU settings.
+
+Exact service selectors, raw evidence, login details and backups are indexed in
+the child handoff and remain in ignored storage on the Mac/Pi. Gitea stores the
+reviewed source and sanitized context in the two independent repositories; no
+private settings or credentials are added to Git. The software/proof rollback
+stacks stay stopped. Full offline/recovery/soak, qtVlm and actual boat integration
+remain later work.
+
 ## Current BOATPI5 / navigation implementation checkpoint
 
 The owner authorized implementation, MacBook-first testing and then V3D GPU work.

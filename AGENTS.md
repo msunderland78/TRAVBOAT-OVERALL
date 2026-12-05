@@ -11,8 +11,8 @@ before making architectural changes. The owner reports BOATPI5 is a Raspberry
 Pi 5 with 16 GB RAM running Ubuntu Server 26.04, with Docker/Compose configured
 and workstation SSH public-key access. The [first host inventory](docs/operations/boatpi5-bench-inventory.md) now verifies
 Pi 5/ARM64, Ubuntu 26.04.1, Docker 29.10.1, Compose 5.8.1 and NVMe storage.
-Full host/hardware commissioning remains pending. NGINX is intended; application deployment models and exact software
-versions still need selection.
+Full host/hardware commissioning remains pending. NGINX is intended; navigation
+has a selected bench runtime, while other application deployments remain planned.
 
 This repository owns shared infrastructure, the future browser portal,
 integration contracts, and system operations. Each directory under `PROJECTS/`
@@ -20,6 +20,31 @@ is an independent application repository. The parent ignores that entire tree;
 do not add submodules, nested repository contents, or forced additions here.
 Read an application's own instructions before changing it. Commit and synchronize
 changes in the repository that owns them.
+
+## Navigation continuation checkpoint
+
+OpenCPN 5.14.2 now runs on BOATPI5 with actual V3D 7.1.10.2 rendering, Ubuntu
+24.04 ARM64 container userspace and the unchanged Ubuntu 26.04.1 host. The parent
+`navigation.service` is active/enabled and selects the child GPU project through
+private selectors. The prior software app and empty proof are stopped and retained;
+do not start them against the active access sockets. Read the
+[navigation handoff](PROJECTS/OpenCPN-qtVlm/docs/handoff.md) before host changes.
+
+The owner confirms TigerVNC and Firefox are both much better with GPU rendering,
+with TigerVNC perhaps slightly faster. Preserve the child's tested compositor/
+panning-cache settings and the scoped render-node permission in ADR 0004.
+Only the child owns graphics/package/profile changes. The owner has authorized
+the BOATPI5 password in GLOBAL.env for sudo only; retain SSH key login and existing
+host-key/TLS verification, without Docker-group or sudoers changes.
+
+At the 2026-12-04 closeout, the owner ended work until the next session. Resume
+when asked; leave the service as recorded between sessions. No unattended test
+campaign or overnight soak was requested.
+The next task is workbook Step 05's five-waypoint route edit/save/export/import
+and persistence exercise in the child repository. qtVlm is not installed. All
+navigation inputs, replay and physical outputs remain disabled; overall software
+and boat acceptance remain open. Credentials and raw evidence stay in the child's
+ignored storage; its README/handoff identify the existing Mac tunnel and login file.
 
 ## Established context
 

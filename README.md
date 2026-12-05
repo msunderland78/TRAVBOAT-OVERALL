@@ -7,10 +7,12 @@ workstation SSH public-key access is available. The [first host inventory](docs/
 verified the platform and tools; full commissioning remains pending. NGINX is
 the intended shared web entry point.
 
-**Status: initial project scaffold.** This repository currently contains project
-guidance, architecture proposals, integration conventions, and development
-helpers. A parent boot unit now coordinates the navigation repository’s isolated desktop
-proof. The portal, live boat data and hardware control remain unimplemented.
+**Status: navigation bench implemented; shared integration still in progress.**
+The parent boot service coordinates OpenCPN 5.14.2 with actual BOATPI5 V3D GPU
+rendering and Traverse City charts. The owner confirms both Mac TigerVNC and
+Firefox are much better, with TigerVNC perhaps slightly faster. qtVlm is prepared
+but not installed. The portal, live boat data and hardware control remain
+unimplemented; all navigation feeds and outputs stay disabled.
 
 Gitea repository:
 <https://gitea.sundesign.local:3500/sundema/TRAVBOAT-OVERALL.git>
@@ -26,6 +28,14 @@ instructions and the established hardware/integration choices. Detailed scopes
 and source links live in [project notes](docs/projects.md); the
 [roadmap](docs/roadmap.md) tracks implementation work.
 
+At the 2026-12-04 closeout, the owner has finished for the day. The GPU service
+remains running; no overnight soak or unattended test has been started. Tomorrow, continue in
+`PROJECTS/OpenCPN-qtVlm` using its
+[saved checklist](PROJECTS/OpenCPN-qtVlm/docs/handoff.md#next-session-checklist):
+reconnect through the existing Mac SSH tunnel, then perform the five-waypoint
+route edit/save/export/import and persistence tests in workbook Step 05.
+The child has the private login reference and retained software rollback setup.
+
 ## What we are building
 
 A modern, responsive onboard portal for PCs, tablets, phones, and TV browsers,
@@ -35,9 +45,9 @@ authenticated access across the WAN when available. Telemetry, alarms, and
 commands will have separate responsibilities and access controls.
 
 The owner already has Tailscale and Cisco DMVPN on dedicated hardware outside
-BOATPI5. Navigation has a researched, proposed container-desktop design and
-acceptance plan in its independent repository; the isolated desktop proof is now
-being implemented and tested, with all navigation inputs disabled.
+BOATPI5. Navigation has a researched container-desktop design and acceptance
+plan in its independent repository; its OpenCPN V3D bench is running and tested
+within the recorded scope, with all navigation inputs disabled.
 The parent coordinates the existing VPN routes, shared web entry, storage mounts,
 and marine-data services needed by that plan.
 
@@ -114,7 +124,7 @@ docs/
 infra/
   compose/                    Future shared service orchestration
   nginx/                      Future web entry point and proxy configuration
-  ubuntu/                     Future host provisioning and service integration
+  ubuntu/                     Navigation boot units and host integration templates
   network/                    Future VLAN, multicast, and access configuration
 web/                          Future shared browser portal
 scripts/                      Local bootstrap, validation, and Git sync helpers
@@ -126,8 +136,9 @@ data/ logs/ backups/ tmp/      Local runtime storage; ignored
 
 ## Getting started
 
-Git and Python 3.9+ are sufficient for the scaffold. `make` is a convenience;
-the scripts can also be invoked directly. Docker is not needed yet.
+Git and Python 3.9+ are sufficient for the repository checks. `make` is a
+convenience; the scripts can also be invoked directly. Running the deployed
+navigation services requires the recorded Docker/Compose setup on BOATPI5.
 
 ```sh
 make bootstrap
