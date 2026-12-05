@@ -82,10 +82,14 @@ The Pi will need an 802.1Q subinterface on the radar subnet; the physical NIC,
 VLAN ID, addressing, switch configuration, multicast groups, and routing are
 still unknown. Keep multicast scoped to the required equipment network.
 
-The WAN path must authenticate users and encrypt traffic. A VPN or authenticated
-gateway is a candidate, not a selected product. Routine onboard operation must
-not require cloud authentication, external CDNs, or a working internet link.
-Decide viewer/operator/admin permissions before exposing write endpoints.
+The owner reports existing Tailscale and Cisco DMVPN access on dedicated hardware
+outside BOATPI5. Use those gateways for the proposed navigation remote-access
+path; no Pi VPN service is selected. Verify routes, source NAT, return paths,
+private bindings, and actual firewall behavior during inventory. Application
+authentication and HTTPS/RDP transport protection remain part of the access
+design. Routine onboard operation must not require cloud authentication, external
+CDNs, or a working internet link. Decide viewer/operator/admin permissions before
+exposing write endpoints.
 
 ## Resource and failure budgets
 

@@ -3,6 +3,19 @@
 Updated: 2026-12-04. Navigation now has an independent repository scaffold.
 Recheck `git status`, remote state, and child directories at the next session.
 
+Navigation subsequently completed research and a
+[deployment/acceptance plan](../PROJECTS/OpenCPN-qtVlm/docs/deployment-plan.md)
+([Gitea copy](https://gitea.sundesign.local:3500/sundema/TRAVBOAT-NAVSOFT/src/branch/main/docs/deployment-plan.md)).
+The owner requested documentation only. Its proposed ADR recommends separate
+persistent application desktops, native VNC/noVNC and an optional xrdp gateway
+to validate, with network/USB input, local state/charts, native qtVlm mobile, and
+later host-managed SMB/NFS. No host inspection, image build or deployment occurred.
+
+The owner clarified that Tailscale and Cisco DMVPN already run on dedicated
+hardware outside BOATPI5. This is established context; the exact routes, source
+NAT, firewall rules and application endpoints still need inspection. The parent
+coordinates these boundaries and shared services; no Pi VPN deployment is planned.
+
 ## Current state
 
 The overall repository is initialized on `main` with Gitea `origin` at
@@ -22,7 +35,7 @@ On 2026-12-04, `PROJECTS/OpenCPN-qtVlm` was initialized independently as
 `https://gitea.sundesign.local:3500/sundema/TRAVBOAT-NAVSOFT.git`. It has its own
 README/AGENTS, deployment/configuration folders, handoff/operations/integration
 notes, exclusions, and checks. The owner-supplied Webtop deployment reference was
-preserved unchanged for later review. The registry records its URL and scaffold
+preserved unchanged and subsequently reviewed in the deployment plan. The registry records its URL and scaffold
 status; the other five repository URLs remain unset. The parent still ignores
 the entire tree, with no submodules or child contents tracked here.
 
@@ -55,7 +68,7 @@ Pushes still authenticate as the owner through Gitea.
 | Electrical | **Cerbo GX MK3 hosts Node-RED**, using Venus OS Large; Pi hosts shared portal/integration. Scope: **12/24/48 V DC and 120/240 V AC**. |
 | Radar | Raymarine Quantum through a Pi 802.1Q interface; **Exodus Radar** is the starting point, including mayara and Signal K integration. Exact scanner and network details open. |
 | SDR/AIS | RTL-SDR.com is a broad research source. Digital Yacht hardware was called **AIS-6000** by the owner; **AIT6000** is the likely manufacturer model, still to confirm. |
-| Navigation | Deploy/evaluate both OpenCPN and qtVlm on BOATPI5. Independent `TRAVBOAT-NAVSOFT` scaffold at `OpenCPN-qtVlm`, using lowercase `l` after `V`. Review the supplied Webtop guide next; runtime, chart licenses, and browser presentation remain open. |
+| Navigation | Deploy/evaluate both OpenCPN and qtVlm on BOATPI5. Independent `TRAVBOAT-NAVSOFT` at `OpenCPN-qtVlm`, using lowercase `l` after `V`. Follow its researched deployment plan when implementation is requested; desktop design is proposed, with packaging/licenses and host/client tests pending. |
 | Documents | Searchable manuals/datasheets, boat notes and diagrams, possible maintenance records and later local AI retrieval. Tool not selected. |
 | Portal | Modern live interface for PCs, tablets, phones, and Firestick/TV browsers; local/offline operation and authenticated WAN access. Framework and access model open. |
 
@@ -121,9 +134,11 @@ Suggested next session:
    read the checkpoint, and inspect current Git/remote state with protected authentication.
 2. Verify the reported BOATPI5 Ubuntu 26.04/Docker/Compose baseline and SSH key
    access, then inventory storage/power, networking, and available equipment.
-3. Continue navigation in its own repository: review the supplied Webtop guide,
-   verify current ARM64/Ubuntu and licensing requirements for both applications,
-   then choose a small deployment step. Register/initialize other children as needed.
+3. Continue navigation in its own repository using the completed deployment plan
+   when implementation is requested: inspect BOATPI5, prove a shared desktop on
+   Mac/iPad, then validate application packaging and licenses. The original Webtop
+   guide is an unchanged Gemini reference, not executable instructions.
+   Register/initialize other children as needed.
 4. Choose the shared Signal K placement and implement a small read-only
    Waveshare/NMEA → Signal K → portal/radar proof using replay where practical.
 

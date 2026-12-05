@@ -50,6 +50,10 @@ requirements, not evidence of installed or tested hardware/software.
   `docs/projects.md` links to the upstream product.
 - The portal must serve local and WAN users on PCs, tablets, phones, and TV/
   Firestick browsers, with responsive live data and offline onboard operation.
+- The owner provides Tailscale and Cisco DMVPN on dedicated hardware outside
+  BOATPI5. Navigation's proposed remote desktops use that routed access; do not
+  assume the Pi has a VPN interface or deploy a replacement VPN as part of it.
+  Its implementation/acceptance plan and proposed ADR live in the navigation repo.
 
 Detailed sources and integration boundaries live in the linked project docs.
 Record new decisions there and keep this summary aligned when they affect

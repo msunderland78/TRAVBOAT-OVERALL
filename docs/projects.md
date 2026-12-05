@@ -62,10 +62,23 @@ Repository:
 [TRAVBOAT-NAVSOFT](https://gitea.sundesign.local:3500/sundema/TRAVBOAT-NAVSOFT).
 Initialized on 2026-12-04 with its own README, instructions, deployment/configuration
 folders, operations notes, and checks. This is a scaffold, not a deployed service.
-The owner-supplied `Deploy OpenCPN on Ubuntu Webtop.txt` is preserved unchanged for
-later review. The owner reports the primary host BOATPI5 is a Raspberry Pi 5 with
+The owner-supplied `Deploy OpenCPN on Ubuntu Webtop.txt` is preserved unchanged
+and reviewed as a Gemini research input. The owner reports the primary host BOATPI5 is a Raspberry Pi 5 with
 16 GB RAM running Ubuntu Server 26.04, with Docker/Compose configured and
 workstation SSH public-key access; direct host inspection is pending.
+
+Navigation's [deployment and acceptance plan](../PROJECTS/OpenCPN-qtVlm/docs/deployment-plan.md)
+is now available in the standard workspace, or in
+[Gitea](https://gitea.sundesign.local:3500/sundema/TRAVBOAT-NAVSOFT/src/branch/main/docs/deployment-plan.md).
+It proposes two persistent desktop containers, VNC/noVNC sharing each app's
+session, and an optional xrdp gateway to validate. It includes network/optional USB inputs,
+local chart/state persistence, native qtVlm mobile workflows, future SMB/NFS,
+and staged deployment/acceptance tests. The owner requested planning only;
+the ADR remains proposed and no service has been installed.
+
+The owner already supplies Tailscale and Cisco DMVPN through dedicated hardware
+outside BOATPI5. The parent owns route/firewall, web-entry and host-mount
+coordination for the navigation design. Do not assume a Pi VPN interface.
 
 The [Meltemus product](https://meltemus.com/index.php/en/) is spelled **qtVlm**,
 with a lowercase `l` (ell) after the capital `V`. Use this official spelling for

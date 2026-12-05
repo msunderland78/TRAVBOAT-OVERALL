@@ -33,6 +33,12 @@ touch and remote-control navigation, local operation without internet, and
 authenticated access across the WAN when available. Telemetry, alarms, and
 commands will have separate responsibilities and access controls.
 
+The owner already has Tailscale and Cisco DMVPN on dedicated hardware outside
+BOATPI5. Navigation has a researched, proposed container-desktop design and
+acceptance plan in its independent repository; implementation has not begun.
+The parent coordinates the existing VPN routes, shared web entry, storage mounts,
+and marine-data services needed by that plan.
+
 | Application | Existing directory under `PROJECTS/` | Responsibility |
 | --- | --- | --- |
 | Documents and knowledge | `DOCUMENT-REPO` | Searchable manuals, datasheets, boat notes and diagrams; evaluate maintenance records and later local AI retrieval. |
