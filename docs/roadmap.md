@@ -7,7 +7,8 @@
 - [x] Add project instructions, architecture, integration, and operations outlines.
 - [x] Add local bootstrap, validation, and explicit synchronization helpers.
 - [x] Capture selected hardware, upstream sources, accepted decisions, and a session handoff.
-- [ ] Resolve the workstation's standard Git connection issue; verified HTTPS synchronization has succeeded.
+- [x] Verify standard Git access for parent/navigation using direct Codex CLI (`--no-daemon`).
+- [ ] Repair and retest the shared Codex daemon's LAN access if daemon mode is needed; its underlying permission/filter behavior remains undiagnosed.
 - [ ] Register the six independent Gitea repository URLs as they are supplied.
 - [ ] Initialize each application's own repository and baseline when its work begins.
 

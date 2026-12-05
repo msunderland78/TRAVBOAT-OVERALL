@@ -20,3 +20,5 @@ deployment procedures when initializing its independent repository.
   push authentication, not authorship. Keep tokens out of commits and output.
 - Follow this repository's own ignore rules; the parent's exclusions do not
   protect files committed here. Keep real credentials and runtime data local.
+- In the standard workspace, consult `../../docs/operations/git-and-secrets.md`
+  for current shared workstation startup and authentication guidance.

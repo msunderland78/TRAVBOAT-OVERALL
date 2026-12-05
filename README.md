@@ -147,9 +147,10 @@ After reviewing and committing work, use `make sync` to fetch, fast-forward
 where possible, and push the current parent branch to Gitea. See
 [Git and secrets](docs/operations/git-and-secrets.md) for credentials, TLS trust,
 child-repository handling, and divergence. The helper never force-pushes or
-automatically commits files. A standard Git connection issue was observed on
-this workstation; the operations guide records the working HTTPS transport and
-verification method used for synchronization.
+automatically commits files. On this workstation, start Codex CLI with
+`codex --no-daemon` or `codex --no-daemon resume`: normal authenticated Git access
+was verified in that mode. The operations guide records credential handling,
+the prior shared-daemon connection failure, and the historical HTTPS fallback.
 
 ## Initial direction
 

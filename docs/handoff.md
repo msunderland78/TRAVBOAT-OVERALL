@@ -70,18 +70,21 @@ Accepted architecture records:
 - [ADR 0002: Cerbo Node-RED runtime](decisions/0002-cerbo-node-red-runtime.md)
 - [ADR 0003: shared Signal K work](decisions/0003-shared-signal-k-integration.md)
 
-## Known operational issue
+## Git execution checkpoint
 
-The standard Git client's connection to Gitea still failed before TLS when
-checking the navigation remote on 2026-12-04. macOS `/usr/bin/curl` reached the
-Gitea API with certificate verification enabled. Previous commits were pushed using Git's
-smart HTTP endpoints through that working transport and verified against Gitea's
-reported `main` commit. No root certificate or disabled TLS verification was
-needed for that path. See the [Git operations note](operations/git-and-secrets.md#known-workstation-connection-issue).
+Normal Git connectivity was verified on 2026-12-04 after resuming Codex CLI with
+`codex --no-daemon resume` in VS Code. Authenticated `ls-remote`, fetch, and push
+dry-runs succeeded for both repositories with TLS verification enabled. Tests
+used the existing token through a temporary askpass helper; no secret values or
+Git identity/configuration changes were introduced.
 
-`make sync` uses normal Git and does not implement the temporary transport used
-in this session. Resolve or re-evaluate that workstation issue before relying
-on it for routine synchronization. Keep secrets out of troubleshooting output.
+The prior failure was in the shared-daemon execution path. That daemon survived
+CLI and VS Code restarts, while direct CLI mode produced a new process ancestry
+and working network access. The daemon itself remains uncorrected; use the
+verified direct startup for this workstation and future children. The
+[Git operations note](operations/git-and-secrets.md#known-workstation-connection-issue)
+records the workflow and historical curl fallback. `make sync` uses standard Git
+and still requires credentials to be supplied independently of `GLOBAL.env`.
 
 ## Checks and next work
 
@@ -91,8 +94,8 @@ guide checksum is unchanged. Navigation's initialization was pushed and its Gite
 `main` verified at `8bed8efd13349c524c185de4285fcc8bb8651325`; this parent's registry
 and context update was separately pushed and verified at
 `0c49336cbc77627a74b7ff2e2859a83dbaa790ca`. This handoff update follows those
-checkpoints. The verified smart-HTTP fallback preserved history and TLS checks;
-routine standard Git connectivity remains unresolved. Generated commits have
+checkpoints. The initial smart-HTTP fallback preserved history and TLS checks;
+subsequent direct CLI tests established working standard Git access. Generated commits have
 CODEX author/committer identity and AI trailers. GitHub sync remains with the owner.
 
 Scaffold checks, JSON syntax, local documentation links, exact hardware metadata,
@@ -105,8 +108,8 @@ and rejection of amend arguments and an in-progress merge.
 
 Suggested next session:
 
-1. Read this checkpoint and inspect current Git/remote state. Confirm routine
-   Git connectivity or use the documented verified transport process.
+1. Start with `codex --no-daemon` (or `codex --no-daemon resume`) on this workstation,
+   read the checkpoint, and inspect current Git/remote state with protected authentication.
 2. Verify the reported BOATPI5 Ubuntu 26.04/Docker/Compose baseline and SSH key
    access, then inventory storage/power, networking, and available equipment.
 3. Continue navigation in its own repository: review the supplied Webtop guide,

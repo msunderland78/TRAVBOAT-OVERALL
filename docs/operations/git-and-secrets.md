@@ -79,19 +79,55 @@ Do not work around errors using `http.sslVerify=false` or `curl -k`.
 
 ## Known workstation connection issue
 
-Observed during initialization on 2026-11-29 and rechecked on 2026-11-30:
-the standard Git client fails to connect to `gitea.sundesign.local:3500` before
-the TLS handshake. Both the default and system Git were tried during the session.
-The same workstation's `/usr/bin/curl` successfully reached Gitea over HTTPS
-with certificate verification enabled. The underlying Git connection cause has
-not been established; do not label it a certificate or token failure without
-new evidence.
+**Working execution mode verified on 2026-12-04:** start Codex CLI directly from
+the project's directory in VS Code's terminal with:
+
+```sh
+codex --no-daemon
+# To resume an existing conversation instead:
+codex --no-daemon resume
+```
+
+The installed CLI 0.174.0 supports this flag. It runs without the shared background
+server, including when that server is already running; see the
+[official CLI reference](https://learn.chatgpt.com/docs/cli/reference).
+This startup method applies to the overall repository and independent children
+on this workstation. Each repository still needs its own correct Gitea `origin`
+and authorized credentials. No per-repository network workaround is needed in
+the verified direct CLI mode. This note does not change global Codex configuration.
+
+Normal Git `ls-remote`, `fetch origin`, and `push --dry-run` succeeded for both
+`TRAVBOAT-OVERALL` and `TRAVBOAT-NAVSOFT` in the direct session. The tests kept TLS
+verification enabled and used a temporary askpass helper that read only
+`GITEA_TOKEN` as data, with username `sundema`. The helper passed the token to Git
+without exposing it in arguments, logs, persistent configuration, or files.
+Git does not load `GLOBAL.env` automatically; supply credentials through a
+trusted helper or the documented temporary askpass workflow for unattended sync.
+
+### Failure isolated to the prior shared-daemon execution path
+
+Observed from 2026-11-29 through the initial 2026-12-04 session: agent-run Git
+resolved Gitea correctly but failed before TLS with `No route to host`. Both
+Homebrew and system Git failed, while macOS curl reached the same HTTPS service
+with certificate verification enabled. The owner's regular Terminal also
+successfully authenticated with the existing token.
+
+CLI and VS Code restarts left the same background Codex server running. After
+starting with `--no-daemon`, command ancestry ran directly under VS Code and
+normal Git succeeded. This establishes a working execution mode; the underlying
+shared daemon's macOS permission/network-filter behavior has not been repaired
+or conclusively diagnosed. Do not claim a certificate, token, Gitea server, or
+particular app permission was the cause. If daemon mode is needed, investigate
+and test that path separately. Recheck the actual command process and connection
+before changing permissions or repeatedly restarting the CLI.
+
+### Historical fallback
 
 Initialization commits were synchronized using Git smart HTTP over the working
 curl transport. These were normal commit/pack transfers preserving remote
 history, not API-created replacement commits or force-pushes. The one-off
-transport code is not installed in `scripts/sync.sh`; `make sync` still uses
-standard Git. Prefer repairing normal Git connectivity for ongoing work.
+transport code is not installed in `scripts/sync.sh`; `make sync` uses standard
+Git. Prefer the verified direct CLI mode for ongoing work.
 
 If the same verified fallback is needed, preserve these checks:
 
