@@ -47,3 +47,15 @@ but created no host listeners for containers attached only to the internal
 bridge. Rather than adding an externally connected network, use the supported
 TigerVNC and websockify Unix sockets with OpenSSH forwarding. Record this failed
 experiment and validate native/TLS/WebSocket access through the replacement.
+
+## Authorized GPU comparison
+
+The owner explicitly requested V3D rendering after the CPU-rendered OpenCPN
+bench showed degraded pan/zoom comfort. Permit the application comparison to
+receive only the directly inspected V3D render node with read/write access and
+its numeric supplementary group. Keep non-root execution, dropped capabilities,
+read-only root, isolated network and private SSH-forwarded access. Do not change
+host group membership or device permissions, map all of `/dev/dri`, or expose
+USB/navigation devices. A separate comparison HOME/access directory protects
+the running baseline. Verify the actual application renderer and focused
+behavior before selecting the comparison for the parent service.
