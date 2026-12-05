@@ -54,7 +54,13 @@ Unix helper and pinned WebSocket destination are part of this boundary.
 Native VNC now also has owner-requested X509Plain TLS under
 [ADR 0006](docs/decisions/0006-navigation-native-tls.md), restricted to 192.168/16.
 The owner confirms it opens and fills the window. The parent socket proxy is
-active/enabled; the child guide records its primary/secondary VNC split. Read the
+active/enabled. A subsequent Firefox/Chrome pan/zoom regression was repaired by
+moving the browser to the primary framebuffer through a child-owned verified-TLS
+adapter. The owner confirms “Smooth again.” Parent helper mode is now
+`NAV_BROWSER_AUTH=plain` (full username/password); coordinate its rollback with
+the web image. Selected child release/profile is `fast-web-20261205` /
+`navigation-fast-web.yaml`; desktop image is preserved. See
+[ADR 0007](docs/decisions/0007-navigation-browser-primary-stream.md). Read the
 [HTTPS operations record](docs/operations/navigation-private-https.md) before
 changing its service/config/certificates. qtVlm is not installed. All
 navigation inputs, replay and physical outputs remain disabled; overall software
@@ -67,7 +73,8 @@ physical recovery access; no hard power interruption or restore was tested.
 The legacy Mac tunnel ended at reboot. Bench root/native/HTTPS certificates now
 expire December 31, 2028 at 18:11:27 UTC; internal backend TLS expires 29 seconds
 later. The Mac scoped CA is updated; earlier device profiles need replacement.
-Existing keys/names, listeners/source policies and runtime images are preserved.
+That renewal preserved keys/names, listeners/source policies and runtime images.
+The later browser-only image change is recorded above; its recovery/soak is open.
 See the child [recovery/file record](PROJECTS/OpenCPN-qtVlm/docs/testing/2026-12-05-recovery-and-files.md).
 The owner handles chart coverage/preferences and defers further access/VPN checks.
 Continue file/object management and a disposable restore/rollback drill. Repeated

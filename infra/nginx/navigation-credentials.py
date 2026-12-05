@@ -3,8 +3,9 @@
 
 This is not an authentication server: NGINX must validate the full password and
 overwrite X-Navigation-User with $remote_user before forwarding Authorization.
-No password file is read or written. Only the eight ASCII characters used by
-this bench's legacy VNC authentication are returned, in a non-cacheable response.
+No password file is read or written. Legacy mode returns eight characters;
+Plain mode returns the full login for the verified primary TLS bridge. Responses
+are non-cacheable and settings remain in browser memory only.
 """
 
 import base64
@@ -18,7 +19,7 @@ from socketserver import UnixStreamServer
 import sys
 
 
-def mandatory_settings(authorization, verified_user):
+def mandatory_settings(authorization, verified_user, auth_mode="vnc"):
     """Reject malformed/unverified proxy requests without echoing their contents."""
     if not authorization or len(authorization) > 4096 or not verified_user:
         raise ValueError("Invalid proxy credentials")
@@ -35,8 +36,15 @@ def mandatory_settings(authorization, verified_user):
         raise ValueError("Invalid proxy credentials")
     # Pin the destination: URL/local-storage overrides must never send the
     # automatically supplied credential to another WebSocket server.
-    return {"password": password[:8], "host": "", "port": "", "encrypt": True,
-            "path": "websockify", "repeaterID": ""}
+    settings = {"host": "", "port": "", "encrypt": True,
+                "path": "websockify", "repeaterID": ""}
+    if auth_mode == "plain":
+        settings.update(username=username, password=password)
+    elif auth_mode == "vnc":
+        settings["password"] = password[:8]
+    else:
+        raise ValueError("Invalid authentication mode")
+    return settings
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -74,7 +82,8 @@ class Handler(BaseHTTPRequestHandler):
             self.respond(403)
             return
         try:
-            settings = mandatory_settings(authorizations[0], users[0])
+            settings = mandatory_settings(authorizations[0], users[0],
+                                          getattr(self.server, "auth_mode", "vnc"))
         except ValueError:
             self.respond(403)
             return
@@ -94,10 +103,14 @@ def main():
     if len(sys.argv) != 2:
         raise SystemExit("Usage: navigation-credentials.py SOCKET")
     path = Path(sys.argv[1])
+    auth_mode = os.environ.get("NAV_BROWSER_AUTH", "vnc")
+    if auth_mode not in {"vnc", "plain"}:
+        raise SystemExit("Invalid authentication mode")
     os.umask(0o077)
     # The systemd RuntimeDirectory is owner-only and contains no other files.
     path.unlink(missing_ok=True)
     with Server(str(path), Handler) as server:
+        server.auth_mode = auth_mode
         path.chmod(0o600)
         address = os.environ.get("NOTIFY_SOCKET")
         if address:

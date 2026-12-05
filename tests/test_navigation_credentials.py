@@ -21,6 +21,15 @@ def basic(value):
 
 
 class HandoffTest(unittest.TestCase):
+    def test_plain_mode_preserves_full_login_and_destination(self):
+        data = handoff.mandatory_settings(basic('bench:long-private-password'), 'bench', 'plain')
+        self.assertEqual(data.pop('username'), 'bench')
+        self.assertEqual(data.pop('password'), 'long-private-password')
+        self.assertEqual(data, {"host": "", "port": "", "encrypt": True,
+                                "path": "websockify", "repeaterID": ""})
+        with self.assertRaises(ValueError):
+            handoff.mandatory_settings(basic('bench:password'), 'bench', 'invalid')
+
     @classmethod
     def setUpClass(cls):
         cls.directory = tempfile.TemporaryDirectory(dir="/tmp")

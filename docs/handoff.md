@@ -1,5 +1,28 @@
 # Session handoff
 
+## Current navigation browser checkpoint
+
+The owner reports browser pan/zoom is **“Smooth again”** after the child replaced
+secondary screen capture with a verified-TLS adapter to the primary framebuffer.
+Only the web container changed; OpenCPN/native container/start time/PID stayed
+unchanged. Selected child release is `fast-web-20261205`, profile
+`navigation-fast-web.yaml`, private settings `config/opencpn-fast-web.env`.
+The parent selector now names those files. The helper unit sets
+`NAV_BROWSER_AUTH=plain`, handing the full authenticated username/password to
+noVNC in memory with its existing destination pinning/no-store boundary.
+
+No host listener, source policy, certificate or NGINX configuration changed.
+Actual Chrome automatic login and full-password positive/negative checks pass;
+web/native region delivery measured 30.45/31.85 updates/s (not rendered FPS).
+Both containers and parent services are healthy. Read
+[ADR 0007](decisions/0007-navigation-browser-primary-stream.md) and the
+[child test/rollback record](../PROJECTS/OpenCPN-qtVlm/docs/testing/2026-12-05-browser-performance.md).
+Host `config/fast-web-before-20261205/` retains prior selectors/helper/unit;
+restore helper mode and prior web image together. Private probes/tunnel are stopped.
+The earlier clean host reboot predates this profile; revised web recovery/soak
+remain open. qtVlm is still deferred and all marine feeds/replay/outputs remain off.
+Earlier checkpoints below are historical where superseded here.
+
 Updated: 2026-12-05. Navigation certificates extended through December 31, 2028;
 controlled host reboot and saved-state recovery passed.
 

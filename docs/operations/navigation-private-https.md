@@ -1,5 +1,13 @@
 # Private navigation HTTPS bench
 
+Current browser transport follows [ADR 0007](../decisions/0007-navigation-browser-primary-stream.md):
+primary framebuffer through the child's private verified-TLS adapter. The owner
+confirms pan/zoom is “Smooth again.” URLs, single login, local scaling, TLS and
+source policies are preserved. The child
+[test/rollback record](../../PROJECTS/OpenCPN-qtVlm/docs/testing/2026-12-05-browser-performance.md)
+identifies the selected image and retained rollback files. Earlier deployment
+measurements below remain historical.
+
 The owner requested iPad/iPhone browser access without device SSH tunnels,
 permits routed private subnets, and accepts temporary self-signed trust. See
 [ADR 0005](../decisions/0005-navigation-private-https-bench.md). The child owns
@@ -27,7 +35,8 @@ OpenCPN/display behavior; this repository owns the HTTPS entry.
   credential helper receives it only after NGINX verifies the full password.
   Direct native TLS was subsequently added under
   [ADR 0006](../decisions/0006-navigation-native-tls.md); the legacy endpoint
-  remains private behind HTTPS or SSH.
+  remains private behind SSH. The current browser path authenticates against
+  primary PAM over the child's certificate-verified TLS adapter.
 
 Render the [NGINX template](../../infra/nginx/navigation-bench.conf.example) and
 [unit template](../../infra/ubuntu/navigation-web.service.example) using inspected
@@ -43,7 +52,8 @@ Legacy [VNC checks only the first eight characters](https://tigervnc.org/doc/vnc
 The localhost fallback paths still require the existing SSH key tunnel. The
 [new direct native TLS entry](navigation-native-vnc.md) does not.
 Parse only required source keys as data; never source `GLOBAL.env` or pass the
-whole file to a service. Password updates must update both stored credentials;
+whole file to a service. Rotate HTTPS hash, native PAM hash and legacy VNC secret
+together. During the original cleanup,
 the live VNC secret was rewritten in place to preserve its bind-mounted inode.
 
 Install [defaults.json](../../infra/nginx/navigation-defaults.json) alongside the
@@ -60,7 +70,9 @@ The owner requested automatic handoff after the HTTPS login. The parent-owned
 using the existing host Python **3.14.4** standard library; no new package was
 installed. Render `HANDOFF_SCRIPT` to its file in the private web directory and
 `HANDOFF_SOCKET` to `handoff.sock` in the unit's new private runtime directory.
-Use the inspected socket UID/GID. The script is mode 0600, runtime directory
+Use the inspected socket UID/GID. Render `BROWSER_AUTH_MODE` to `plain` for the
+selected fast-web child profile; `vnc` is the legacy-image rollback mode.
+The script is mode 0600, runtime directory
 0700 and socket 0600. The service has no Linux capabilities, uses a private
 network namespace, permits only AF_UNIX and disables core dumps. It signals
 readiness after binding; the web unit orders startup after it.
@@ -68,14 +80,16 @@ readiness after binding; the web unit orders startup after it.
 NGINX authenticates `/mandatory.json` before forwarding the request through that
 socket. It discards incoming headers except Authorization and overwrites
 `X-Navigation-User` with its authenticated `$remote_user`. The helper requires a
-matching Basic username and constructs JSON containing only the first eight
-password characters, plus mandatory same-entry VNC destination settings. It has
+matching Basic username and, in selected `plain` mode, constructs JSON with the
+full username/password plus mandatory same-entry VNC destination settings.
+Legacy `vnc` mode retains the previous first-eight-character handoff for rollback. It has
 no credential store and does not read `GLOBAL.env`. The current credential is
 ASCII; malformed, empty, control-character or non-ASCII input fails closed.
 
 Responses are `no-store`, unbuffered, never written to proxy temporary files,
 and have no CORS permission. The installed noVNC initialization uses its
-in-memory settings cache for this value, not browser local storage. Request
+in-memory settings cache for these values, not browser local storage. The child
+initializes noVNC's existing username support and supplies both fields to RFB. Request
 logging is disabled and error responses do not echo input. Do not capture this
 endpoint's response body or enable debug/request tracing with real credentials.
 The full HTTPS password remains in the browser's ordinary HTTP-auth session;
@@ -88,7 +102,14 @@ Scaling remains adjustable. A helper outage leaves HTTPS authentication in place
 and noVNC falls back to its manual VNC prompt. Existing desktop connections and
 the native SSH/VNC path do not depend on the helper.
 
-Back up the current config/unit/defaults and old empty mandatory file before
+For the current performance-layer rollback, restore the prior helper/unit from
+host `config/fast-web-before-20261205/` and recreate only the prior web container;
+restore the parent selector. Restore mode and image together. Refresh clients.
+Native OpenCPN need not restart. When rotating the native certificate, also
+recreate fast-web so its mounted public trust anchor follows the new certificate.
+
+The following describes the original single-login installation/rollback:
+back up the current config/unit/defaults and old empty mandatory file before
 installing. Start/enable the helper, validate NGINX as its service user, then
 reload only the web service. The app containers need no rebuild or restart.
 For rollback, restore those private files and the old web unit, daemon-reload

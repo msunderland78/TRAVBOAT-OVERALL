@@ -1,5 +1,10 @@
 # Private native TigerVNC entry
 
+The later [browser performance change](../decisions/0007-navigation-browser-primary-stream.md)
+uses this same primary stream through a private verified-TLS adapter. Native
+listener/filter/authentication are unchanged; the old secondary VncAuth server
+is retained for legacy native SSH only. Browser default scaling remains local.
+
 The owner authorized native access without SSH, restricted to `192.168.0.0/16`.
 [ADR 0006](../decisions/0006-navigation-native-tls.md) records the boundary.
 The owner confirms OpenCPN opens and fills the maximized TigerVNC window.
@@ -30,7 +35,8 @@ connections maximum, no capabilities, no-new-privileges and a read-only filesyst
 It does not terminate TLS, read the password hash, or weaken certificate checks.
 
 The child supplies X509Plain-only native authentication and a separate internal
-legacy endpoint for the accepted HTTPS flow. Do not forward the legacy socket
+legacy endpoint for native SSH fallback. HTTPS uses its verified primary-stream
+adapter with full-password PAM authentication. Do not forward the legacy socket
 onto a network listener. No public forwarding, wildcard or IPv6 bind is configured.
 The user's existing routed gateways remain the network design.
 
