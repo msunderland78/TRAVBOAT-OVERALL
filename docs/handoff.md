@@ -1,6 +1,6 @@
 # Session handoff
 
-Updated: 2026-12-04. Navigation now has an isolated desktop proof on BOATPI5.
+Updated: 2026-12-04. OpenCPN now runs with isolated Traverse City charts on BOATPI5.
 Recheck `git status`, remote state, and child directories at the next session.
 
 ## Current BOATPI5 / navigation implementation checkpoint
@@ -12,25 +12,38 @@ Compose 5.8.1 and 465.8 GiB NVMe storage. Existing key SSH works. Docker require
 sudo; the owner explicitly authorized its GLOBAL.env password for sudo only.
 No Docker group, sudoers, SSH trust, routing or VPN configuration was changed.
 
-The parent owns an enabled `navigation-probe.service` and private unit paths;
-the child supplies the images/Compose from source
-`00f21adf8c09dc7871102253633dd2ebb3dd1ce6`. The isolated Xfce/TigerVNC/noVNC proof
-uses owner-only Unix access sockets forwarded over SSH, an internal Docker
-bridge, no published host TCP ports and no mapped devices or marine inputs.
-See [ADR 0004](decisions/0004-navigation-bench-access.md) and the
-[child test record](../PROJECTS/OpenCPN-qtVlm/docs/testing/2026-12-04-desktop-probe.md).
+The parent now owns active/enabled `navigation.service`, using its private
+mode-0600 selectors for the child's `nav-applications` Compose project.
+`navigation-probe.service` is stopped/disabled and retained for rollback; never
+run both against the shared sockets. Parent unit source is
+`40789132e10e3efebfdb8c0701d3e09da9163730`; application source is
+`3d954bd41bf695784d5166f9433c6bdc5109673d`. Images/Compose and app settings remain
+child-owned. Exact paths stay in private host settings and child validation
+metadata; safe selector examples are under `infra/ubuntu/`.
 
-Server/protocol checks, helper isolation, clean stop/start and saved-file
-persistence after desktop recreation passed. A stopped backup was copied to the
-Mac and its hash verified; it predates the final health-check correction and
-is not a release restore proof. Host reboot, offline/full restore/soak, actual
-Mac/iPad comfort, VPN paths and boat/data integration remain untested. G1 is open;
-OpenCPN and qtVlm are not installed. Parent shared HTTPS/NGINX remains future work.
+OpenCPN 5.14.2 runs in a pinned Ubuntu 24.04 ARM64 application container after
+the 26.04 application startup stalled. The host remains 26.04.1. Four NOAA
+Traverse City ENC sets render, with empty navigation connections. App About
+version, chart/index/view persistence and a clean 3-second stop / 12-second
+healthy restart after desktop recreation passed. The private Unix-socket SSH
+boundary, internal Docker bridge, no published host TCP ports and no mapped
+devices remain in place. OpenCPN's peer REST listener is container-internal only,
+not forwarded/published or paired. See
+[ADR 0004](decisions/0004-navigation-bench-access.md) and the
+[child application record](../PROJECTS/OpenCPN-qtVlm/deployment/opencpn/README.md).
 
-The MacBook is first. The owner reports an iPad Air M4 on iPadOS 27.2.1 for later
-testing. Continue the child Mac guide, not another initial inventory. Hardware
-recovery access must be confirmed before a later reboot. Credentials/raw host
-settings remain ignored; Gitea ownership and independent history are unchanged.
+The owner confirms reliable TigerVNC and Firefox access and the same windows/
+unsaved text after a ten-minute absence. Mac-only single-operator access supports
+Step 05, while full G1/client acceptance remains open. iPad Air M4 / 27.2.1 is
+reported for later work. Route editing/export/import, operator app comfort,
+qtVlm installation/packaging terms, VPN paths, host reboot, full offline/restore/
+soak and boat/data integration remain open. A complete stopped proof backup was
+copied to the Mac with matching hash before switching to OpenCPN; this is not a
+restore proof for the new app. Parent shared HTTPS/NGINX remains future work.
+
+Continue Step 05 in the child using the existing Mac URLs/password and tunnel.
+Hardware recovery access must be confirmed before a later reboot. Credentials
+and raw host settings remain ignored; no navigation input or output is enabled.
 
 ## Historical planning context
 
@@ -179,8 +192,8 @@ Suggested next session:
    read the checkpoint, and inspect current Git/remote state with protected authentication.
 2. Review the completed BOATPI5 inventory and navigation proof; physical
    power/recovery commissioning and external VPN routes remain unverified.
-3. Continue navigation in its own repository at the MacBook operator test and
-   workbook Steps 03–04. The desktop proof runs; applications wait for G1.
+3. Continue navigation in its own repository at the OpenCPN chart/route test and
+   workbook Step 05. OpenCPN runs; broader client acceptance remains open.
    Prove desktop access and both applications without navigation inputs;
    actual data is the final campaign after software acceptance. The original Webtop
    guide is an unchanged Gemini reference, not executable instructions.

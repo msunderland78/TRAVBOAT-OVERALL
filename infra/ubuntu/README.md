@@ -12,10 +12,19 @@ Document how to recover management access after a network change.
 
 ## Navigation bench service
 
-[navigation-probe.service](navigation-probe.service) is installed/enabled for the
-owner-authorized isolated desktop proof. Its root-owned private environment file
-uses the fields in [the safe example](navigation-probe.env.example). Source,
-Compose and application state belong to the independent navigation repository.
+[navigation.service](navigation.service) is installed/enabled for the
+owner-authorized isolated OpenCPN bench. Its root-owned mode-0600 selectors use
+[the safe application example](navigation.env.example). It starts only reviewed
+local images (`--no-build --pull never`) and waits for health. App source,
+Compose, images and state belong to the independent navigation repository.
+
+The earlier [navigation-probe.service](navigation-probe.service) is now
+stopped/disabled, with its [selector example](navigation-probe.env.example),
+images and profile retained for rollback. Do not start both services when their
+settings share Unix access sockets. Switching back requires stopping the app
+service first and selecting the inspected private proof settings.
+
 See [the host inventory](../../docs/operations/boatpi5-bench-inventory.md) and
-[ADR 0004](../../docs/decisions/0004-navigation-bench-access.md). Service start/stop
-was tested; host reboot and production acceptance were not.
+[ADR 0004](../../docs/decisions/0004-navigation-bench-access.md). Application
+service stop and desktop recreation/start passed (3 seconds / 12 seconds to
+healthy). Host reboot, complete restore and production acceptance remain open.
