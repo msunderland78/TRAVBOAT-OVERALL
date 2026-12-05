@@ -51,7 +51,10 @@ self-signed trust, full-password HTTPS login and VNC authentication on port 7843
 the verified login now hands VNC credentials to noVNC in memory, removing the
 second prompt. Scaling and automatic connection are defaults. The owner-only
 Unix helper and pinned WebSocket destination are part of this boundary.
-Native VNC remains SSH-only. Read the
+Native VNC now also has owner-requested X509Plain TLS under
+[ADR 0006](docs/decisions/0006-navigation-native-tls.md), restricted to 192.168/16.
+The owner confirms it opens and fills the window. The parent socket proxy is
+active/enabled; the child guide records its primary/secondary VNC split. Read the
 [HTTPS operations record](docs/operations/navigation-private-https.md) before
 changing its service/config/certificates. qtVlm is not installed. All
 navigation inputs, replay and physical outputs remain disabled; overall software

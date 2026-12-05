@@ -6,7 +6,8 @@ placement accepted in [ADR 0002](decisions/0002-cerbo-node-red-runtime.md), plus
 shared Signal K integration in [ADR 0003](decisions/0003-shared-signal-k-integration.md). The isolated navigation
 bench access boundary is accepted in [ADR 0004](decisions/0004-navigation-bench-access.md),
 with owner-requested private HTTPS added by
-[ADR 0005](decisions/0005-navigation-private-https-bench.md).
+[ADR 0005](decisions/0005-navigation-private-https-bench.md), and direct native
+TLS under [ADR 0006](decisions/0006-navigation-native-tls.md).
 
 ## Target and ownership
 

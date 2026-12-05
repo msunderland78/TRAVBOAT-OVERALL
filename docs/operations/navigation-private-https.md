@@ -25,7 +25,9 @@ OpenCPN/display behavior; this repository owns the HTTPS entry.
   assets and WebSocket, then VNC password authentication gates the desktop.
   Authorization is stripped before proxying to that backend. The separate
   credential helper receives it only after NGINX verifies the full password.
-  Native VNC remains SSH-only.
+  Direct native TLS was subsequently added under
+  [ADR 0006](../decisions/0006-navigation-native-tls.md); the legacy endpoint
+  remains private behind HTTPS or SSH.
 
 Render the [NGINX template](../../infra/nginx/navigation-bench.conf.example) and
 [unit template](../../infra/ubuntu/navigation-web.service.example) using inspected
@@ -38,7 +40,8 @@ for both prompts, explicitly extending its earlier sudo-only authorization.
 The owner-only `passwords` file contains a SHA-512 crypt hash for NGINX's
 [full-password check](https://nginx.org/en/docs/http/ngx_http_auth_basic_module.html).
 Legacy [VNC checks only the first eight characters](https://tigervnc.org/doc/vncpasswd.html).
-The native and localhost paths still require the existing SSH key tunnel.
+The localhost fallback paths still require the existing SSH key tunnel. The
+[new direct native TLS entry](navigation-native-vnc.md) does not.
 Parse only required source keys as data; never source `GLOBAL.env` or pass the
 whole file to a service. Password updates must update both stored credentials;
 the live VNC secret was rewritten in place to preserve its bind-mounted inode.

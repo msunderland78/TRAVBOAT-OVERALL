@@ -1,5 +1,9 @@
 # ADR 0004 — isolated navigation bench access
 
+The native SSH-only restriction in this checkpoint was subsequently refined by
+[ADR 0006](0006-navigation-native-tls.md) for owner-authorized direct X509Plain
+access restricted to 192.168/16. Other decisions below retain their scope.
+
 - Status: accepted for the disposable desktop proof; production access pending
 - Date: 2026-12-04
 - Basis: owner authorized implementation and MacBook testing; subsequently

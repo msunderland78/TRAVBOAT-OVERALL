@@ -1,0 +1,28 @@
+[Unit]
+Description=TRAVBOAT native VNC TCP to private Unix socket proxy
+Requires=navigation-vnc.socket
+After=navigation.service
+Wants=navigation.service
+StartLimitIntervalSec=60
+StartLimitBurst=3
+
+[Service]
+Type=notify
+User=@@SOCKET_UID@@
+Group=@@SOCKET_GID@@
+ExecStart=/usr/lib/systemd/systemd-socket-proxyd --connections-max=16 @@VNC_SOCKET@@
+Restart=on-failure
+RestartSec=3
+CapabilityBoundingSet=
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_UNIX AF_INET
+IPAddressDeny=any
+IPAddressAllow=192.168.0.0/16
+UMask=0077

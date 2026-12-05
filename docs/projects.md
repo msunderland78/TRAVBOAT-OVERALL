@@ -66,7 +66,10 @@ rendering and Traverse City charts. Focused display/recreation tests pass, and
 the owner confirms both Mac clients are much better, with TigerVNC perhaps
 slightly faster than Firefox. Route workflow is rated 5/5; focused offline startup
 and adaptive viewer sizing pass. A private HTTPS entry supports informal mobile
-trials without device tunnels. qtVlm is postponed and not installed.
+trials without device tunnels. Direct native X509Plain TLS also works without
+SSH, with full-password authentication and the owner-selected 192.168/16 source
+restriction. The owner confirms full-window use; see
+[native access operations](operations/navigation-native-vnc.md). qtVlm is postponed and not installed.
 The owner-supplied `Deploy OpenCPN on Ubuntu Webtop.txt` is preserved unchanged
 and reviewed as a Gemini research input. The owner reports the primary host BOATPI5 is a Raspberry Pi 5 with
 16 GB RAM running Ubuntu Server 26.04, with Docker/Compose configured and

@@ -1,9 +1,38 @@
 # Session handoff
 
-Updated: 2026-12-05. Single browser login implemented with automatic VNC handoff.
+Updated: 2026-12-05. Direct native TLS implemented and owner-confirmed.
+
+## Direct native navigation access
+
+The owner requested secure TigerVNC without SSH and restricted the native entry
+to `192.168.0.0/16`. It is implemented under
+[ADR 0006](decisions/0006-navigation-native-tls.md), with
+[operations/evidence](operations/navigation-native-vnc.md). The owner confirms
+OpenCPN opens and fills the window; actual Mac size is 2048×1182. Native TLS/full
+password, negative authentication/certificate, actual CIDR filtering, resizing,
+browser handoff/framebuffer and route/chart persistence checks pass.
+
+`navigation-vnc.socket` is active/enabled on private IPv4 TCP 5901; installed
+systemd 259.5-0ubuntu3.4 proxies to a mode-0600 Unix socket as its existing owner,
+without capabilities. Only the native entry uses the newly requested 192.168/16
+policy; the accepted HTTPS entry stays on 7843 with its earlier source policy.
+The child primary X server offers X509Plain only; a separate internal TigerVNC
+sharing server preserves the same browser session. No legacy VNC endpoint is
+published. The native Mac default has scoped CA trust and no stored password.
+
+The selected child image is now
+`sha256:825b80e77ac07b49201417ddb9f2f44c0a4af879f71cbe7414d6421fb53d3e96`,
+release `direct-vnc-20261205`, adding only a pinned PAM module and launcher/health
+changes. V3D, application packages/settings and scoped device access remain.
+The original user SSH tunnel is retained as fallback; temporary tests are stopped.
+The legacy bridge no longer changes resolution. Read the current
+[child handoff](../PROJECTS/OpenCPN-qtVlm/docs/handoff.md) before changing selection.
+Temporary trust renewal, wider clients, reboot, recovery/restore and soak remain
+open. qtVlm stays on hold and marine feeds/replay/outputs remain disabled.
+
 Recheck Git status, remote state and child directories at the next session.
 
-## OpenCPN browser and display checkpoint
+## Earlier OpenCPN browser and display checkpoint
 
 The owner postponed qtVlm and requested continued OpenCPN work, monitor resizing,
 and informal iPad/iPhone browser access without device SSH tunnels. The child
@@ -31,7 +60,8 @@ noVNC defaults to automatic connection and scaling. Mandatory destination
 settings and CSP restrict its WebSocket to this entry. No app/container restart
 or image change was needed; only NGINX reloaded and the new helper started.
 The owner explicitly extended prior sudo-only use for HTTPS/VNC authentication; SSH
-stays keyed. Native VNC stays SSH-only. See
+stays keyed. Native VNC was SSH-only at that checkpoint; ADR 0006 now supersedes
+that restriction. See
 [ADR 0005](decisions/0005-navigation-private-https-bench.md) and
 [operations/evidence](operations/navigation-private-https.md).
 

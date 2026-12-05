@@ -1,0 +1,15 @@
+[Unit]
+Description=TRAVBOAT private encrypted native VNC listener
+
+[Socket]
+ListenStream=@@BIND_ADDRESS@@:5901
+# Socket units precede basic.target. Bind the exact address before networking
+# assigns it; the activated service waits for navigation.service instead.
+FreeBind=yes
+Accept=no
+IPAddressDeny=any
+IPAddressAllow=192.168.0.0/16
+IPAccounting=true
+
+[Install]
+WantedBy=sockets.target

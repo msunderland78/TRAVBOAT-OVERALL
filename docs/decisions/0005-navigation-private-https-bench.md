@@ -1,5 +1,9 @@
 # ADR 0005 — private HTTPS access to the navigation bench
 
+The native SSH-only restriction in this checkpoint was subsequently refined by
+[ADR 0006](0006-navigation-native-tls.md) for owner-authorized direct X509Plain
+access restricted to 192.168/16. Other decisions below retain their scope.
+
 - Status: accepted scope; deployment and client evidence recorded in the handoff
 - Date: 2026-12-05
 - Basis: owner requested iPad/iPhone browser access without device SSH tunnels,

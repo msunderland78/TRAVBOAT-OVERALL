@@ -1,5 +1,11 @@
 # Roadmap and open decisions
 
+Direct native navigation TLS is now owner-confirmed, with the requested
+192.168/16 restriction and preserved browser access. See
+[native access](operations/navigation-native-vnc.md). Renew/migrate temporary
+trust for both clients before expiry; wider routed-device, recovery and soak
+gates remain open.
+
 ## Phase 0 — workspace foundation
 
 - [x] Define parent/application repository boundaries and credential exclusions.
