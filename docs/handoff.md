@@ -1,58 +1,62 @@
 # Session handoff
 
-Updated: 2026-12-04. OpenCPN now runs with isolated Traverse City charts on BOATPI5.
-Recheck `git status`, remote state, and child directories at the next session.
+Updated: 2026-12-04 local / 2026-12-05 UTC. OpenCPN now uses BOATPI5 V3D graphics.
+Recheck Git status, remote state and child directories at the next session.
 
 ## Current BOATPI5 / navigation implementation checkpoint
 
-The owner authorized implementation and MacBook-first testing. The first
-[direct inventory](operations/boatpi5-bench-inventory.md) verified Pi 5 Model B
+The owner authorized implementation, MacBook-first testing and then V3D GPU work.
+[Direct inventory](operations/boatpi5-bench-inventory.md) verifies Pi 5 Model B
 Rev 1.1, Ubuntu 26.04.1 ARM64, kernel 7.0.0-1024-raspi, Docker 29.10.1,
-Compose 5.8.1 and 465.8 GiB NVMe storage. Existing key SSH works. Docker requires
-sudo; the owner explicitly authorized its GLOBAL.env password for sudo only.
-No Docker group, sudoers, SSH trust, routing or VPN configuration was changed.
+Compose 5.8.1 and 465.8 GiB NVMe storage. Existing key SSH works; the GLOBAL.env
+password is authorized for sudo only. No host packages, Docker group, sudoers,
+SSH trust, host device permissions, routing or VPN settings changed in GPU work.
 
-The parent now owns active/enabled `navigation.service`, using its private
-mode-0600 selectors for the child's `nav-applications` Compose project.
-`navigation-probe.service` is stopped/disabled and retained for rollback; never
-run both against the shared sockets. Parent unit source is
-`40789132e10e3efebfdb8c0701d3e09da9163730`; application source is
-`3d954bd41bf695784d5166f9433c6bdc5109673d`. Images/Compose and app settings remain
-child-owned. Exact paths stay in private host settings and child validation
-metadata; safe selector examples are under `infra/ubuntu/`.
+Parent `navigation.service` is active/enabled, selecting the child's
+`nav-gpu-bench` Compose project on the existing private access sockets. The unit
+source remains `40789132e10e3efebfdb8c0701d3e09da9163730`; selected child runtime
+source is `a2b1dde5540fb5d3a3cb7bf93edfafb6588c8da5`. Private mode-0600 selectors
+record the exact settings/Compose paths. The prior software `nav-applications`
+project is stopped with its separate HOME/image/selectors retained for rollback.
+`navigation-probe.service` stays stopped/disabled. Never run two of these stacks
+against the same sockets. Safe selector templates remain in `infra/ubuntu/`.
 
-OpenCPN 5.14.2 runs in a pinned Ubuntu 24.04 ARM64 application container after
-the 26.04 application startup stalled. The host remains 26.04.1. Four NOAA
-Traverse City ENC sets render, with empty navigation connections. App About
-version, chart/index/view persistence and a clean 3-second stop / 12-second
-healthy restart after desktop recreation passed. The private Unix-socket SSH
-boundary, internal Docker bridge, no published host TCP ports and no mapped
-devices remain in place. OpenCPN's peer REST listener is container-internal only,
-not forwarded/published or paired. See
-[ADR 0004](decisions/0004-navigation-bench-access.md) and the
-[child application record](../PROJECTS/OpenCPN-qtVlm/deployment/opencpn/README.md).
+OpenCPN 5.14.2 runs in Ubuntu 24.04 ARM64 userspace with upstream TigerVNC 1.16.2
+and Mesa 25.2.8. Actual OpenCPN reports `V3D 7.1.10.2`, OpenGL 3.1 / GLSL 1.40.
+The application maps only the inspected `/dev/dri/renderD128` read/write and
+numeric supplementary group 990; [ADR 0004](decisions/0004-navigation-bench-access.md)
+records the boundary. UID/GID 1000, read-only root, dropped capabilities,
+no-new-privileges, internal bridge and no host TCP publication remain. No card,
+serial or USB/navigation device is mapped. The built-in peer REST listener is
+internal only, not forwarded/published or paired. The host remains Ubuntu 26.04.1.
 
-The owner confirms reliable TigerVNC and Firefox access and the same windows/
-unsaved text after a ten-minute absence. Mac-only single-operator access supports
-Step 05, while full G1/client acceptance remains open. iPad Air M4 / 27.2.1 is
-reported for later work. Route editing/export/import, operator app comfort,
-qtVlm installation/packaging terms, VPN paths, host reboot, full offline/restore/
-soak and boat/data integration remain open. A complete stopped proof backup was
-copied to the Mac with matching hash before switching to OpenCPN; this is not a
-restore proof for the new app. Parent shared HTTPS/NGINX remains future work.
+The child resolved intermittent graphics-probe failures by disabling Xfce
+compositing, and persistent faded/ghosted soundings by disabling OpenCPN's
+cached-pan optimization while retaining GPU drawing. Corrected chart display,
+actual renderer, native/pinned-TLS/WebSocket access, profile defaults/preservation
+and recreation passed. Clean stop took 3 seconds; recreation and service
+selection each returned healthy in 17 seconds. Chart/index/view/settings
+persisted, with zero restarts/no OOM. The
+[child record](../PROJECTS/OpenCPN-qtVlm/deployment/opencpn/README.md) holds exact
+image IDs, sources, measurements and failed variants; health is not a visual
+correctness guarantee.
 
-OpenCPN operator feedback is now 7–8/10, with similar scrolling/zooming delays
-in TigerVNC and Firefox. The child records interaction as DEGRADED and retains
-the original CPU-rendered configuration after smoothing/software-OpenGL tests.
-The Pi exposes V3D, but the current desktop container has no GPU access and its
-TigerVNC 1.13.1 lacks the newer acceleration interface. Next compare actual
-GPU-backed chart rendering; no host packages, device permissions/mappings or
-network settings changed. Radar/AIS remain future workloads after software
-acceptance, with radar transport owned by RAYMARINE-RADAR.
+The owner's prior software-canvas rating was 7–8/10 with similar pan/zoom lag in
+TigerVNC and Firefox. The corrected GPU benchmark shows quicker panning and
+lower app CPU use, but final zoom redraw was not faster. The owner GPU comfort
+retest is pending. Existing Mac URLs/password and key SSH tunnel are unchanged.
+Ten-minute unsaved-session continuity previously passed by owner report. Mac-only
+single-operator access supports Step 05; full G1, iPad/observer tests and optional
+RDP remain open. An iPad Air M4 / 27.2.1 is reported for later work.
 
-Continue Step 05 in the child using the existing Mac URLs/password and tunnel.
-Hardware recovery access must be confirmed before a later reboot. Credentials
-and raw host settings remain ignored; no navigation input or output is enabled.
+A stopped pre-GPU software-profile/config/source/secret backup was copied to the
+Mac with matching hash; this is transfer evidence, not a restore test. Route
+work, qtVlm packaging/installation, VPN paths, host reboot, full offline/restore/
+rollback/soak and boat/data integration remain open. Onsite recovery must be
+established before reboot. Parent NGINX/shared HTTPS is still future work.
+Continue Step 05 in the child. All inputs, replay and physical outputs remain
+disabled; radar transport/selection stays with RAYMARINE-RADAR. V3D rendering
+does not prove moving-target/radar capacity or navigation readiness.
 
 ## Historical planning context
 

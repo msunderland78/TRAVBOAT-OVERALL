@@ -61,8 +61,9 @@ control messages.
 Repository:
 [TRAVBOAT-NAVSOFT](https://gitea.sundesign.local:3500/sundema/TRAVBOAT-NAVSOFT).
 Initialized on 2026-12-04 with its own README, instructions, deployment/configuration
-folders, operations notes, and checks. The first isolated desktop proof now runs;
-OpenCPN and qtVlm installation still awaits the desktop/client gate.
+folders, operations notes, and checks. OpenCPN 5.14.2 now runs with V3D GPU
+rendering and Traverse City charts. Focused display/recreation tests pass; operator
+comfort remains under review. qtVlm is prepared but not installed.
 The owner-supplied `Deploy OpenCPN on Ubuntu Webtop.txt` is preserved unchanged
 and reviewed as a Gemini research input. The owner reports the primary host BOATPI5 is a Raspberry Pi 5 with
 16 GB RAM running Ubuntu Server 26.04, with Docker/Compose configured and
@@ -84,7 +85,9 @@ The separate [implementation workbook](../PROJECTS/OpenCPN-qtVlm/docs/implementa
 turns that design into ordered actions, test records, usability/performance targets,
 diagnosis and acceptance gates. The owner requires software validation first,
 with actual navigation data last. Steps 00–02 have a Mac-only bench baseline;
-Step 03 has server/protocol evidence. G1 remains open pending real-client tests.
+Step 03 has server/protocol evidence; Mac TigerVNC/Firefox session continuity
+passes by owner report. Step 05 OpenCPN chart work is underway; broader G1, routes,
+GPU comfort, offline/recovery and soak remain open.
 
 The owner already supplies Tailscale and Cisco DMVPN through dedicated hardware
 outside BOATPI5. The parent owns route/firewall, web-entry and host-mount

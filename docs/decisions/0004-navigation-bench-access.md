@@ -59,3 +59,11 @@ host group membership or device permissions, map all of `/dev/dri`, or expose
 USB/navigation devices. A separate comparison HOME/access directory protects
 the running baseline. Verify the actual application renderer and focused
 behavior before selecting the comparison for the parent service.
+
+The focused comparison subsequently passed with actual OpenCPN V3D rendering,
+corrected chart display, authentication and recreation. The parent application
+service now selects that project on the existing sockets; the software baseline
+is stopped with separate state and saved selectors. This selects a bench runtime,
+not full software acceptance. Operator comfort and the broader workbook remain
+open. See the child's current handoff for the immutable runtime revision and
+its application record for GPU settings, failures and rollback.

@@ -53,3 +53,21 @@ directory on the Pi NVMe is not an independent backup. Host reboot, full restore
 offline acceptance, both apps, and the 24-hour soak remain later workbook work.
 Current execution results and exact tested child revision are maintained in the
 [navigation handoff](../../PROJECTS/OpenCPN-qtVlm/docs/handoff.md).
+
+## V3D graphics inspection and selected application bench
+
+The navigation GPU campaign directly verified `/dev/dri/renderD128`, mode 0660,
+root ownership and numeric render group 990, bound to the `v3d` platform driver
+with `brcm,2712-v3d` compatibility. Only that node is now mapped read/write to the
+non-root application with supplementary group 990. Host permissions/groups,
+packages, networking and VPNs remain unchanged. No navigation device is mapped.
+
+The parent application service now selects the GPU Compose project; its prior
+software project/profile/image is stopped and retained. Actual OpenCPN logs
+identify V3D 7.1.10.2, OpenGL 3.1 and GLSL 1.40 using Mesa 25.2.8 and upstream
+TigerVNC 1.16.2 in Ubuntu 24.04 userspace. Focused chart rendering and recreation
+pass with Xfce compositing and OpenCPN's artifact-producing cached-pan option
+disabled. Both existing Mac endpoints remain available. Operator comfort,
+headless boot, sustained load, moving targets and radar remain untested. See the
+[child record](../../PROJECTS/OpenCPN-qtVlm/deployment/opencpn/README.md) for pins,
+permissions, actual measurements and retained failure evidence.
