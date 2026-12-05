@@ -1,14 +1,20 @@
 # Session handoff
 
-## Navigation RNC staging follow-up
+## Navigation RNC extraction follow-up
 
-The owner requested space for a legacy NOAA RNC archive that is still downloading.
-The child prepared `Charts/NOAA-RNC/{Archives,Charts}` inside the existing exchange
-share and registered only the extracted `Charts` directory in OpenCPN. This
-specific RNC library is intentionally Finder-writable. No parent service, export,
-mount or access-policy change occurred; original ENC libraries/profiles remain
-private. A small SMB upload matched inside the container; bulk transfer,
-extraction and chart validation remain pending. See the
+The owner's `NOAA_RNC.zip` is now extracted on BOATPI5 into the existing Finder
+share at `Charts/NOAA-RNC/Charts/NOAA_RNC`. All 3,146 members passed CRC and disk-hash
+verification; sample Mac SMB reads match. OpenCPN indexed 2,106 raster charts and
+a representative raster display passed. Another 28 KAPs are non-georeferenced
+cover/index/notes/profile pages. Four indexed charts log datum warnings, recorded
+in the [child extraction evidence](../PROJECTS/OpenCPN-qtVlm/docs/testing/2026-12-05-rnc-extraction.md).
+The original ZIP/manifest remain in Archives. Whole-collection accuracy/coverage
+acceptance is not implied.
+
+This RNC library remains intentionally Finder-writable; original ENC libraries
+and profiles stay private. No parent service, export, mount or access-policy
+change occurred. The child's normal chart scan preserved all prior ENC entries
+and navigation objects without an app/container restart. See the
 [child file guide](../PROJECTS/OpenCPN-qtVlm/docs/opencpn-file-management.md#legacy-noaa-raster-chart-library).
 
 ## Current navigation internet checkpoint

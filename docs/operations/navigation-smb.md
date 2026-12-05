@@ -25,9 +25,11 @@ The owner's subsequent legacy NOAA RNC request uses
 extracted charts within this same export. OpenCPN registers the latter directory
 through its existing local `/exchange` mount. Thus this specific chart library is
 Finder-writable; the original ENC libraries and profiles remain outside the share.
-No Samba service/configuration or source-policy change was needed. The folders
-and small SMB/container transfer check pass; the 5.7 GB archive is still downloading,
-so bulk transfer/extraction/rendering are pending in the child file guide.
+No Samba service/configuration or source-policy change was needed. The owner's
+archive is now extracted into `Charts/NOAA-RNC/Charts/NOAA_RNC`: 3,146 files passed
+CRC and disk-hash checks, sample Mac SMB reads match, and 2,106 raster charts are
+indexed with a representative display check. The ZIP and verification manifest
+remain in Archives. See the child file guide for chart-data limitations.
 
 ## Installation and boundary
 

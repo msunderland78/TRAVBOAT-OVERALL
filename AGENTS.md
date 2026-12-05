@@ -99,7 +99,11 @@ TCP 445 with required SMB3 encryption/signing; live profiles/secrets and origina
 ENC libraries stay outside. The owner's later legacy RNC request adds only
 `Charts/NOAA-RNC/{Archives,Charts}` within the existing exchange directory; the
 child registers the latter for chart reading. That RNC library is deliberately
-Finder-writable; archive receipt/extraction/rendering remain pending.
+Finder-writable. The supplied archive is now extracted and integrity-verified;
+2,106 raster charts are indexed and representative display/SMB reads pass. The
+child records 28 non-georeferenced reference pages and four chart datum warnings;
+whole-collection accuracy/coverage acceptance remains open. Original ZIP and
+manifest remain under Archives; no shared-service/access change was required.
 Distro Samba units remain masked. Preserve this policy and consult
 [operations](docs/operations/navigation-smb.md). Password rotation must update the
 separate passdb explicitly. The child records Mac transfer/reconnect and isolated
