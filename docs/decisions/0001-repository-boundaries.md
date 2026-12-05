@@ -21,8 +21,9 @@ The overall repository ignores that entire tree; it does not use submodules.
 Only placeholder environment examples are committed. Applications receive only
 the settings they need; the global file is not a universal container environment.
 
-Gitea is the authoritative push destination. GitHub synchronization remains the
-Gitea server's responsibility.
+Gitea is the authoritative push destination. Per the owner's 2026-12-04
+clarification, the owner manages GitHub synchronization, including any configured
+Gitea mirror. Agents push only to Gitea; they do not manage the GitHub copy.
 
 ## Consequences
 

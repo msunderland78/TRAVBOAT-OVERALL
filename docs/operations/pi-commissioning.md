@@ -7,7 +7,11 @@ the current scaffold.
 
 Record the Pi model/RAM, boot device, data disk, cooling, power supply/protection,
 Ubuntu image/release, kernel, and interface inventory. Use a 64-bit ARM image.
-The brief specifies Ubuntu Server 26; choose the exact 26.x release explicitly.
+On 2026-12-04 the owner reported BOATPI5 is a Raspberry Pi 5 with 16 GB RAM
+running Ubuntu Server 26.04, with Docker/Compose configured and workstation SSH
+public-key access. This resolves the requested release; direct verification of
+the installed image, versions, and operation remains pending. Connection details
+are in the local `GLOBAL.env`; read only needed keys and prefer SSH keys.
 
 Docker's Ubuntu installation documentation lists Ubuntu 26.04/26.10 and ARM64
 support as of the initial research date. This does not validate a particular
@@ -22,8 +26,9 @@ and use the official package instructions for the selected release:
 - Configure administrator access, SSH keys, updates, and recovery access.
 - Design disk mounts and ownership for persistent application data and backups.
 - Install the required CA chain for Gitea and private HTTPS services.
-- Install Docker Engine/Compose only after choosing host versus container duties.
-  Verify every selected image has a tested ARM64 build.
+- Inspect the reported Docker Engine/Compose installation and record versions;
+  choose host versus container duties per application. Verify every selected
+  image has a tested ARM64 build.
 - Document device mappings and least-required permissions; do not blanket-enable
   privileged containers to make a peripheral work.
 - Define firewall rules and check actual reachability of container-published

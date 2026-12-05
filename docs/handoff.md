@@ -1,14 +1,13 @@
 # Session handoff
 
-Updated: 2026-11-30. This is the initialization-session checkpoint; update it as
-work progresses. Recheck `git status`, remote state, and child directories at the
-start of the next session.
+Updated: 2026-12-04. Navigation now has an independent repository scaffold.
+Recheck `git status`, remote state, and child directories at the next session.
 
 ## Current state
 
 The overall repository is initialized on `main` with Gitea `origin` at
-`https://gitea.sundesign.local:3500/sundema/TRAVBOAT-OVERALL.git`. Gitea handles
-the GitHub mirror. The original remote test file was removed at the owner's
+`https://gitea.sundesign.local:3500/sundema/TRAVBOAT-OVERALL.git`. The owner manages
+GitHub synchronization. The original remote test file was removed at the owner's
 request, preserving its history. The initialization changes have been synced.
 
 This is a planning and development scaffold. It contains the README, agent
@@ -17,11 +16,21 @@ operations outlines, project templates, and bootstrap/check/sync helpers.
 There is no deployed portal, runnable Compose stack, installed host/network
 configuration, firmware, Node-RED flow, or commissioned hardware from this work.
 
-All six `PROJECTS/` directories were present and empty at this checkpoint; none
-has its own Git repository yet. Their Gitea URLs remain unset in the registry.
-The parent ignores the entire tree. `GLOBAL.env` exists locally, is ignored,
-and contains the Gitea tooling credentials; its contents were preserved and
-permissions restricted to the owner. Ignored local storage directories exist.
+All six `PROJECTS/` directories were present and empty at the 2026-11-30 checkpoint.
+On 2026-12-04, `PROJECTS/OpenCPN-qtVlm` was initialized independently as
+`TRAVBOAT-NAVSOFT` at
+`https://gitea.sundesign.local:3500/sundema/TRAVBOAT-NAVSOFT.git`. It has its own
+README/AGENTS, deployment/configuration folders, handoff/operations/integration
+notes, exclusions, and checks. The owner-supplied Webtop deployment reference was
+preserved unchanged for later review. The registry records its URL and scaffold
+status; the other five repository URLs remain unset. The parent still ignores
+the entire tree, with no submodules or child contents tracked here.
+
+`GLOBAL.env` remains local and ignored. It contains Gitea tooling credentials and
+BOATPI5 connection keys. Its values were not copied into either repository. The
+owner reports BOATPI5 is a Raspberry Pi 5 with 16 GB RAM running Ubuntu Server
+26.04, with Docker/Compose configured and workstation SSH public-key access.
+No host inspection or deployment was performed in this initialization.
 
 The owner requires AI work to be visibly attributed to CODEX. New Codex work
 must use `scripts/commit-ai.sh`, setting both author and committer to
@@ -40,13 +49,13 @@ Pushes still authenticate as the owner through Gitea.
 
 | Area | Established direction |
 | --- | --- |
-| Platform | Raspberry Pi 5, 16 GB RAM, Ubuntu Server 26.x ARM64; Docker Compose and NGINX intended. Exact release/deployment details open. |
+| Platform | Owner reports BOATPI5: Raspberry Pi 5, 16 GB RAM, Ubuntu Server 26.04, Docker/Compose configured, workstation SSH key access. Direct host/version verification pending; NGINX and application deployment models remain open. |
 | Instruments | Waveshare **ESP32-S3-POE-ETH-8DI-8DO**, with digital transistor outputs. Firmware, CAN/NMEA integration, I/O assignments, and Signal K mapping are future work. |
 | Shared marine data | Signal K ingestion in `NMEA2000-ESP32`, consumption in `RAYMARINE-RADAR`, deployment coordination in the overall repository. Host/versions/access still open. |
 | Electrical | **Cerbo GX MK3 hosts Node-RED**, using Venus OS Large; Pi hosts shared portal/integration. Scope: **12/24/48 V DC and 120/240 V AC**. |
 | Radar | Raymarine Quantum through a Pi 802.1Q interface; **Exodus Radar** is the starting point, including mayara and Signal K integration. Exact scanner and network details open. |
 | SDR/AIS | RTL-SDR.com is a broad research source. Digital Yacht hardware was called **AIS-6000** by the owner; **AIT6000** is the likely manufacturer model, still to confirm. |
-| Navigation | Evaluate OpenCPN and qtVlm. The folder is `OpenCPN-qtVlm`, using the official lowercase `l` (ell) after `V`. The folder, registry, and documentation now agree. Chart licenses and browser presentation remain open. |
+| Navigation | Deploy/evaluate both OpenCPN and qtVlm on BOATPI5. Independent `TRAVBOAT-NAVSOFT` scaffold at `OpenCPN-qtVlm`, using lowercase `l` after `V`. Review the supplied Webtop guide next; runtime, chart licenses, and browser presentation remain open. |
 | Documents | Searchable manuals/datasheets, boat notes and diagrams, possible maintenance records and later local AI retrieval. Tool not selected. |
 | Portal | Modern live interface for PCs, tablets, phones, and Firestick/TV browsers; local/offline operation and authenticated WAN access. Framework and access model open. |
 
@@ -63,9 +72,9 @@ Accepted architecture records:
 
 ## Known operational issue
 
-The standard Git client's connection to Gitea still failed before TLS during
-this checkpoint. macOS `/usr/bin/curl` has reached the same HTTPS service with
-certificate verification enabled. Previous commits were pushed using Git's
+The standard Git client's connection to Gitea still failed before TLS when
+checking the navigation remote on 2026-12-04. macOS `/usr/bin/curl` reached the
+Gitea API with certificate verification enabled. Previous commits were pushed using Git's
 smart HTTP endpoints through that working transport and verified against Gitea's
 reported `main` commit. No root certificate or disabled TLS verification was
 needed for that path. See the [Git operations note](operations/git-and-secrets.md#known-workstation-connection-issue).
@@ -75,6 +84,12 @@ in this session. Resolve or re-evaluate that workstation issue before relying
 on it for routine synchronization. Keep secrets out of troubleshooting output.
 
 ## Checks and next work
+
+On 2026-12-04, parent `make check` passed for all six registry entries and
+exclusions, and the navigation scaffold's own checks passed. The deployment
+guide checksum is unchanged. Gitea refs confirmed the parent still matched its
+starting commit and the navigation remote was empty. The current initialization
+changes are awaiting publication at this pre-push checkpoint.
 
 Scaffold checks, JSON syntax, local documentation links, exact hardware metadata,
 and Git exclusions were validated. The sync helper was previously exercised
@@ -88,10 +103,11 @@ Suggested next session:
 
 1. Read this checkpoint and inspect current Git/remote state. Confirm routine
    Git connectivity or use the documented verified transport process.
-2. Establish the Pi/Ubuntu and network inventory: exact release, storage/power,
-   management access, VLANs, addresses, and available equipment.
-3. Obtain the relevant child Gitea URL(s), then initialize the chosen application's
-   repository with its own instructions and secret/data exclusions.
+2. Verify the reported BOATPI5 Ubuntu 26.04/Docker/Compose baseline and SSH key
+   access, then inventory storage/power, networking, and available equipment.
+3. Continue navigation in its own repository: review the supplied Webtop guide,
+   verify current ARM64/Ubuntu and licensing requirements for both applications,
+   then choose a small deployment step. Register/initialize other children as needed.
 4. Choose the shared Signal K placement and implement a small read-only
    Waveshare/NMEA → Signal K → portal/radar proof using replay where practical.
 

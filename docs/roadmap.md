@@ -11,10 +11,14 @@
 - [ ] Register the six independent Gitea repository URLs as they are supplied.
 - [ ] Initialize each application's own repository and baseline when its work begins.
 
+Navigation was initialized on 2026-12-04 as `TRAVBOAT-NAVSOFT`; its supplied Gitea
+URL is registered. The other five repositories remain to be initialized/registered.
+
 ## Phase 1 — inventory and host baseline
 
-Confirm the Ubuntu release, Pi storage/cooling/power, network topology, and attached
-hardware. Establish reproducible host setup, working CA trust, remote management,
+The owner reports BOATPI5 runs Ubuntu Server 26.04 with Docker/Compose configured
+and workstation SSH key access. Verify that baseline, Pi storage/cooling/power,
+network topology, and attached hardware. Establish reproducible host setup, working CA trust, remote management,
 timekeeping, storage layout, backup and restore, and an ARM64-compatible service
 baseline. Exit with a documented, repeatable Pi installation and restore exercise.
 
@@ -72,14 +76,14 @@ only after the core system's capacity and document retrieval are established.
 
 | Topic | Needed detail |
 | --- | --- |
-| Ubuntu | Exact 26.x release, image, kernel, and update policy; 26.04 LTS is a candidate, not yet selected. |
+| Ubuntu | Owner reports BOATPI5 runs Server 26.04; verify actual image/architecture/kernel, Docker/Compose versions, and update policy. |
 | Pi | Boot/data storage, cooling, power protection, attached interfaces, and physical recovery access. |
-| Git | Child repository URLs, branch preferences, and project licensing. |
+| Git | Five remaining child URLs/initializations, branch preferences, and project licensing; navigation has its independent Gitea scaffold on main. |
 | Network | Physical NIC names, switch trunk, VLAN IDs, subnets, DNS, multicast behavior, and WAN access method. |
 | Certificates | Issuing CA and trust distribution for the Pi, containers, and client browsers. |
 | Documents | Initial source set, privacy, storage volume, OCR/search needs, maintenance workflow. |
 | NMEA 2000 | Waveshare ESP32-S3-POE-ETH-8DI-8DO board revision, firmware/toolchain, CAN/backbone connection, power/PoE, digital I/O assignments and external switching interfaces, source inventory, Signal K mappings, and permitted transmission. |
-| Navigation | Confirm qtVlm evaluation scope, chart licenses, input adapters, and browser presentation expectations. |
+| Navigation | Deploy/evaluate both OpenCPN and qtVlm; review the supplied Webtop guide, ARM64 packaging, graphics/session behavior, chart licenses, input adapters, and browser presentation. |
 | Radar | Exact Quantum model/firmware, MFD relationship, Exodus Radar/mayara compatibility, Signal K integration, VLAN adaptation, and portal access. |
 | SDR/AIS | Confirm Digital Yacht AIS-6000/AIT6000 model and connection path; receiver/antenna inventory, simultaneous modes, AIS source/alarm priority, and recording retention. |
 | Electrical | Cerbo GX MK3 firmware/image settings, connected Victron equipment, Pi integration interface, circuit map, existing flows, and control rules for 12, 24, and 48 V DC and 120/240 V AC. |

@@ -7,9 +7,11 @@ session with `docs/handoff.md`, `README.md`, and `git status`. Use
 `config/projects.json` for exact paths and reference metadata, `docs/projects.md`
 for application scopes and upstream links, and `docs/roadmap.md` for open work.
 Read `docs/architecture.md`, `docs/integration.md`, and the relevant accepted ADRs
-before making architectural changes. The target is a Raspberry Pi 5 with 16 GB RAM running
-64-bit Ubuntu Server 26.x. Docker Compose and NGINX are intended components;
-the exact release, versions, and deployment model still need selection.
+before making architectural changes. The owner reports BOATPI5 is a Raspberry
+Pi 5 with 16 GB RAM running Ubuntu Server 26.04, with Docker/Compose configured
+and workstation SSH public-key access. Direct host/version verification remains
+pending. NGINX is intended; application deployment models and exact software
+versions still need selection.
 
 This repository owns shared infrastructure, the future browser portal,
 integration contracts, and system operations. Each directory under `PROJECTS/`
@@ -39,7 +41,8 @@ requirements, not evidence of installed or tested hardware/software.
   Victron organization. SDR research uses RTL-SDR.com. Keep the owner's
   **Digital Yacht AIS-6000** label and the likely **AIT6000** match distinct
   until the model is confirmed.
-- Retain OpenCPN and qtVlm as navigation candidates. The document repository
+- Deploy and evaluate both OpenCPN and qtVlm in the independent
+  `TRAVBOAT-NAVSOFT` repository on BOATPI5. The document repository
   includes manuals, notes/diagrams, possible maintenance tracking, and possible
   future local AI retrieval. Those implementation choices remain open.
 - The navigation path is `PROJECTS/OpenCPN-qtVlm`. The official product spelling
@@ -81,7 +84,7 @@ future work. Do not reopen settled model/voltage/runtime choices as unknowns.
 - Use committed `*.env.example` files for placeholders. Real configuration,
   certificates, captures, charts, manuals, and runtime data belong in ignored
   local storage or the owning application's documented storage.
-- Gitea is the authoritative remote; Gitea handles the GitHub mirror. Assume
+- Gitea is the authoritative remote; the owner manages GitHub synchronization. Assume
   anything committed could be mirrored. Do not push directly to GitHub.
 - Attribute Codex-generated work to **CODEX <noreply@openai.com>** as both
   author and committer, with `AI-Generated-By: OpenAI Codex` in the message.
@@ -116,9 +119,10 @@ Update the README/registry/scopes when requirements change and add an ADR for a
 consequential architecture decision. Keep temporary blockers out of permanent
 design rules. Confirm the remote commit before reporting synchronization.
 
-The initial child directories have no implementation or independent Git setup;
-check their current contents before work. Their scope is saved in the parent
-docs. Create their own README/AGENTS/ignore rules when initializing each child.
+Navigation now has an independent Git scaffold; the other five directories were
+empty at the initial checkpoint. Check current contents before work. Their scope
+is saved in the parent docs. Create README/AGENTS/ignore rules when initializing
+each remaining child.
 
 ## Verification and reporting
 

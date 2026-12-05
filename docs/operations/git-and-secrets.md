@@ -4,11 +4,13 @@
 
 The parent remote is
 `https://gitea.sundesign.local:3500/sundema/TRAVBOAT-OVERALL.git`.
-The initial local branch is `main`. Gitea handles mirroring to GitHub.
+The initial local branch is `main`. The owner manages GitHub synchronization;
+agents push only to Gitea and do not change mirror settings in routine work.
 
-The parent ignores all of `PROJECTS/`. Each application will get its own remote
-once its URL is known. Do not infer those URLs from folder names, add submodules,
-or force-add child files into the parent.
+The parent ignores all of `PROJECTS/`. Navigation is initialized independently at
+`https://gitea.sundesign.local:3500/sundema/TRAVBOAT-NAVSOFT.git`; its local path is
+`PROJECTS/OpenCPN-qtVlm`. Other applications get their own remotes when supplied.
+Do not infer URLs from folder names, add submodules, or force-add child files here.
 
 From a fresh parent checkout, run `make bootstrap` to create workspace directories.
 Clone or initialize each child separately once its actual repository is known.

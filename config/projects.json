@@ -29,11 +29,12 @@
     },
     {
       "id": "navigation",
-      "name": "OpenCPN and qtVlm evaluation",
+      "name": "OpenCPN and qtVlm deployment",
       "path": "PROJECTS/OpenCPN-qtVlm",
-      "repository_url": null,
+      "repository_url": "https://gitea.sundesign.local:3500/sundema/TRAVBOAT-NAVSOFT.git",
+      "planned_runtime_host": "BOATPI5",
       "proposed_portal_route": "/navigation/",
-      "status": "planned"
+      "status": "scaffold"
     },
     {
       "id": "radar",

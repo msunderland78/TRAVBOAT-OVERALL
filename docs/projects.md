@@ -1,8 +1,8 @@
 # Initial application scopes
 
-All six applications are planned. Existing workspace directories are retained;
-their individual repository URLs, implementation stacks, and hardware inventory
-are not yet specified.
+All six workspace directories are retained. Navigation has an independent
+repository scaffold; the other five remain planned. Application implementation
+stacks and directly verified hardware inventory remain to be established.
 
 ## Documents — `PROJECTS/DOCUMENT-REPO`
 
@@ -58,12 +58,21 @@ control messages.
 
 ## Navigation — `PROJECTS/OpenCPN-qtVlm`
 
+Repository:
+[TRAVBOAT-NAVSOFT](https://gitea.sundesign.local:3500/sundema/TRAVBOAT-NAVSOFT).
+Initialized on 2026-12-04 with its own README, instructions, deployment/configuration
+folders, operations notes, and checks. This is a scaffold, not a deployed service.
+The owner-supplied `Deploy OpenCPN on Ubuntu Webtop.txt` is preserved unchanged for
+later review. The owner reports the primary host BOATPI5 is a Raspberry Pi 5 with
+16 GB RAM running Ubuntu Server 26.04, with Docker/Compose configured and
+workstation SSH public-key access; direct host inspection is pending.
+
 The [Meltemus product](https://meltemus.com/index.php/en/) is spelled **qtVlm**,
 with a lowercase `l` (ell) after the capital `V`. Use this official spelling for
 the folder, project references, and software searches; preserve exact upstream
 package and download names.
 
-Compare OpenCPN and qtVlm for the actual ARM64/Ubuntu host, chart sources and
+Deploy and compare both OpenCPN and qtVlm for the actual ARM64/Ubuntu host, chart sources and
 licenses, data inputs, native graphics requirements, route exchange, and browser
 presentation. Preserve the correctly spelled directory name. Do not assume a desktop
 application is directly embeddable as HTML or that a server OS supplies a GUI.

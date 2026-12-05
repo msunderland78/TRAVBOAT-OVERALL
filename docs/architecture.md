@@ -7,11 +7,13 @@ shared Signal K integration in [ADR 0003](decisions/0003-shared-signal-k-integra
 
 ## Target and ownership
 
-The onboard host is a Raspberry Pi 5 with 16 GB RAM and 64-bit Ubuntu Server
-26.x. The exact release and storage arrangement remain open. Docker Engine with
-the Compose plugin is the intended service manager for suitable workloads;
-host services may be needed for devices, multicast, or native graphics. NGINX is
-the intended HTTP entry point. Neither has been installed by this scaffold.
+The owner reports the onboard host BOATPI5 is a Raspberry Pi 5 with 16 GB RAM
+running Ubuntu Server 26.04, with Docker and Compose configured and workstation
+SSH public-key access. Direct verification of architecture/versions and the
+storage arrangement remains pending. Docker/Compose is available for suitable
+workloads; host services may be needed for devices, multicast, or native graphics.
+NGINX is the intended HTTP entry point. This scaffold has not installed these
+components or commissioned the host.
 
 The overall repository owns integration, shared infrastructure, the portal
 shell, and system operations. Applications own their acquisition/decoding,

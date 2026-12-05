@@ -1,9 +1,10 @@
 # TRAVBOAT — overall boat systems project
 
 The integration and operations home for a connected boat built around a
-**Raspberry Pi 5 with 16 GB RAM**, **Ubuntu Server 26.x**, and a shared browser
-interface. Docker Compose and NGINX are the intended deployment and web entry
-point, subject to validation on the actual Pi.
+**BOATPI5: Raspberry Pi 5 with 16 GB RAM**, **Ubuntu Server 26.04**, and a shared
+browser interface. The owner reports Docker and Compose are configured and
+workstation SSH public-key access is available. Direct host verification remains
+pending; NGINX is the intended web entry point.
 
 **Status: initial project scaffold.** This repository currently contains project
 guidance, architecture proposals, integration conventions, and development
@@ -13,7 +14,7 @@ or control hardware.
 Gitea repository:
 <https://gitea.sundesign.local:3500/sundema/TRAVBOAT-OVERALL.git>
 
-Gitea is authoritative and manages its own GitHub mirror. The local workspace
+Gitea is authoritative; the owner manages GitHub synchronization. The local workspace
 name `TRAVCTY-BOAT` can differ from the repository name.
 
 ## Resuming work
@@ -36,7 +37,7 @@ commands will have separate responsibilities and access controls.
 | --- | --- | --- |
 | Documents and knowledge | `DOCUMENT-REPO` | Searchable manuals, datasheets, boat notes and diagrams; evaluate maintenance records and later local AI retrieval. |
 | NMEA 2000 and ESP32 | `NMEA2000-ESP32` | Acquire CAN/NMEA 2000 data through ESP32/adapters, integrate ingestion and data mapping with Signal K, and supply alarms and separately governed relay actions. |
-| Navigation | `OpenCPN-qtVlm` | Evaluate OpenCPN and qtVlm, chart availability, incoming boat data, and options for presenting navigation in the portal. |
+| Navigation | `OpenCPN-qtVlm` | Deploy and evaluate OpenCPN and qtVlm on BOATPI5, chart availability, incoming boat data, and navigation presentation in the portal. |
 | Raymarine radar | `RAYMARINE-RADAR` | Integrate Quantum Ethernet multicast through an 802.1Q VLAN interface, starting with Exodus Radar's browser interface and Signal K boat-data integration. |
 | Software-defined radio | `SD-RADIO-AIS` | VHF, AIS, NOAA weather, aviation voice, FM/AM, amateur radio, weather satellites, diagnostic spectrum scanning, and Digital Yacht AIS hardware integration. |
 | Victron and Node-RED | `VICTRON-NODE-RED` | Node-RED running on the Victron Cerbo GX MK3, electrical telemetry, and explicit control policies for 12, 24, and 48 V DC circuits and 120/240 V AC circuits. |
@@ -80,9 +81,12 @@ Application code and application-specific configuration belong to independent
 Gitea repositories inside `PROJECTS/`.
 
 **The entire `PROJECTS/` tree and `GLOBAL.env` are ignored by the parent Git
-repository.** Child repositories are not submodules. Their URLs have not been
-provided, so the registry leaves them unset. Cloning this parent will not clone
-the six applications; `make bootstrap` recreates their empty directories.
+repository.** Child repositories are not submodules. Navigation is initialized
+independently at
+[TRAVBOAT-NAVSOFT](https://gitea.sundesign.local:3500/sundema/TRAVBOAT-NAVSOFT),
+with its URL recorded in the registry; the other five URLs remain unset. Cloning
+this parent does not clone applications; `make bootstrap` creates missing workspace
+directories without populating or synchronizing them.
 
 ## Layout
 
