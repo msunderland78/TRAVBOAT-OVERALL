@@ -9,22 +9,32 @@
 ## Decision
 
 Add a parent-owned NGINX HTTPS entry bound only to the inspected BOATPI5 private
-IPv4 address. Permit RFC1918 source ranges for the owner's routed bench network;
+IPv4 address on TCP **7843**, the owner's corrected port selection. Permit
+RFC1918 source ranges for the owner's routed bench network;
 deny other sources. No public forwarding, wildcard bind, IPv6 listener or VPN
 deployment is part of this work. This refines ADR 0004's temporary SSH-only
 browser boundary at the owner's explicit request; native VNC stays SSH-only.
 
 Proxy to the existing private TLS web socket, verifying its pinned localhost
 certificate. Preserve the backend's owner-only directories and mode-0600 sockets
-by running the dedicated service as the inspected socket owner, with only the
-low-port binding capability. Keep the distribution's default NGINX service
+by running the dedicated service as the inspected socket owner, without Linux
+capabilities. Keep the distribution's default NGINX service
 disabled/masked so it does not start a separate default HTTP listener.
 
-The page and local noVNC assets are available to permitted private sources.
-VNC password authentication still gates the desktop through the TLS WebSocket;
-there is no anonymous desktop access. This is a single-operator bench model,
+Require HTTPS Basic authentication for the page, assets and WebSocket before
+VNC authentication. The owner explicitly selected their BOATPI5 username and
+`GLOBAL.env` BOATPI5 password for this login and the VNC prompt. NGINX stores a
+mode-0600 SHA-512 crypt hash and checks the full password; legacy VNC only checks
+the first eight characters. This scoped authorization extends the previous
+sudo-only password use; SSH remains keyed. Strip Authorization before proxying.
+This is a single-operator bench model,
 not the future portal's multi-user/observer authorization model. Do not put
 credentials in URLs, frontend files or source control.
+
+Serve noVNC's supported `defaults.json` with `resize` set to `scale`, and an empty
+`mandatory.json`, through the authenticated entry. The plain root redirects to
+`/vnc.html` without query parameters. Saved client preferences or explicit URL
+settings can override this default; do not force or disable the scaling control.
 
 Use temporary private certificate trust, with private keys outside Git. Preserve
 verification on both TLS legs. Prepare certificate signing for the owner's
@@ -35,7 +45,8 @@ the owner's request, not the workbook's full iPad/iPhone acceptance campaign.
 ## Validation and rollback
 
 Validate NGINX configuration, the exact private listener, backend certificate
-verification, permitted/denied sources, VNC authentication through WebSocket,
+verification, permitted/denied sources, full-password HTTPS login, VNC
+authentication through WebSocket, scaling defaults and removal of port 443,
 and real device access. Check backend/application health remains unchanged.
 Stopping/disabling only `navigation-web.service` removes the private HTTPS
 entry; the existing Mac SSH path and application desktop remain available.

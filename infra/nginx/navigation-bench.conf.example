@@ -20,7 +20,7 @@ http {
         server unix:@@WEB_SOCKET@@;
     }
     server {
-        listen @@BIND_ADDRESS@@:443 ssl;
+        listen @@BIND_ADDRESS@@:7843 ssl;
         server_name @@BIND_ADDRESS@@;
         ssl_certificate @@TLS_CERT@@;
         ssl_certificate_key @@TLS_KEY@@;
@@ -30,8 +30,20 @@ http {
         allow 172.16.0.0/12;
         allow 192.168.0.0/16;
         deny all;
+        auth_basic "BOATPI5 navigation";
+        auth_basic_user_file @@PASSWORD_FILE@@;
         location = / {
-            return 302 /vnc.html?resize=scale;
+            return 302 /vnc.html;
+        }
+        location = /defaults.json {
+            alias @@DEFAULTS_FILE@@;
+            default_type application/json;
+            add_header Cache-Control "no-cache" always;
+        }
+        location = /mandatory.json {
+            alias @@MANDATORY_FILE@@;
+            default_type application/json;
+            add_header Cache-Control "no-cache" always;
         }
         location = /bench-trust.mobileconfig {
             alias @@TRUST_PROFILE@@;

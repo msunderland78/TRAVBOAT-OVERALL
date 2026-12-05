@@ -1,6 +1,6 @@
 # Session handoff
 
-Updated: 2026-12-05. Private navigation HTTPS and adaptive display enabled.
+Updated: 2026-12-05. Private HTTPS moved to 7843 with full login and default scaling.
 Recheck Git status, remote state and child directories at the next session.
 
 ## OpenCPN browser and display checkpoint
@@ -19,10 +19,14 @@ The original V3D image/selectors remain for rollback. Read the
 
 Parent `navigation-web.service` is now active/enabled, using signed Ubuntu
 NGINX/nginx-common 1.28.3-2ubuntu1.14. It binds only the inspected private IPv4
-address on 443 and permits RFC1918 sources for the owner's routed bench network.
+address on 7843 and permits RFC1918 sources for the owner's routed bench network.
+The earlier 443 listener is closed. The unprivileged service has no capabilities.
 The default NGINX service is masked; no port-80, wildcard web, IPv6 or raw VNC
 listener was added. The existing TLS Unix backend certificate is verified;
-VNC authentication gates desktop access. Native VNC stays SSH-only. See
+HTTPS Basic authentication checks the full owner-selected BOATPI5 password,
+then VNC uses the same password (legacy first-eight-character significance).
+The owner explicitly extended prior sudo-only use for these two prompts; SSH
+stays keyed. Native VNC stays SSH-only. See
 [ADR 0005](decisions/0005-navigation-private-https-bench.md) and
 [operations/evidence](operations/navigation-private-https.md).
 
@@ -31,9 +35,13 @@ later. The 30-day bench trust profile contains only a public root certificate;
 its signing key remains on the Mac. URLs and secrets are in the child's ignored
 access file; private server config/key/certificates remain outside Git. HTTPS,
 WebSocket authentication, wrong-password rejection and denied-source checks pass.
-The owner has the mobile URL (also copied to the Mac clipboard) and confirms the
-website works great, scales perfectly and the certificate worked fine. This is
-acceptance of the informal browser trial; the reply does not distinguish devices.
+The owner explicitly confirms iPad use works great, with successful scaling and
+certificate trust on the original entry. The updated entry defaults to scaling
+through authenticated noVNC defaults; its plain URL needs no query string.
+Full-password success, same-first-eight/wrong-tail rejection, old VNC password
+rejection, both desktop access paths and port-443 closure are verified. Current
+URLs and credentials are updated in the child's private access file. A device
+recheck of the new port/login is not yet recorded; iPhone use remains unconfirmed.
 The full mobile matrix is deferred at the owner's request.
 
 No host reboot, full-site WAN outage, restore or soak is claimed. Continue

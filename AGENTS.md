@@ -34,7 +34,8 @@ The owner confirms TigerVNC and Firefox are both much better with GPU rendering,
 with TigerVNC perhaps slightly faster. Preserve the child's tested compositor/
 panning-cache settings and the scoped render-node permission in ADR 0004.
 Only the child owns graphics/package/profile changes. The owner has authorized
-the BOATPI5 password in GLOBAL.env for sudo only; retain SSH key login and existing
+the BOATPI5 password in GLOBAL.env for sudo and, subsequently, this bench's
+full-password HTTPS login and VNC prompt; retain SSH key login and existing
 host-key/TLS verification, without Docker-group or sudoers changes.
 
 At the 2026-12-04 closeout, the owner ended work until the next session. Resume
@@ -46,7 +47,8 @@ resizing without changing graphics packages. The owner postponed qtVlm and
 requests informal iPad/iPhone browser trials, not the full mobile matrix.
 Parent private HTTPS is enabled under
 [ADR 0005](docs/decisions/0005-navigation-private-https-bench.md), with temporary
-self-signed trust and VNC authentication; native VNC remains SSH-only. Read the
+self-signed trust, full-password HTTPS login and VNC authentication on port 7843;
+browser scaling defaults to `scale`. Native VNC remains SSH-only. Read the
 [HTTPS operations record](docs/operations/navigation-private-https.md) before
 changing its service/config/certificates. qtVlm is not installed. All
 navigation inputs, replay and physical outputs remain disabled; overall software
