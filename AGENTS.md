@@ -48,7 +48,10 @@ requests informal iPad/iPhone browser trials, not the full mobile matrix.
 Parent private HTTPS is enabled under
 [ADR 0005](docs/decisions/0005-navigation-private-https-bench.md), with temporary
 self-signed trust, full-password HTTPS login and VNC authentication on port 7843;
-browser scaling defaults to `scale`. Native VNC remains SSH-only. Read the
+the verified login now hands VNC credentials to noVNC in memory, removing the
+second prompt. Scaling and automatic connection are defaults. The owner-only
+Unix helper and pinned WebSocket destination are part of this boundary.
+Native VNC remains SSH-only. Read the
 [HTTPS operations record](docs/operations/navigation-private-https.md) before
 changing its service/config/certificates. qtVlm is not installed. All
 navigation inputs, replay and physical outputs remain disabled; overall software

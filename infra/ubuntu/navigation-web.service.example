@@ -1,7 +1,7 @@
 [Unit]
 Description=TRAVBOAT private HTTPS navigation bench entry
-After=network-online.target navigation.service
-Wants=network-online.target navigation.service
+After=network-online.target navigation.service navigation-credentials.service
+Wants=network-online.target navigation.service navigation-credentials.service
 StartLimitIntervalSec=60
 StartLimitBurst=3
 

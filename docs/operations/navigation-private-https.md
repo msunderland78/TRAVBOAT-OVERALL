@@ -23,7 +23,9 @@ OpenCPN/display behavior; this repository owns the HTTPS entry.
 - NGINX proxies HTTPS/WebSocket over the existing Unix socket and verifies its
   pinned localhost certificate. HTTPS Basic authentication gates the page,
   assets and WebSocket, then VNC password authentication gates the desktop.
-  Authorization is stripped before proxying. Native VNC remains SSH-only.
+  Authorization is stripped before proxying to that backend. The separate
+  credential helper receives it only after NGINX verifies the full password.
+  Native VNC remains SSH-only.
 
 Render the [NGINX template](../../infra/nginx/navigation-bench.conf.example) and
 [unit template](../../infra/ubuntu/navigation-web.service.example) using inspected
@@ -41,13 +43,54 @@ Parse only required source keys as data; never source `GLOBAL.env` or pass the
 whole file to a service. Password updates must update both stored credentials;
 the live VNC secret was rewritten in place to preserve its bind-mounted inode.
 
-Install [defaults.json](../../infra/nginx/navigation-defaults.json) and
-[mandatory.json](../../infra/nginx/navigation-mandatory.json) alongside the private
-configuration, mode 0600 and owned by the service user. Render their paths plus
-`PASSWORD_FILE` in the template. The authenticated aliases supply noVNC's
-[supported defaults](https://novnc.com/noVNC/docs/EMBEDDING.html): `resize=scale`
-with no mandatory settings. `/` redirects to `/vnc.html`; bookmarks need no query
-string. Saved preferences and explicit URL options can override the default.
+Install [defaults.json](../../infra/nginx/navigation-defaults.json) alongside the
+private configuration, mode 0600 and owned by the service user. Its noVNC
+[supported defaults](https://novnc.com/noVNC/docs/EMBEDDING.html) are `resize=scale`
+and `autoconnect=true`. `/` redirects to `/vnc.html`; bookmarks need no query.
+Saved display preferences and explicit URL options can override these defaults.
+
+## Single browser login
+
+The owner requested automatic handoff after the HTTPS login. The parent-owned
+[helper](../../infra/nginx/navigation-credentials.py) runs under
+[navigation-credentials.service](../../infra/ubuntu/navigation-credentials.service.example),
+using the existing host Python **3.14.4** standard library; no new package was
+installed. Render `HANDOFF_SCRIPT` to its file in the private web directory and
+`HANDOFF_SOCKET` to `handoff.sock` in the unit's new private runtime directory.
+Use the inspected socket UID/GID. The script is mode 0600, runtime directory
+0700 and socket 0600. The service has no Linux capabilities, uses a private
+network namespace, permits only AF_UNIX and disables core dumps. It signals
+readiness after binding; the web unit orders startup after it.
+
+NGINX authenticates `/mandatory.json` before forwarding the request through that
+socket. It discards incoming headers except Authorization and overwrites
+`X-Navigation-User` with its authenticated `$remote_user`. The helper requires a
+matching Basic username and constructs JSON containing only the first eight
+password characters, plus mandatory same-entry VNC destination settings. It has
+no credential store and does not read `GLOBAL.env`. The current credential is
+ASCII; malformed, empty, control-character or non-ASCII input fails closed.
+
+Responses are `no-store`, unbuffered, never written to proxy temporary files,
+and have no CORS permission. The installed noVNC initialization uses its
+in-memory settings cache for this value, not browser local storage. Request
+logging is disabled and error responses do not echo input. Do not capture this
+endpoint's response body or enable debug/request tracing with real credentials.
+The full HTTPS password remains in the browser's ordinary HTTP-auth session;
+the helper does not create a new persistent browser login or save a password.
+
+Mandatory host/port/encryption/path/repeater settings prevent URL or stored
+destination overrides. CSP also restricts connections to this entry, explicitly
+including its WSS address for [Safari compatibility](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/connect-src).
+Scaling remains adjustable. A helper outage leaves HTTPS authentication in place
+and noVNC falls back to its manual VNC prompt. Existing desktop connections and
+the native SSH/VNC path do not depend on the helper.
+
+Back up the current config/unit/defaults and old empty mandatory file before
+installing. Start/enable the helper, validate NGINX as its service user, then
+reload only the web service. The app containers need no rebuild or restart.
+For rollback, restore those private files and the old web unit, daemon-reload
+and reload NGINX, then disable/stop the helper. This restores the prior two-prompt
+flow without changing either password or disturbing the desktop.
 
 Temporary trust uses a self-signed root and a server certificate with the
 inspected IP SAN, serverAuth, SKI and AKI, valid for 30 days. The root signing key
@@ -74,7 +117,15 @@ Both SSH/VNC and HTTPS/WebSocket reached the same 2048×1181 desktop; the previo
 VNC password failed. Port 443 refused connections. NGINX syntax, empty service
 capabilities, exact template hashes and both container health checks passed.
 Only the web service restarted/reloaded; no application rebuild/restart occurred.
-New-port/login testing on iPad is not yet recorded.
+The subsequent single-login handoff also passed verified HTTPS and RFB tests.
+Missing credentials, a wrong password tail and a forged authenticated-user
+header did not bypass NGINX. Handoff responses were non-cacheable; their returned
+credential authenticated the desktop. Executing the installed noVNC setting
+initializers with synthetic credentials proved mandatory destination/password
+overrides and no persistent storage writes. Three helper tests cover malformed
+requests, minimal disclosure and silent errors; `make check` now includes them.
+The owner then confirmed **OpenCPN opens without a second prompt**. The response
+did not distinguish iPad from Firefox; do not claim separate device passes.
 
 Initial startup rejected read-only default FastCGI temp paths; all temporary
 paths now use the service runtime directory. Strict Python 3.14 TLS rejected
@@ -85,6 +136,9 @@ Raw evidence is private in the child's `local/validation/2026-12-05-opencpn-foll
 Cleanup evidence is in `local/validation/2026-12-05-access-cleanup/`; the host's
 private config backup retains the old web config/unit and VNC secret for rollback.
 The existing certificate and its expiry are unchanged by the port change.
+Single-login evidence and rendered file hashes are in the child's ignored
+`local/validation/2026-12-05-single-login/`. The host's private config directory
+contains the separate pre-handoff rollback copy.
 
 Validate configuration as the service user, then reload `navigation-web.service`.
 Preserve explicit HTTP/1.1, WebSocket headers and timeouts per

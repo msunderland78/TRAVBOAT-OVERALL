@@ -5,6 +5,11 @@ owner-authorized private HTTPS bench entry. The general portal/API model remains
 future work. See the [operations record](../../docs/operations/navigation-private-https.md)
 and [ADR 0005](../../docs/decisions/0005-navigation-private-https-bench.md).
 
+The [credential helper](navigation-credentials.py) serves dynamic noVNC mandatory
+settings only through an owner-only Unix socket after NGINX's full-password
+check. It has no secret file or network listener. Run its synthetic-credential
+tests with `make check`; installation and rollback belong to the operations record.
+
 Define TLS certificates, trusted proxy boundaries, authentication, allowed
 upstreams, timeouts, request sizes, and access logging. Test WebSocket upgrades
 or event-stream buffering against the selected interface. Check upstream support

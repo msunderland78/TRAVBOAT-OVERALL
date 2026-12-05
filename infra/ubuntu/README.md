@@ -32,4 +32,7 @@ healthy). Host reboot, complete restore and production acceptance remain open.
 The later [navigation-web.service template](navigation-web.service.example)
 provides private HTTPS without device SSH tunnels. It runs separately as the
 inspected socket owner; the default distribution NGINX service stays masked.
+The [credential helper unit](navigation-credentials.service.example) supplies
+the verified login to noVNC through a mode-0600 Unix socket, removing the second
+prompt. It signals readiness before the web service starts and has no TCP access.
 See the [HTTPS operations record](../../docs/operations/navigation-private-https.md).

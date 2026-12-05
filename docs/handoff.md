@@ -1,6 +1,6 @@
 # Session handoff
 
-Updated: 2026-12-05. Private HTTPS moved to 7843 with full login and default scaling.
+Updated: 2026-12-05. Single browser login implemented with automatic VNC handoff.
 Recheck Git status, remote state and child directories at the next session.
 
 ## OpenCPN browser and display checkpoint
@@ -24,8 +24,13 @@ The earlier 443 listener is closed. The unprivileged service has no capabilities
 The default NGINX service is masked; no port-80, wildcard web, IPv6 or raw VNC
 listener was added. The existing TLS Unix backend certificate is verified;
 HTTPS Basic authentication checks the full owner-selected BOATPI5 password,
-then VNC uses the same password (legacy first-eight-character significance).
-The owner explicitly extended prior sudo-only use for these two prompts; SSH
+then an authenticated in-memory handoff supplies its first eight characters to
+legacy VNC automatically. `navigation-credentials.service` is active/enabled;
+its owner-only Unix socket has no network listener or credential storage.
+noVNC defaults to automatic connection and scaling. Mandatory destination
+settings and CSP restrict its WebSocket to this entry. No app/container restart
+or image change was needed; only NGINX reloaded and the new helper started.
+The owner explicitly extended prior sudo-only use for HTTPS/VNC authentication; SSH
 stays keyed. Native VNC stays SSH-only. See
 [ADR 0005](decisions/0005-navigation-private-https-bench.md) and
 [operations/evidence](operations/navigation-private-https.md).
@@ -40,9 +45,19 @@ certificate trust on the original entry. The updated entry defaults to scaling
 through authenticated noVNC defaults; its plain URL needs no query string.
 Full-password success, same-first-eight/wrong-tail rejection, old VNC password
 rejection, both desktop access paths and port-443 closure are verified. Current
-URLs and credentials are updated in the child's private access file. A device
-recheck of the new port/login is not yet recorded; iPhone use remains unconfirmed.
+URLs and credentials are updated in the child's private access file. The owner
+confirms the new flow opens OpenCPN without a second prompt; the reply does not
+distinguish iPad from Firefox. iPhone use remains unconfirmed.
 The full mobile matrix is deferred at the owner's request.
+
+Single-login protocol tests passed with verified TLS: missing/wrong-full-password
+requests are denied, the dynamic handoff is `no-store`, and its credential reaches
+the existing desktop. Tests against the installed noVNC initialization show no
+persistent password write and reject destination/password URL overrides. Three
+helper tests cover malformed/unverified requests, minimal secret disclosure and
+silent errors. Browser automation stopped after repeated tab-focus interference;
+the owner then confirmed one-login behavior. Private evidence is in the
+child's `local/validation/2026-12-05-single-login/`.
 
 No host reboot, full-site WAN outage, restore or soak is claimed. Continue
 OpenCPN-only recovery/chart work and the requested informal client trials.

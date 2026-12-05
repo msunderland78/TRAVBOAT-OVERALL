@@ -26,15 +26,33 @@ VNC authentication. The owner explicitly selected their BOATPI5 username and
 `GLOBAL.env` BOATPI5 password for this login and the VNC prompt. NGINX stores a
 mode-0600 SHA-512 crypt hash and checks the full password; legacy VNC only checks
 the first eight characters. This scoped authorization extends the previous
-sudo-only password use; SSH remains keyed. Strip Authorization before proxying.
+sudo-only password use; SSH remains keyed. Strip Authorization before proxying
+to the existing web/VNC backend.
 This is a single-operator bench model,
 not the future portal's multi-user/observer authorization model. Do not put
 credentials in URLs, frontend files or source control.
 
-Serve noVNC's supported `defaults.json` with `resize` set to `scale`, and an empty
-`mandatory.json`, through the authenticated entry. The plain root redirects to
-`/vnc.html` without query parameters. Saved client preferences or explicit URL
-settings can override this default; do not force or disable the scaling control.
+At the owner's subsequent request, use one visible sign-in. Forward the verified
+Basic request and an overwritten `$remote_user` header only to an owner-only Unix
+credential helper. It constructs noVNC's supported `mandatory.json` response in
+memory, returning only the eight ASCII characters needed by this bench's VNC
+mechanism. It neither stores credentials nor reads `GLOBAL.env`. Mark every
+handoff response `no-store`, disable proxy caching/buffering and request logging,
+and provide no cross-origin access. noVNC's existing initialization keeps these
+mandatory settings in memory; no credential-bearing frontend file is installed.
+
+Pin mandatory host/port/encryption/path/repeater settings to the existing entry
+and constrain connections with CSP, including an explicit same-host WSS source
+for Safari. This prevents a URL or saved destination from redirecting the
+automatically supplied credential. The private Python standard-library helper
+adds no package, TCP listener or anonymous VNC path. Native VNC still uses its
+existing SSH tunnel/password. Helper failure falls back to noVNC's manual VNC
+prompt behind the full HTTPS login; it does not permit anonymous access.
+
+Serve `defaults.json` with `resize=scale` and `autoconnect=true`. The plain root
+redirects to `/vnc.html` without query parameters. Saved client preferences or
+explicit URL settings can override these display/connection defaults; the
+credential and destination settings are mandatory.
 
 Use temporary private certificate trust, with private keys outside Git. Preserve
 verification on both TLS legs. Prepare certificate signing for the owner's
@@ -47,7 +65,10 @@ the owner's request, not the workbook's full iPad/iPhone acceptance campaign.
 Validate NGINX configuration, the exact private listener, backend certificate
 verification, permitted/denied sources, full-password HTTPS login, VNC
 authentication through WebSocket, scaling defaults and removal of port 443,
-and real device access. Check backend/application health remains unchanged.
+non-cacheable handoff, destination pinning and real device access. Check
+backend/application health remains unchanged. Restore the previous private web
+config/unit/defaults/empty mandatory file and reload before disabling the helper
+to return to two prompts; leave the desktop running.
 Stopping/disabling only `navigation-web.service` removes the private HTTPS
 entry; the existing Mac SSH path and application desktop remain available.
 Future CA migration, VPN/IPv6 access and production authorization remain open.
