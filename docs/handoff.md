@@ -41,6 +41,15 @@ soak and boat/data integration remain open. A complete stopped proof backup was
 copied to the Mac with matching hash before switching to OpenCPN; this is not a
 restore proof for the new app. Parent shared HTTPS/NGINX remains future work.
 
+OpenCPN operator feedback is now 7–8/10, with similar scrolling/zooming delays
+in TigerVNC and Firefox. The child records interaction as DEGRADED and retains
+the original CPU-rendered configuration after smoothing/software-OpenGL tests.
+The Pi exposes V3D, but the current desktop container has no GPU access and its
+TigerVNC 1.13.1 lacks the newer acceleration interface. Next compare actual
+GPU-backed chart rendering; no host packages, device permissions/mappings or
+network settings changed. Radar/AIS remain future workloads after software
+acceptance, with radar transport owned by RAYMARINE-RADAR.
+
 Continue Step 05 in the child using the existing Mac URLs/password and tunnel.
 Hardware recovery access must be confirmed before a later reboot. Credentials
 and raw host settings remain ignored; no navigation input or output is enabled.
