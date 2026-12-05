@@ -28,3 +28,8 @@ See [the host inventory](../../docs/operations/boatpi5-bench-inventory.md) and
 [ADR 0004](../../docs/decisions/0004-navigation-bench-access.md). Application
 service stop and desktop recreation/start passed (3 seconds / 12 seconds to
 healthy). Host reboot, complete restore and production acceptance remain open.
+
+The later [navigation-web.service template](navigation-web.service.example)
+provides private HTTPS without device SSH tunnels. It runs separately as the
+inspected socket owner; the default distribution NGINX service stays masked.
+See the [HTTPS operations record](../../docs/operations/navigation-private-https.md).

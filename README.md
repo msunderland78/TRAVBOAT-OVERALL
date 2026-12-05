@@ -5,13 +5,15 @@ The integration and operations home for a connected boat built around a
 browser interface. The owner reports Docker and Compose are configured and
 workstation SSH public-key access is available. The [first host inventory](docs/operations/boatpi5-bench-inventory.md) has directly
 verified the platform and tools; full commissioning remains pending. NGINX is
-the intended shared web entry point.
+the intended shared web entry point; a private navigation HTTPS entry now runs.
 
 **Status: navigation bench implemented; shared integration still in progress.**
 The parent boot service coordinates OpenCPN 5.14.2 with actual BOATPI5 V3D GPU
 rendering and Traverse City charts. The owner confirms both Mac TigerVNC and
-Firefox are much better, with TigerVNC perhaps slightly faster. qtVlm is prepared
-but not installed. The portal, live boat data and hardware control remain
+Firefox are much better, with TigerVNC perhaps slightly faster. Route work is
+rated 5/5, focused offline startup passes, and the desktop resizes to its viewer.
+Private HTTPS enables informal iPad/iPhone trials without device SSH tunnels.
+qtVlm is on hold at the owner's request. The portal, live boat data and hardware control remain
 unimplemented; all navigation feeds and outputs stay disabled.
 
 Gitea repository:
@@ -28,13 +30,13 @@ instructions and the established hardware/integration choices. Detailed scopes
 and source links live in [project notes](docs/projects.md); the
 [roadmap](docs/roadmap.md) tracks implementation work.
 
-At the 2026-12-04 closeout, the owner has finished for the day. The GPU service
-remains running; no overnight soak or unattended test has been started. Tomorrow, continue in
+Continue OpenCPN work in
 `PROJECTS/OpenCPN-qtVlm` using its
 [saved checklist](PROJECTS/OpenCPN-qtVlm/docs/handoff.md#next-session-checklist):
-reconnect through the existing Mac SSH tunnel, then perform the five-waypoint
-route edit/save/export/import and persistence tests in workbook Step 05.
-The child has the private login reference and retained software rollback setup.
+the checkpoint now covers route editing/restarts, a GPX speed workaround,
+isolated chart startup, display resizing and the private HTTPS browser path.
+The child has login/trust references, mobile results and retained rollback setup.
+Do not repeat completed route tests or start qtVlm while it is on hold.
 
 ## What we are building
 

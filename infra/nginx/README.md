@@ -1,7 +1,9 @@
 # Web entry point
 
-Reserved for NGINX configuration after the portal/API and authentication model
-are chosen. No listener is installed or started by this scaffold.
+The [navigation template](navigation-bench.conf.example) now backs an
+owner-authorized private HTTPS bench entry. The general portal/API model remains
+future work. See the [operations record](../../docs/operations/navigation-private-https.md)
+and [ADR 0005](../../docs/decisions/0005-navigation-private-https-bench.md).
 
 Define TLS certificates, trusted proxy boundaries, authentication, allowed
 upstreams, timeouts, request sizes, and access logging. Test WebSocket upgrades

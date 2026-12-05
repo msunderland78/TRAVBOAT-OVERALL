@@ -4,7 +4,9 @@ Status: proposed architecture, except for the repository boundaries accepted in
 [ADR 0001](decisions/0001-repository-boundaries.md) and Cerbo Node-RED runtime
 placement accepted in [ADR 0002](decisions/0002-cerbo-node-red-runtime.md), plus
 shared Signal K integration in [ADR 0003](decisions/0003-shared-signal-k-integration.md). The isolated navigation
-bench access boundary is accepted in [ADR 0004](decisions/0004-navigation-bench-access.md).
+bench access boundary is accepted in [ADR 0004](decisions/0004-navigation-bench-access.md),
+with owner-requested private HTTPS added by
+[ADR 0005](decisions/0005-navigation-private-https-bench.md).
 
 ## Target and ownership
 
@@ -14,8 +16,8 @@ SSH public-key access. The [2026-12-04 inventory](operations/boatpi5-bench-inven
 Pi 5/ARM64, Ubuntu 26.04.1, Docker 29.10.1, Compose 5.8.1 and NVMe storage.
 Full host commissioning remains pending. Docker/Compose is available for suitable
 workloads; host services may be needed for devices, multicast, or native graphics.
-NGINX is the intended HTTP entry point. This scaffold has not installed these
-components or commissioned the host.
+NGINX is the intended HTTP entry point. A private HTTPS navigation bench entry
+is installed; the general portal and full host commissioning remain open.
 
 The overall repository owns integration, shared infrastructure, the portal
 shell, and system operations. Applications own their acquisition/decoding,

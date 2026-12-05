@@ -64,7 +64,9 @@ Initialized on 2026-12-04 with its own README, instructions, deployment/configur
 folders, operations notes, and checks. OpenCPN 5.14.2 now runs with V3D GPU
 rendering and Traverse City charts. Focused display/recreation tests pass, and
 the owner confirms both Mac clients are much better, with TigerVNC perhaps
-slightly faster than Firefox. qtVlm is prepared but not installed.
+slightly faster than Firefox. Route workflow is rated 5/5; focused offline startup
+and adaptive viewer sizing pass. A private HTTPS entry supports informal mobile
+trials without device tunnels. qtVlm is postponed and not installed.
 The owner-supplied `Deploy OpenCPN on Ubuntu Webtop.txt` is preserved unchanged
 and reviewed as a Gemini research input. The owner reports the primary host BOATPI5 is a Raspberry Pi 5 with
 16 GB RAM running Ubuntu Server 26.04, with Docker/Compose configured and
@@ -87,8 +89,10 @@ turns that design into ordered actions, test records, usability/performance targ
 diagnosis and acceptance gates. The owner requires software validation first,
 with actual navigation data last. Steps 00–02 have a Mac-only bench baseline;
 Step 03 has server/protocol evidence; Mac TigerVNC/Firefox session continuity
-passes by owner report. Step 05 OpenCPN chart work is underway; broader G1, routes,
-formal workflow comfort ratings, offline/recovery and soak remain open.
+passes by owner report. OpenCPN route editing/export/import geometry, restarts
+and focused isolated startup are tested. GPX speed omission has a tested helper
+workaround. Broader G1, full-site offline/recovery and soak remain open; current
+mobile scope is connection/informal use at the owner's request.
 
 The owner already supplies Tailscale and Cisco DMVPN through dedicated hardware
 outside BOATPI5. The parent owns route/firewall, web-entry and host-mount

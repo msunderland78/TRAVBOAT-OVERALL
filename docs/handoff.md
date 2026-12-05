@@ -1,7 +1,42 @@
 # Session handoff
 
-Updated: 2026-12-05. Shared GitHub co-authorship repaired; navigation unchanged.
+Updated: 2026-12-05. Private navigation HTTPS and adaptive display enabled.
 Recheck Git status, remote state and child directories at the next session.
+
+## OpenCPN browser and display checkpoint
+
+The owner postponed qtVlm and requested continued OpenCPN work, monitor resizing,
+and informal iPad/iPhone browser access without device SSH tunnels. The child
+records a tested GPX speed workaround, focused startup with no container external
+TCP/DNS, retained routes/indexes and a 5/5 Mac route workflow rating.
+
+Its selected display source is now `d3c6cf1db30c4e8bcb6214e709130eb7668f90eb`, a
+launcher-only layer on the prior V3D runtime. TigerVNC maximization changed
+1600×900 to 2048×1182 with no gray margins on the current monitor. Existing app,
+graphics packages, compositor/panning settings and scoped device access remain.
+The original V3D image/selectors remain for rollback. Read the
+[current child handoff](../PROJECTS/OpenCPN-qtVlm/docs/handoff.md) before host work.
+
+Parent `navigation-web.service` is now active/enabled, using signed Ubuntu
+NGINX/nginx-common 1.28.3-2ubuntu1.14. It binds only the inspected private IPv4
+address on 443 and permits RFC1918 sources for the owner's routed bench network.
+The default NGINX service is masked; no port-80, wildcard web, IPv6 or raw VNC
+listener was added. The existing TLS Unix backend certificate is verified;
+VNC authentication gates desktop access. Native VNC stays SSH-only. See
+[ADR 0005](decisions/0005-navigation-private-https-bench.md) and
+[operations/evidence](operations/navigation-private-https.md).
+
+The owner accepts temporary self-signed trust and can use their internal CA
+later. The 30-day bench trust profile contains only a public root certificate;
+its signing key remains on the Mac. URLs and secrets are in the child's ignored
+access file; private server config/key/certificates remain outside Git. HTTPS,
+WebSocket authentication, wrong-password rejection and denied-source checks pass.
+The owner has the mobile URL (also copied to the Mac clipboard); real mobile
+results are pending here and will be recorded in the child when received.
+
+No host reboot, full-site WAN outage, restore or soak is claimed. Continue
+OpenCPN-only recovery/chart work and the requested informal client trials.
+Earlier checkpoint descriptions below are historical where superseded.
 
 ## GitHub co-authorship checkpoint
 

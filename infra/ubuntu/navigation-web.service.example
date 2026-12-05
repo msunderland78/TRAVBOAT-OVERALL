@@ -1,0 +1,36 @@
+[Unit]
+Description=TRAVBOAT private HTTPS navigation bench entry
+After=network-online.target navigation.service
+Wants=network-online.target navigation.service
+StartLimitIntervalSec=60
+StartLimitBurst=3
+
+[Service]
+Type=simple
+# Existing backend socket owner; do not broaden the mode-0600 socket permissions.
+User=@@SOCKET_UID@@
+Group=@@SOCKET_GID@@
+ExecStartPre=/usr/sbin/nginx -t -c @@PRIVATE_CONFIG@@
+ExecStart=/usr/sbin/nginx -c @@PRIVATE_CONFIG@@
+ExecReload=/bin/kill -HUP $MAINPID
+KillSignal=SIGQUIT
+TimeoutStopSec=10
+Restart=on-failure
+RestartSec=3
+RuntimeDirectory=travboat-navigation-web
+RuntimeDirectoryMode=0700
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+CapabilityBoundingSet=CAP_NET_BIND_SERVICE
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_UNIX AF_INET
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

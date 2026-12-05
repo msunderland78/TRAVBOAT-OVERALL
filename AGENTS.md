@@ -40,8 +40,15 @@ host-key/TLS verification, without Docker-group or sudoers changes.
 At the 2026-12-04 closeout, the owner ended work until the next session. Resume
 when asked; leave the service as recorded between sessions. No unattended test
 campaign or overnight soak was requested.
-The next task is workbook Step 05's five-waypoint route edit/save/export/import
-and persistence exercise in the child repository. qtVlm is not installed. All
+Subsequent route editing/persistence and focused isolated startup checks pass;
+the owner rates the current Mac workflow 5/5. A display-only layer allows viewer
+resizing without changing graphics packages. The owner postponed qtVlm and
+requests informal iPad/iPhone browser trials, not the full mobile matrix.
+Parent private HTTPS is enabled under
+[ADR 0005](docs/decisions/0005-navigation-private-https-bench.md), with temporary
+self-signed trust and VNC authentication; native VNC remains SSH-only. Read the
+[HTTPS operations record](docs/operations/navigation-private-https.md) before
+changing its service/config/certificates. qtVlm is not installed. All
 navigation inputs, replay and physical outputs remain disabled; overall software
 and boat acceptance remain open. Credentials and raw evidence stay in the child's
 ignored storage; its README/handoff identify the existing Mac tunnel and login file.
