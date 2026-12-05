@@ -87,9 +87,13 @@ on it for routine synchronization. Keep secrets out of troubleshooting output.
 
 On 2026-12-04, parent `make check` passed for all six registry entries and
 exclusions, and the navigation scaffold's own checks passed. The deployment
-guide checksum is unchanged. Gitea refs confirmed the parent still matched its
-starting commit and the navigation remote was empty. The current initialization
-changes are awaiting publication at this pre-push checkpoint.
+guide checksum is unchanged. Navigation's initialization was pushed and its Gitea
+`main` verified at `8bed8efd13349c524c185de4285fcc8bb8651325`; this parent's registry
+and context update was separately pushed and verified at
+`0c49336cbc77627a74b7ff2e2859a83dbaa790ca`. This handoff update follows those
+checkpoints. The verified smart-HTTP fallback preserved history and TLS checks;
+routine standard Git connectivity remains unresolved. Generated commits have
+CODEX author/committer identity and AI trailers. GitHub sync remains with the owner.
 
 Scaffold checks, JSON syntax, local documentation links, exact hardware metadata,
 and Git exclusions were validated. The sync helper was previously exercised
