@@ -88,9 +88,10 @@ using the same service. Resolve AIS source priority with the radio project.
 
 For radio/AIS, use [RTL-SDR.com](https://www.rtl-sdr.com/) for research and confirm
 the specified Digital Yacht AIS-6000 against the manufacturer's AIT6000 model.
-First inventory the owner's USB-attached RTL-SDR Blog V3 on BOATPI5 and develop
-its receive-only HTTPS 9443 tuning/scanning/audio proof against the supplied
-pictures, prioritizing Marine VHF and Marine Weather. The child's
+The eleven-page HTTPS 9443 foundation is now deployed, with presets, local login,
+USB metadata and synthetic audio. Finish physical-browser feedback, then validate
+the shared receiver and selected live modules, prioritizing Marine VHF/weather.
+Actual RF acquisition, antenna and library/mode validation remain open. The child's
 [website guide](../PROJECTS/SD-RADIO-AIS/docs/website-guide.md) records all eleven
 pages, including HAM HF, unknown-signal investigation, ADS-B with boat GPS,
 receive-only AIS backup and satellite image capture/decoding. Boat-position
@@ -125,7 +126,7 @@ only after the core system's capacity and document retrieval are established.
 | NMEA 2000 | Waveshare ESP32-S3-POE-ETH-8DI-8DO board revision, firmware/toolchain, CAN/backbone connection, power/PoE, digital I/O assignments and external switching interfaces, source inventory, Signal K mappings, and permitted transmission. |
 | Navigation | Deploy/evaluate both OpenCPN and qtVlm; review the supplied Webtop guide, ARM64 packaging, graphics/session behavior, chart licenses, input adapters, and browser presentation. |
 | Radar | Exact Quantum model/firmware, MFD relationship, Exodus Radar/mayara compatibility, Signal K integration, VLAN adaptation, and portal access. |
-| SDR/AIS | V3 USB receiver and HTTPS 9443 are selected; verify identity/driver/antenna, ARM64 backend, audio transport, TLS/login, receiver arbitration and retention. Separately confirm Digital Yacht AIS-6000/AIT6000 model/path and AIS source/alarm priority. |
+| SDR/AIS | V3 USB receiver and HTTPS 9443 are selected; website foundation deployed; finish device/browser acceptance, verify tuner/antenna/library, live audio, receiver arbitration and capture retention. Separately confirm Digital Yacht AIS-6000/AIT6000 model/path and AIS source/alarm priority. |
 | Electrical | Cerbo GX MK3 firmware/image settings, connected Victron equipment, Pi integration interface, circuit map, existing flows, and control rules for 12, 24, and 48 V DC and 120/240 V AC. |
 | Portal | Users/roles, preferred visual style, TV browser/device, units, themes, and WAN control permissions. |
 | Integration | Shared Signal K host/deployment, adapter transports/plugins, endpoints/access, source priority, historical storage, alarm ownership, and retention. |

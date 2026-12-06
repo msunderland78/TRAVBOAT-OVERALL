@@ -179,26 +179,21 @@ application entry is HTTPS **9443**, with interactive tuning/scanning and audio
 to the browser device's speakers. Supplied `Website-Pictures` define the visual
 and interaction target; their V4/example-system labels do not identify this
 hardware. Possible AIS and other decoded-data sharing remains future work.
-No receiver inspection, software deployment or live feed occurred at initialization.
-Backend, ARM64 versions/licenses, antenna, receiver arbitration, TLS/login and
-network bindings remain to be verified or selected. The parent coordinates
-shared host/NGINX/portal integration; application code belongs to the child.
+The website foundation is now deployed: NGINX/Python Compose services, eleven
+responsive page shells, local login, presets/preferences, metadata-only USB
+status and synthetic browser audio. Radio/decoder services remain future work.
+The [implementation plan](../PROJECTS/SD-RADIO-AIS/docs/implementation-plan.md)
+allows independently selected sections; unfinished pages keep honest disabled
+controls. Marine VHF/weather remain priorities.
 
-The subsequent [implementation plan](../PROJECTS/SD-RADIO-AIS/docs/implementation-plan.md)
-proposes NGINX, a Python web/API service, one receiver supervisor and optional
-file-decoding worker in Compose. Build the entire responsive eleven-page shell
-first, then select modules independently; unfinished sections must not disable
-working ones. The owner requests a self-signed server certificate/browser bypass
-initially, lasting through December 2028 (proposed expiry 2029-01-02 UTC), then
-migration to their existing internal CA. Parent-owned deployment overrides supply
-private bindings, certificate files and USB/boot integration without changing
-navigation's NGINX. The architecture remains proposed and undeployed.
-
-A [read-only planning observation](../PROJECTS/SD-RADIO-AIS/docs/operations/2026-12-06-planning-observation.md)
-found an RTL2838 descriptor, DVB driver binding, current USB permission limitation
-and port 9443 free. The owner confirms the dongle is unused and authorizes setup/
-testing, including release of that default claim. Antenna/userspace library/RF
-remain unverified. No driver, service, listener or navigation feed was changed.
+The direct self-signed leaf/browser bypass expires 2029-01-02 UTC, with the
+owner's existing CA later. The SDR app account matches BOATPI5's username/sudo
+password at the owner's request and requires separate password rotation.
+[ADR 0010](decisions/0010-sdr-private-foundation.md) records parent-owned private
+bindings, TLS/startup and metadata timer; child code owns the application.
+Navigation's existing services are unchanged. The RTL2838 descriptor/default
+DVB binding is observed, but antenna, userspace library, RF acquisition and
+receiver arbitration remain unverified. No GPS/AIS feed is enabled.
 
 The owner's detailed page clarification is captured in the child's
 [website feature guide](../PROJECTS/SD-RADIO-AIS/docs/website-guide.md), based on

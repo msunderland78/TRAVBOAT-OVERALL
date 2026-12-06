@@ -1,0 +1,5 @@
+# Parent-owned deployment override. Copy to private settings and set SDR_BIND_IPV4.
+services:
+  gateway:
+    ports:
+      - "${SDR_BIND_IPV4:?Set the inspected private IPv4 address}:9443:8443"

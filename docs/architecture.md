@@ -7,7 +7,9 @@ shared Signal K integration in [ADR 0003](decisions/0003-shared-signal-k-integra
 bench access boundary is accepted in [ADR 0004](decisions/0004-navigation-bench-access.md),
 with owner-requested private HTTPS added by
 [ADR 0005](decisions/0005-navigation-private-https-bench.md), and direct native
-TLS under [ADR 0006](decisions/0006-navigation-native-tls.md).
+TLS under [ADR 0006](decisions/0006-navigation-native-tls.md). The dedicated SDR
+website foundation is accepted under
+[ADR 0010](decisions/0010-sdr-private-foundation.md); live radio integration remains planned.
 
 ## Target and ownership
 
@@ -18,7 +20,10 @@ Pi 5/ARM64, Ubuntu 26.04.1, Docker 29.10.1, Compose 5.8.1 and NVMe storage.
 Full host commissioning remains pending. Docker/Compose is available for suitable
 workloads; host services may be needed for devices, multicast, or native graphics.
 NGINX is the intended HTTP entry point. A private HTTPS navigation bench entry
-is installed; the general portal and full host commissioning remain open.
+is installed, alongside the independent SDR entry on private HTTPS 9443. SDR runs
+child-owned NGINX/API containers, with parent-owned binding, self-signed leaf,
+startup and metadata-only USB observer. The general portal and full host
+commissioning remain open.
 
 The overall repository owns integration, shared infrastructure, the portal
 shell, and system operations. Applications own their acquisition/decoding,

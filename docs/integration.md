@@ -77,23 +77,23 @@ failover or downstream feed is configured. Sensor-sniffer discoveries are
 diagnostic data until a device's fields/units are verified and explicitly mapped.
 See the child's [website guide](../PROJECTS/SD-RADIO-AIS/docs/website-guide.md).
 
-## Proposed SDR container boundary
+## SDR container boundary
 
-The [child implementation plan](../PROJECTS/SD-RADIO-AIS/docs/implementation-plan.md)
-proposes a dedicated SDR NGINX container on private HTTPS 9443, a Python API,
-single-owner receiver service and optional offline worker. The parent supplies
-host-specific binding/certificate/USB/boot configuration; the child supplies
-application images/Compose and SDR proxy routes. Internal API/radio transport is
-proposed on an unpublished same-host Docker network. Navigation's existing
-NGINX/backend TLS and normal outbound networking remain unchanged.
+The [child foundation](../PROJECTS/SD-RADIO-AIS/docs/operations/foundation.md)
+runs a dedicated NGINX gateway on private HTTPS 9443 and an unpublished Python
+API. Parent [ADR 0010](decisions/0010-sdr-private-foundation.md) owns binding,
+source policy, certificate/settings files, boot service and metadata-only USB
+observation. The child owns application images/Compose and proxy routes. Single-
+owner receiver and optional offline worker services remain planned. Navigation's
+NGINX/backend TLS and normal outbound network remain unchanged.
 
-The owner chooses a self-signed server certificate/browser bypass initially,
-covering all December 2028 (proposed expiry 2029-01-02 UTC), with their existing
-internal CA later. No new CA or mandatory trust installation is planned; the
-browser exception is specific to SDR and does not disable automated/Git/SSH
-verification. The unused dongle is authorized for setup/testing, including
-releasing the observed default DVB claim. No host configuration was changed
-by planning. Live GPS/AIS feeds remain a separate, disabled integration boundary.
+The initial direct self-signed certificate/browser bypass covers all December
+2028 (expiry 2029-01-02 UTC); the owner's internal CA will follow. No new CA or
+client trust installation is required; automated/Git/SSH verification remains.
+The independent SDR app login matches the owner's BOATPI5 username/sudo password;
+rotation requires updating both. The default DVB binding is unchanged, although
+the unused dongle is authorized for setup/testing. GPS, AIS exports and shared
+marine consumers remain a separate disabled integration boundary.
 
 ## Interface expectations
 

@@ -1,0 +1,11 @@
+[Unit]
+Description=Refresh SDR USB presence metadata
+
+[Timer]
+OnBootSec=15s
+OnUnitActiveSec=30s
+AccuracySec=3s
+Unit=sdr-host-status.service
+
+[Install]
+WantedBy=timers.target

@@ -12,7 +12,7 @@ Pi 5 with 16 GB RAM running Ubuntu Server 26.04, with Docker/Compose configured
 and workstation SSH public-key access. The [first host inventory](docs/operations/boatpi5-bench-inventory.md) now verifies
 Pi 5/ARM64, Ubuntu 26.04.1, Docker 29.10.1, Compose 5.8.1 and NVMe storage.
 Full host/hardware commissioning remains pending. NGINX is intended; navigation
-has a selected bench runtime, while other application deployments remain planned.
+has a selected bench runtime, and the SDR website foundation now runs privately on 9443; other deployments remain planned.
 
 This repository owns shared infrastructure, the future browser portal,
 integration contracts, and system operations. Each directory under `PROJECTS/`
@@ -20,6 +20,23 @@ is an independent application repository. The parent ignores that entire tree;
 do not add submodules, nested repository contents, or forced additions here.
 Read an application's own instructions before changing it. Commit and synchronize
 changes in the repository that owns them.
+
+## SDR foundation checkpoint — 2026-12-06
+
+The owner authorized starting the SDR implementation plan. All eleven page shells,
+login, presets/preferences, USB-presence metadata and synthetic audio now run on
+BOATPI5 HTTPS 9443. See [ADR 0010](docs/decisions/0010-sdr-private-foundation.md),
+[host operations](docs/operations/sdr-private-foundation.md), and the child handoff.
+The parent owns private binding/certificate/startup and the metadata-only sysfs
+probe; the child owns NGINX routes, Compose/images, API/UI and SQLite state.
+Preserve the owner-requested direct self-signed leaf/browser bypass (expiry
+2029-01-02 UTC), with their existing internal CA later. The SDR login must match
+the BOATPI5 username/sudo password; it is a separate app hash requiring coordinated
+rotation. Do not place that password in images, arguments, logs or Compose env.
+Gateway/API have no USB or Docker socket. The default DVB binding remains;
+receiver setup, live radio, GPS and exports have not started. The owner hears the
+synthetic tone; physical-browser acceptance and the remaining child gates are
+still open. Navigation was not restarted or changed by this milestone.
 
 ## Navigation continuation checkpoint
 

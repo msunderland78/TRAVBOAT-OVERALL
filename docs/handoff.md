@@ -1,5 +1,60 @@
 # Session handoff
 
+## SDR website foundation deployed — 2026-12-06
+
+The owner authorized starting the child's implementation plan. The eleven-page
+website now runs on private HTTPS 9443 as dedicated `travboat-sdr` NGINX/API
+containers. Login, saved presets/preferences, metadata-only USB status, WSS and
+synthetic browser audio work; live tuning/scans/DSP/decoders, GPS and AIS exports
+remain disabled. See [ADR 0010](decisions/0010-sdr-private-foundation.md),
+[host operations](operations/sdr-private-foundation.md), and the
+[child handoff](../PROJECTS/SD-RADIO-AIS/docs/handoff.md).
+
+The parent owns enabled `sdr.service`, private binding/source policy, protected
+settings/certificate files and the 30-second sysfs metadata timer. The child
+owns application source/images/Compose/routes and SQLite state. Selected child
+release is `/srv/travboat-sdr/releases/foundation-20261206`; startup does not
+build/pull images. Gateway/API have no USB or Docker socket. The default DVB
+claim remains unchanged; the owner already authorizes its later scoped release.
+Navigation web/desktop remain healthy with original IDs/start times and zero
+restarts; navigation, web, native socket and SMB units remain active. This
+milestone did not reboot or redeploy navigation or enable any marine feed.
+
+Owner decisions and feedback: the direct self-signed server leaf/browser bypass
+expires **2029-01-02 00:00 UTC**; their existing internal CA follows later, with
+no new CA/trust installation now. Automated HTTPS/Git/SSH verification remains.
+The owner explicitly requires SDR login to match the BOATPI5 username/sudo
+password. The initial generated account was renamed in place, preserving saved
+state and revoking old sessions; this is a separate Argon2 app hash requiring
+coordinated rotation. Do not put credentials in images, arguments or Compose env.
+Actual access details stay in the child's ignored `local/access/` files.
+
+The owner's Firefox exposed an expired-form raw JSON error; the child now
+returns a styled retry form and verified login passes. The owner hears the
+synthetic tone; its initially low gain was raised about 18.4 dB. They report it
+is now pretty loud, with slightly more volume desirable as reference for later
+live-radio audio work. No further gain change was requested.
+
+Validation: child structure/reference checks, ten API tests, all eleven routes
+at desktop/phone widths in Chromium/Firefox/WebKit, preset roundtrips, audio
+continuity, isolated two-client controls, exact-leaf TLS, ARM64 builds, Compose/
+NGINX syntax, scoped API replacement with preserved session/preset (7.5 seconds),
+online SQLite backup/isolated restore, and observed navigation coexistence.
+Parent `make check` passes for six projects and six tests, including the new
+metadata probe tests. Physical Safari/iOS, maximum concurrent load, USB/RF,
+full image/schema rollback and host boot/power-loss gates remain open. No soak
+or unattended scan/reboot is scheduled.
+
+Child commit **4831e4ec1f6da482910ee31630f1b1b3b9bc830c** is pushed and confirmed
+as Gitea main with CODEX author/committer, AI disclosure and Matthew co-author.
+The child worktree is clean. Parent host templates, ADR/operations, registry and
+scopes are committed/synchronized separately; compare HEAD with Gitea for its
+current revision. All six project paths are preserved; the child tree remains
+ignored by this repository. Next work is remaining browser feedback, R0 shared
+receiver validation and an owner-selected live module; Marine VHF/CH 16 and
+Marine Weather retain their priorities. Earlier planning-only checkpoints below
+are historical.
+
 ## SDR implementation plan — 2026-12-06
 
 The owner requested research and a detailed implementation plan, superseding the
