@@ -1,5 +1,28 @@
 # Session handoff
 
+## BOATPI5 Wi-Fi assessment — 2026-12-06
+
+The owner wants to move the basement SDR receiver upstairs using their VLAN 5,
+5 GHz WPA3-Personal/802.11r SSID while retaining BOATPI5's current address.
+Read [the assessment and migration gates](operations/boatpi5-wifi.md).
+The onboard radio sees a strong channel-36 signal, but two isolated association
+attempts reject FT-SAE during suite selection, before password verification.
+The current driver exposes SAE but neither supplicant FT-enabling flag.
+The owner has been asked whether ordinary WPA3-SAE can be offered alongside FT
+or on a separate SSID; that comparison has not passed yet.
+
+An active/backup bond with `eth0.5` preferred and `wlan0` backup could hold the
+existing address once, preserving service URLs. Installed Netplan accepts the
+candidate in an isolated root; no live bond/failover has been tested or applied.
+Keep the distinction between this proposal and working networking. Ethernet,
+its address/routes, application releases and navigation remain unchanged.
+All five containers are healthy with zero restarts; parent services are active.
+Temporary probe units/configuration were removed, and credentials/evidence stay
+ignored. Next: resolve association, prove the actual wireless VLAN path, then
+prepare a recoverable address migration. Do not move/disconnect the Pi yet.
+Parent `make check` (eight tests) and child `make check` pass. The child handoff
+is synchronized to Gitea `main` at `ad385ab9684394bf0000cf199543bb741c18b236`.
+
 ## SDR Marine VHF deployed — 2026-12-06
 
 The owner approved Home and selected Marine VHF. The child now runs bounded NFM

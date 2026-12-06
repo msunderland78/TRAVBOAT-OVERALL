@@ -24,6 +24,12 @@ name `TRAVCTY-BOAT` can differ from the repository name.
 
 ## Resuming work
 
+BOATPI5's proposed move upstairs over VLAN 5 Wi-Fi is under assessment.
+5 GHz scanning works; the current WPA3 fast-transition SSID fails association.
+The [network assessment](docs/operations/boatpi5-wifi.md) records evidence and
+the proposed way to retain the existing IP through wired/Wi-Fi failover.
+Ethernet and running applications remain unchanged.
+
 **OpenCPN is at the owner's stopping point.** Its working bench remains
 available; further work waits for the next selected task, and qtVlm stays on
 hold. The [child closeout](PROJECTS/OpenCPN-qtVlm/docs/handoff.md#opencpn-stopping-point--2026-12-05)

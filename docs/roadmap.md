@@ -50,6 +50,12 @@ physical reconnect/boot and other selected modules remain open. See its
 
 ## Phase 1 — inventory and host baseline
 
+The owner requests VLAN 5 Wi-Fi for moving the basement SDR receiver upstairs,
+with the existing management address retained. [Assessment](operations/boatpi5-wifi.md)
+confirms 5 GHz visibility but finds an FT-SAE association failure. Resolve WPA3
+authentication, then validate a recoverable wired/Wi-Fi address-continuity design;
+the candidate bond has passed isolated Netplan generation only.
+
 The owner reports BOATPI5 runs Ubuntu Server 26.04 with Docker/Compose configured
 and workstation SSH key access. Verify that baseline, Pi storage/cooling/power,
 network topology, and attached hardware. Establish reproducible host setup, working CA trust, remote management,
