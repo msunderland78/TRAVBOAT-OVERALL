@@ -50,12 +50,14 @@ physical reconnect/boot and other selected modules remain open. See its
 
 ## Phase 1 — inventory and host baseline
 
-The owner requests VLAN 5 Wi-Fi for moving the basement SDR receiver upstairs,
-with the existing management address retained. [Assessment](operations/boatpi5-wifi.md)
-records an initial FT-SAE failure, followed by successful 5 GHz WPA2 association,
-isolated DHCP/gateway traffic and Wi-Fi membership in a temporary bond using
-the owner's replacement SSID. Next validate a recoverable production address
-migration, actual wired/Wi-Fi failover and application access.
+The selected 5 GHz WPA2 Wi-Fi runtime retains the existing static management
+address on `wlan0` only. Fresh SSH/SDR/navigation checks pass and original wired
+configuration is backed up. The owner defers automatic switching after bond
+failback problems; do not make it a prerequisite of upstairs SDR work.
+[Operations](operations/boatpi5-wifi.md) records recovery and test limits.
+Next: owner-controlled clean shutdown/move, first upstairs/Wi-Fi-only boot and
+bounded reception validation. AP loss/roaming, sustained operation and internal
+`.local` resolution remain open; no unattended tests are scheduled.
 
 The owner reports BOATPI5 runs Ubuntu Server 26.04 with Docker/Compose configured
 and workstation SSH key access. Verify that baseline, Pi storage/cooling/power,

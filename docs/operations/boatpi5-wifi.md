@@ -1,12 +1,104 @@
-# BOATPI5 Wi-Fi assessment and address continuity
+# BOATPI5 Wi-Fi and static-address continuity
 
-Date: 2026-12-06. Status: the owner's replacement SSID passes 5 GHz WPA2-Personal
-association, isolated DHCP/gateway checks and a Wi-Fi-only active/backup bond
-probe. The original WPA3 fast-transition SSID still has the failure recorded
-below. No persistent network change or production-address migration is applied.
-The overall repository owns host networking; SDR owns the motivating radio work.
+Date: 2026-12-06. **Status: Wi-Fi selected, deployed and confirmed.**
+The owner clarified that dependable Wi-Fi for third-floor SDR work with USB-C
+power is the immediate need; fast automatic switching is unnecessary.
+[ADR 0013](../decisions/0013-boatpi5-selected-wifi.md) and the
+[recovery runbook](../../infra/network/README.md) record the final choice.
+The parent owns networking; SDR owns reception work.
 
-## Replacement SSID validated
+## Current runtime
+
+The existing static IPv4 address/prefix, gateway and three DNS servers are on
+**`wlan0` only**. Ethernet `eth0` and VLAN 5 `eth0.5` have no IP/DHCP/RA/link-local
+configuration and are optional. Wi-Fi is restricted to 5 GHz and uses the owner's
+replacement WPA2-Personal/CCMP SSID. The AP maps the ordinary station to VLAN 5;
+there is no wireless VLAN subinterface. The final runtime has no bond and no
+association/failover helper. Plugging Ethernet in does not select wired management.
+
+Netplan/networkd starts the generated supplicant service; wait-online selects
+`wlan0`, including routable/DNS readiness. `/etc/netplan/90-travboat-network.yaml`
+and generated `/run/netplan/wpa-wlan0.conf` are 0600. Generated networkd files
+are 0640 with the appropriate ownership. Exact address/SSID/password remain in
+private configuration. All website URLs, ports, TLS/login policies and container
+releases retain their existing values.
+
+The root-only transaction `/var/lib/travboat-network/wifi-20261206-c/` holds the
+original wired Netplan files, checksums, reviewed candidate and action logs.
+Its state is **confirmed** and the timed rollback is inactive. The earlier bond
+trial was rolled back with exact original-file checksum verification before
+preparing this Wi-Fi migration. The trial association service was disabled and
+removed. No Ethernet-restore timer or unattended test remains active.
+
+For an explicit return to Ethernet, attach the known VLAN 5 wired trunk, arrange
+console access, and use the documented rollback helper against this transaction.
+It removes the Wi-Fi configuration and restores the original wired files. A
+stale controller binding may need Pi-specific cleanup; do not assume a cable
+change alone restores management. Retain the backups. Do not resume automatic
+failover work unless the owner selects it.
+
+## Validation and limits
+
+- Fresh SSH reaches the same production address over Wi-Fi. Address/default-route
+  inspection proves that Ethernet cannot silently carry the management session.
+- Verified-TLS SDR login, Home and API state pass. Navigation HTTPS and native
+  X509Plain VNC login pass. SMB TCP connectivity passes; this is not a repeated
+  file-transfer acceptance.
+- All five SDR/navigation containers retain IDs, start times, images and zero
+  restart counts; all are healthy. The seven checked parent services/timers are
+  active. No app release, RF task, navigation feed or shared export changed.
+- Completed WPA2 association and Netplan validation pass. Existing DNS values
+  are preserved and public-name resolution works. The Pi's internal `.local`
+  query failed during testing; direct-IP URLs work. Its wired comparison was
+  not completed, so this is not established as a Wi-Fi regression.
+- Original-file rollback was actually exercised before the final migration.
+  Fourteen parent tests cover the scaffold and migration guards. The child
+  scaffold/link/hash checks pass; no new radio or browser implementation changed.
+
+Physical cable removal, first Wi-Fi-only/upstairs boot, AP loss/roaming, live
+stream continuity, sustained operation and third-floor VHF reception remain
+open. The configuration is persistent, but no host reboot or physical move was
+performed. Use a clean shutdown before removing power. After the move, verify
+SSH/website and receiver presence before tuning CH 16 again.
+
+## Trial findings retained for future work
+
+The controller is Catalyst 9800-CL IOS XE 17.15.6 (SMU patched). The boat SSID's
+shared policy already has DHCP Required disabled. A retained DHCP test binding
+initially blocked static-IP traffic; clearing only that Pi record restored it.
+An active/backup bond subsequently passed Wi-Fi application access at the same
+IP, but repeated Ethernet failback stalled with a stale wireless MAC path.
+Controller-side Pi-specific record clearing/deauthentication restored access.
+The precise controller/firmware interaction is not isolated.
+
+A dedicated-policy trial used `no ip mac-binding`, `passive-client` and VLAN 5
+ARP broadcasts per Cisco's [IP binding](https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-15/config-guide/b_wl_17_15_cg/m_ip-mac-binding.html)
+and [local-mode ARP](https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-15/config-guide/b_wl_17_15_cg/m_disable-ip-learn-in-local-mode.html)
+guidance. It did not establish reliable failback. Both original WLAN mappings
+were restored, the temporary policy removed and the ARP-broadcast VLAN list
+restored to empty. No controller startup configuration was written. The selected
+Wi-Fi runtime uses the original shared policy and needs no controller credentials.
+
+A host helper that disconnected Wi-Fi on Ethernet return also failed automatic
+recovery: the Pi reported disconnected while the controller retained a station.
+An ordered-release trial did not establish a remedy. The experimental sources
+and evidence remain private and are not installed as the final design.
+No claim of reliable automatic failover or a proven Cisco software defect is made.
+
+The initial migration wrapper propagated umask 077 into Netplan, producing
+networkd permission failures and loss of IPv4 access. Verified-host-key IPv6
+access enabled restoration of the original files/routes. The corrected helper
+uses umask 022 for Netplan while protecting source secrets; a regression test
+covers it. A later helper trial's administrative-carrier EINVAL issue was also
+corrected, but that helper was ultimately removed. These are implementation
+errors observed during trials, not radio hardware limitations.
+
+Credentials, raw host/controller output, captures and private experiment sources
+stay under ignored SDR `local/access/`, `local/validation/wifi/` and `local/dev/`.
+Selected final evidence uses `selected-wifi-*` and `access-selected-wifi.json`.
+The earlier probe notes below are historical, superseded by this current state.
+
+## Historical replacement SSID validation
 
 The owner supplied a new SSID/password after the FT-SAE failure. Its observed
 security is **WPA2-Personal/CCMP**, not WPA3; the probe used `WPA-PSK` with PMF
@@ -192,7 +284,7 @@ during association or failover; measure interruption and browser recovery.
    bounded VHF reception there. Schedule boot/offline-AP recovery separately;
    no unattended reboot, soak or physical move is implied by this assessment.
 
-## Cleanup and evidence
+## Historical probe cleanup and evidence
 
 Transient capability/association services were stopped. Temporary host
 credentials, control sockets and isolated Netplan output were removed. No

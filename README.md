@@ -24,12 +24,13 @@ name `TRAVCTY-BOAT` can differ from the repository name.
 
 ## Resuming work
 
-BOATPI5's proposed move upstairs over VLAN 5 Wi-Fi is under assessment.
-The replacement SSID passes 5 GHz WPA2 association, DHCP/gateway checks and an
-isolated Wi-Fi bond probe; the original WPA3 fast-transition SSID failed.
-The [network assessment](docs/operations/boatpi5-wifi.md) records evidence and
-the proposed way to retain the existing IP through wired/Wi-Fi failover.
-Ethernet and running applications remain unchanged.
+BOATPI5 now uses the replacement 5 GHz WPA2 Wi-Fi connection at its existing
+static management address for upstairs SDR work. The address/default route live
+on `wlan0` only; Ethernet is unaddressed. The owner deferred automatic switching.
+Fresh SSH/SDR/navigation access passes and all five containers remain unchanged
+and healthy. The first upstairs/Wi-Fi-only boot and reception check remain open.
+See [ADR 0013](docs/decisions/0013-boatpi5-selected-wifi.md) and
+[network operations/recovery](docs/operations/boatpi5-wifi.md).
 
 **OpenCPN is at the owner's stopping point.** Its working bench remains
 available; further work waits for the next selected task, and qtVlm stays on

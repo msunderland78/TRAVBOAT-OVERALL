@@ -21,6 +21,20 @@ do not add submodules, nested repository contents, or forced additions here.
 Read an application's own instructions before changing it. Commit and synchronize
 changes in the repository that owns them.
 
+## Selected Wi-Fi checkpoint — 2026-12-06
+
+The owner prioritizes dependable Wi-Fi for upstairs SDR work with USB-C power,
+with the existing static address retained, and defers automatic wired/Wi-Fi
+switching. [ADR 0013](docs/decisions/0013-boatpi5-selected-wifi.md) selects
+`wlan0` only for the address/default route/DNS. Ethernet/VLAN 5 are unaddressed;
+there is no bond or failover daemon. The confirmed transaction and original
+wired backup are recorded in [operations](docs/operations/boatpi5-wifi.md).
+Fresh SSH, SDR and navigation access pass; all five containers are unchanged
+and healthy. No reboot, move or RF retune occurred. First upstairs/Wi-Fi-only
+boot and reception remain open. Do not resume automatic failover or assume
+plugging Ethernet in switches management back. Temporary controller changes
+were restored; credentials and raw evidence remain private.
+
 ## SDR Marine VHF checkpoint — 2026-12-06
 
 The owner authorized starting the SDR implementation plan. All eleven page shells,

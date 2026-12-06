@@ -92,6 +92,13 @@ and manual controls must remain usable when the portal is unavailable.
 
 ## Network and access
 
+For the upstairs SDR bench, BOATPI5 uses selected Wi-Fi at its original static
+management address under [ADR 0013](decisions/0013-boatpi5-selected-wifi.md).
+The address/default route/DNS are on `wlan0` only; Ethernet is unaddressed and
+an explicit backed-up rollback is required to return to wired. Automatic
+switching is deferred. Application bindings and access policies are unchanged.
+
+
 The navigation desktop now has normal outbound internet under owner-requested
 [ADR 0009](decisions/0009-navigation-outbound-internet.md). The upstream firewall
 is owner-managed. Its internal display bridge and authenticated inbound services

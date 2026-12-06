@@ -1,5 +1,48 @@
 # Session handoff
 
+## Wi-Fi selected for upstairs SDR work — 2026-12-06
+
+The owner clarified that dependable Wi-Fi for third-floor SDR work with USB-C
+power is the immediate goal; automatic wired/Wi-Fi switching is deferred.
+[ADR 0013](decisions/0013-boatpi5-selected-wifi.md) selects the existing static
+IPv4 address, gateway and DNS on `wlan0` only. The replacement SSID uses 5 GHz
+WPA2-Personal/CCMP. Ethernet/VLAN 5 are unaddressed; no bond or standby helper
+remains. Read [operations/recovery](operations/boatpi5-wifi.md) before changing it.
+
+The original wired files were checksum-verified through rollback before the
+final migration. Root-only `/var/lib/travboat-network/wifi-20261206-c/` now holds
+the selected candidate, original wired backups and confirmed state. Source
+Netplan and generated supplicant credentials are 0600; generated networkd files
+are readable. Wait-online now selects Wi-Fi. All trial/rollback timers are
+inactive, and the association-helper unit was disabled and removed. Reverting
+to Ethernet is an explicit protected operation; plugging in a cable alone does
+not change management. Do not resume automatic failover as routine cleanup.
+
+Fresh SSH, verified SDR login/Home/state, navigation HTTPS and native X509Plain
+VNC login pass over Wi-Fi. SMB TCP reachability passes. All five app/navigation
+containers retain IDs/start times/images, are healthy and have zero restarts;
+all seven checked parent services/timers are active. Public DNS works with the
+unchanged resolvers. An internal `.local` lookup failed, without a completed
+wired comparison; direct-IP application URLs work. No app release, radio task,
+certificate, login, feed or shared export changed.
+
+Earlier bond trials reached Wi-Fi at the same IP but failed automatic Ethernet
+return with a stale wireless path. Temporary controller policy/tag/ARP changes
+were restored to their original state; no controller startup config was written.
+The final setup does not need controller credentials. The operations record
+also captures the corrected initial Netplan umask error and trial limits.
+Raw evidence, packet captures, credentials and experiment sources remain ignored
+in the SDR checkout. Final evidence uses `selected-wifi-*` and
+`access-selected-wifi.json`. No reboot, physical move or RF retune occurred.
+
+Fourteen parent tests and child scaffold/link/hash checks pass. Child Gitea main
+is verified at `91053c49bb60ea8baaf2a4ad9ae7f2dcf9d71dcc`, with CODEX/Matthew
+attribution. Parent source/docs synchronize separately. Next is owner-controlled
+clean shutdown/move, first upstairs/Wi-Fi-only boot and bounded VHF reception
+validation. Coverage, AP outage/roaming, stream continuity and sustained operation
+remain open; no unattended work is scheduled. Earlier entries are historical.
+
+
 ## Replacement Wi-Fi SSID passes — 2026-12-06
 
 The owner's new SSID advertises WPA2-Personal/CCMP and works on 5 GHz channel 36
