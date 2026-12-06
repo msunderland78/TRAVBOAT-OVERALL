@@ -27,8 +27,9 @@ name `TRAVCTY-BOAT` can differ from the repository name.
 BOATPI5 now uses the replacement 5 GHz WPA2 Wi-Fi connection at its existing
 static management address for upstairs SDR work. The address/default route live
 on `wlan0` only; Ethernet is unaddressed. The owner deferred automatic switching.
-Fresh SSH/SDR/navigation access passes and all five containers remain unchanged
-and healthy. The first upstairs/Wi-Fi-only boot and reception check remain open.
+Fresh SSH/SDR/navigation access passes. After the owner moved the Pi upstairs,
+boot recovery and the Wi-Fi route are verified. All services remain healthy;
+Weather Radio now receives strong carriers and streams to the browser.
 See [ADR 0013](docs/decisions/0013-boatpi5-selected-wifi.md) and
 [network operations/recovery](docs/operations/boatpi5-wifi.md).
 
@@ -135,8 +136,11 @@ and synthetic audio. A third receiver container now supplies Home with actual
 USB/tuner/gain/clock status, driver versions and service health. Host health is
 also displayed. After approving Home, the owner selected Marine VHF. Live NFM
 tuning, U.S. channels, scan/seek/stop, task handover, spectrum/activity and shared
-browser audio are now deployed for testing. Intelligible voice/coverage acceptance
-remains open; Refresh/page navigation never reopen or retune USB. Parent
+browser audio are now deployed for testing. The owner then selected Weather:
+seven NOAA carriers, scan/seek and bounded channel comparison are deployed as
+0.4.0; see [weather evidence](PROJECTS/SD-RADIO-AIS/docs/testing/2026-12-06-weather.md).
+The owner confirms clear continuous WX5 weather speech; CH 16 voice and broader
+coverage acceptance remain open; Refresh/page navigation never reopen or retune USB. Parent
 [ADR 0011](docs/decisions/0011-sdr-receiver-device-ownership.md) owns exact-device
 USB permissions; [ADR 0012](docs/decisions/0012-sdr-local-acquisition-ipc.md) adds
 protected local control/PCM IPC. Home survey, full-band sweep, other modules,

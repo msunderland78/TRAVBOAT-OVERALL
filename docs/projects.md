@@ -187,7 +187,11 @@ stale readings unavailable. The owner approved Home and selected Marine VHF.
 Live NFM, U.S. channel choices, scan/seek/stop, control handover, current-passband
 spectrum/activity and browser MP3 are deployed for testing. Refresh/page navigation
 read cached state without reopening or retuning USB. Intelligible received voice,
-surveys/full-band sweep and other modules remain open.
+surveys/full-band sweep and other modules remain open. The owner subsequently
+selected Weather after moving upstairs: all seven NOAA carriers, browser audio,
+scan/seek and bounded channel comparison now run in release 0.4.0. Strong
+162.450/162.550 MHz carriers pass; the owner confirms clear continuous weather
+speech on WX5 / 162.450 MHz. See [weather validation](../PROJECTS/SD-RADIO-AIS/docs/testing/2026-12-06-weather.md).
 The [implementation plan](../PROJECTS/SD-RADIO-AIS/docs/implementation-plan.md)
 allows independently selected sections; unfinished pages keep honest disabled
 controls. Marine VHF/weather remain priorities.
@@ -204,7 +208,8 @@ Navigation and the other Realtek CDC ACM device remain unchanged.
 [ADR 0012](decisions/0012-sdr-local-acquisition-ipc.md) adds protected local IPC
 without new ports or USB access in the API. Bounded acquisition, browser audio,
 task arbitration and scoped idle recovery pass. Antenna/voice/coverage, physical
-hotplug/boot and sustained-load acceptance remain open. No GPS/AIS feed is enabled.
+hotplug and sustained-load acceptance remain open; first upstairs Wi-Fi boot
+recovered SDR and navigation services. No GPS/AIS feed is enabled.
 
 The owner's detailed page clarification is captured in the child's
 [website feature guide](../PROJECTS/SD-RADIO-AIS/docs/website-guide.md), based on

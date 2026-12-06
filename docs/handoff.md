@@ -1,5 +1,31 @@
 # Session handoff
 
+## Upstairs boot and SDR Weather — 2026-12-06
+
+The owner moved BOATPI5 upstairs and requested weather radio. A recent boot,
+Wi-Fi default route, NTP synchronization and all five healthy app/navigation
+containers with active parent units are verified. No network/controller changes
+were needed. Automatic wired/Wi-Fi switching remains deferred.
+
+Child release `weather-20261206` (API/radio 0.4.0) adds seven NOAA frequencies,
+shared NFM audio, presets, scan/seek and a bounded comparison that tunes the
+highest measured signal above noise. WX5 / 162.450 MHz measured 36.9 dB above
+local noise; WX1 / 162.550 MHz measured 35.3 dB. After a brief burst during tests,
+the owner confirmed **clear continuous weather speech** on steady WX5. Automated tuning
+ended and WX5 was left on a 30-minute timer, squelch open. Do not interrupt their
+listening for repeated tests.
+
+Twenty-four child tests pass; Chromium control/audio and Firefox/WebKit
+listener-only checks pass. Deployed source hashes, Compose/NGINX checks pass.
+Only API/radio were replaced; gateway/navigation runtimes and host policies
+remain unchanged. Protected pre-weather selectors and online SQLite backup
+retain rollback. See [child handoff](../PROJECTS/SD-RADIO-AIS/docs/handoff.md),
+[validation](../PROJECTS/SD-RADIO-AIS/docs/testing/2026-12-06-weather.md) and
+[network operations](operations/boatpi5-wifi.md). No marine feeds or SAME alerts
+were enabled. Child Gitea main is verified at
+`4ad4a7c43da8f594bb9016bb81f5e949f81af65b`, with CODEX author/committer and the
+owner co-author trailer. Earlier checkpoints below are historical.
+
 ## Wi-Fi selected for upstairs SDR work — 2026-12-06
 
 The owner clarified that dependable Wi-Fi for third-floor SDR work with USB-C

@@ -3,7 +3,7 @@
 Installed 2026-12-06 under [ADR 0011](../decisions/0011-sdr-receiver-device-ownership.md).
 The website's private HTTPS/login/storage policy remains in the
 [foundation record](sdr-private-foundation.md). The child owns the
-[current runtime and validation record](../../PROJECTS/SD-RADIO-AIS/docs/operations/vhf.md).
+[current runtime and validation record](../../PROJECTS/SD-RADIO-AIS/docs/operations/weather.md).
 
 ## Current files and services
 
@@ -35,8 +35,8 @@ was installed. `usbfs` is expected while the receiver owns the USB interface.
 
 Home reports the live identity and readiness of the opened receiver. A current
 heartbeat is not evidence of acquisition. API observations expire after twelve
-seconds; host metadata expires after ninety. Actual VHF NFM acquisition is now
-available through explicit, time-bounded commands. Reception surveys, other
+seconds; host metadata expires after ninety. Actual VHF and Weather NFM acquisition is now
+available through explicit, time-bounded commands. Home reception surveys, other
 modules and all marine exports remain disabled. Refresh reads cached files only.
 
 The parent provisioned `/var/lib/travboat-sdr/ipc` root:10001 mode 2770 for the
@@ -101,3 +101,16 @@ reconnection, receiver boot/power loss, full rollback, sustained load, RF survey
 and downstream AIS/GPS integration remain separate work. Read-only closeout found
 all five containers healthy, navigation identities/start times/restarts unchanged,
 and SDR/navigation units active.
+
+## Weather / upstairs update — 2026-12-06
+
+The selected child release is `weather-20261206`, API/radio 0.4.0. Only API/radio
+were recreated; gateway/navigation retain their upstairs-baseline runtime IDs,
+start times/images and restart counts. No parent unit, USB permission, driver,
+IPC, network, certificate or account policy changed. The pre-weather selectors
+and online database backup retain the VHF rollback path; see
+[child operations](../../PROJECTS/SD-RADIO-AIS/docs/operations/weather.md).
+The owner's move is followed by a verified recent boot, Wi-Fi default route,
+all five healthy containers and active parent units. Weather comparison and
+browser playback pass, and the owner confirms clear continuous WX5 weather
+speech. Other operational gates remain qualified in the child validation.

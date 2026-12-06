@@ -55,11 +55,17 @@ failover work unless the owner selects it.
   Fourteen parent tests cover the scaffold and migration guards. The child
   scaffold/link/hash checks pass; no new radio or browser implementation changed.
 
-Physical cable removal, first Wi-Fi-only/upstairs boot, AP loss/roaming, live
-stream continuity, sustained operation and third-floor VHF reception remain
-open. The configuration is persistent, but no host reboot or physical move was
-performed. Use a clean shutdown before removing power. After the move, verify
-SSH/website and receiver presence before tuning CH 16 again.
+The owner subsequently moved the Pi upstairs and reported it online. The SDR
+weather task verified recent boot (542 seconds uptime at first observation),
+default route on `wlan0`, NTP synchronized, all five app/navigation containers
+healthy and all seven relevant parent units/timers active. Wi-Fi signal was
+approximately −71 dBm in one observation. Weather live browser playback passes;
+see [child evidence](../../PROJECTS/SD-RADIO-AIS/docs/testing/2026-12-06-weather.md).
+No network configuration or controller change accompanied this check. Some
+container start times precede clock correction; do not infer recovery time from
+those timestamps. Physical cabling/power were handled by the owner, not inspected
+by the agent. AP loss/roaming, sustained continuity and intelligible CH 16
+reception remain open. Automatic failover remains deferred.
 
 ## Trial findings retained for future work
 
