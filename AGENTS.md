@@ -137,6 +137,17 @@ requirements, not evidence of installed or tested hardware/software.
   consume future boat GPS for ADS-B mapping, and treat SDR AIS as receive-only
   backup to the dedicated transceiver. Satellite scope includes RF capture,
   decoding and image display. GPS source/transport and exports remain unconfigured.
+  The child now has an implementation plan: build all eleven page shells first,
+  then owner-selected modules independently while accepted features stay usable.
+  Compose/NGINX/Python API/radio/optional jobs are proposed, not deployed. The
+  owner confirms the dongle is unused and authorizes its SDR setup/testing,
+  including releasing the observed default DVB claim. Initial SDR HTTPS uses a
+  self-signed server certificate and browser bypass through December 2028
+  (proposed expiry 2029-01-02 UTC); the owner's existing internal CA comes later.
+  Do not create a new CA or require client trust installation for that phase.
+  This scoped browser exception does not change Git/SSH verification or navigation
+  TLS. The parent owns SDR host bindings/certificate/USB/boot integration; the
+  child owns application containers. Planning made no host configuration changes.
 - ESP32 hardware: **Waveshare ESP32-S3-POE-ETH-8DI-8DO**. Its eight digital
   outputs use transistor stages. Use the selected model's documentation and
   resource links; external relay/contactors require their own interface design.

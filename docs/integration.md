@@ -77,6 +77,24 @@ failover or downstream feed is configured. Sensor-sniffer discoveries are
 diagnostic data until a device's fields/units are verified and explicitly mapped.
 See the child's [website guide](../PROJECTS/SD-RADIO-AIS/docs/website-guide.md).
 
+## Proposed SDR container boundary
+
+The [child implementation plan](../PROJECTS/SD-RADIO-AIS/docs/implementation-plan.md)
+proposes a dedicated SDR NGINX container on private HTTPS 9443, a Python API,
+single-owner receiver service and optional offline worker. The parent supplies
+host-specific binding/certificate/USB/boot configuration; the child supplies
+application images/Compose and SDR proxy routes. Internal API/radio transport is
+proposed on an unpublished same-host Docker network. Navigation's existing
+NGINX/backend TLS and normal outbound networking remain unchanged.
+
+The owner chooses a self-signed server certificate/browser bypass initially,
+covering all December 2028 (proposed expiry 2029-01-02 UTC), with their existing
+internal CA later. No new CA or mandatory trust installation is planned; the
+browser exception is specific to SDR and does not disable automated/Git/SSH
+verification. The unused dongle is authorized for setup/testing, including
+releasing the observed default DVB claim. No host configuration was changed
+by planning. Live GPS/AIS feeds remain a separate, disabled integration boundary.
+
 ## Interface expectations
 
 Navigation's owner-selected Finder workflow uses the parent

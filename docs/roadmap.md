@@ -39,9 +39,13 @@ duplicate-track import/deletion issue. See its
 Navigation was initialized on 2026-12-04 as `TRAVBOAT-NAVSOFT`; its supplied Gitea
 URL is registered. Radio was initialized on 2026-12-06 as `TRAVBOAT-SDR`, with
 its Gitea URL, V3 USB receiver and planned HTTPS 9443 entry registered. Four
-repositories remain to be initialized/registered. Radio's next work is a bounded
-host/receiver inventory and current ARM64 backend/audio research, followed by a
-single receive-to-browser proof; see its [roadmap](../PROJECTS/SD-RADIO-AIS/docs/roadmap.md).
+repositories remain to be initialized/registered. Radio now has research, a
+scoped read-only USB/host observation and an implementation plan. Its next
+implementation milestone is the full eleven-page shell with independent module
+states, synthetic browser audio and owner-requested self-signed certificate
+bypass; selected live modules follow shared receiver setup. Parent deployment
+bindings/certificates/USB startup remain to implement. See its
+[roadmap](../PROJECTS/SD-RADIO-AIS/docs/roadmap.md).
 
 ## Phase 1 — inventory and host baseline
 

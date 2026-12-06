@@ -121,8 +121,15 @@ The SDR child is initialized as **TRAVBOAT-SDR**. Its owner-reported RTL-SDR
 Blog **V3** is USB-attached directly to BOATPI5. The target is a receive-only,
 interactive website on HTTPS **9443** with tuning/scanning, browser audio and
 possible decoded-data exports, following its supplied `Website-Pictures`.
-This is a [source/documentation scaffold](PROJECTS/SD-RADIO-AIS/README.md), not a
-deployed radio service; USB/reception and runtime choices remain unverified.
+This is a [source/documentation scaffold](PROJECTS/SD-RADIO-AIS/README.md) with an
+[implementation plan](PROJECTS/SD-RADIO-AIS/docs/implementation-plan.md), not a
+deployed radio service. A read-only observation found the RTL USB descriptor,
+default DVB binding and free port 9443; RF remains untested. The owner authorizes
+SDR setup/testing on the unused dongle. Build all eleven page shells first, then
+selected modules independently. Proposed Compose services are NGINX, Python API,
+receiver supervisor and optional offline worker. Initial HTTPS uses an owner-
+requested self-signed server certificate/browser bypass through December 2028
+(proposed expiry 2029-01-02 UTC), with the owner's existing internal CA later.
 The [eleven-page website guide](PROJECTS/SD-RADIO-AIS/docs/website-guide.md)
 prioritizes marine VHF/weather and details HF, unknown-device investigation,
 ADS-B mapping relative to boat GPS, receive-only backup AIS and satellite imagery.

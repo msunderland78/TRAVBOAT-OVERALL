@@ -184,6 +184,22 @@ Backend, ARM64 versions/licenses, antenna, receiver arbitration, TLS/login and
 network bindings remain to be verified or selected. The parent coordinates
 shared host/NGINX/portal integration; application code belongs to the child.
 
+The subsequent [implementation plan](../PROJECTS/SD-RADIO-AIS/docs/implementation-plan.md)
+proposes NGINX, a Python web/API service, one receiver supervisor and optional
+file-decoding worker in Compose. Build the entire responsive eleven-page shell
+first, then select modules independently; unfinished sections must not disable
+working ones. The owner requests a self-signed server certificate/browser bypass
+initially, lasting through December 2028 (proposed expiry 2029-01-02 UTC), then
+migration to their existing internal CA. Parent-owned deployment overrides supply
+private bindings, certificate files and USB/boot integration without changing
+navigation's NGINX. The architecture remains proposed and undeployed.
+
+A [read-only planning observation](../PROJECTS/SD-RADIO-AIS/docs/operations/2026-12-06-planning-observation.md)
+found an RTL2838 descriptor, DVB driver binding, current USB permission limitation
+and port 9443 free. The owner confirms the dongle is unused and authorizes setup/
+testing, including release of that default claim. Antenna/userspace library/RF
+remain unverified. No driver, service, listener or navigation feed was changed.
+
 The owner's detailed page clarification is captured in the child's
 [website feature guide](../PROJECTS/SD-RADIO-AIS/docs/website-guide.md), based on
 all 12 supplied images and covering all eleven pages, including AM and ADS-B
@@ -230,9 +246,10 @@ interrupt an SDR-based AIS feed. Keep dedicated AIS hardware integration distinc
 from SDR reception/scanning. Separate decoded messages, audio, spectrum displays,
 and large IQ recordings. Initial SDR experiments are receive-only; document the
 AIS transponder's installation and configuration as its own hardware task.
-Initial proofs: one SDR receiver/decoder feeding a browser-visible status or
-stream, plus a verified AIS hardware data path to shared consumers, with measured
-Pi load and bounded recordings.
+Initial SDR milestone: the complete website foundation with synthetic audio,
+followed by shared receiver ownership and owner-selected radio modules, measured
+Pi load and bounded recordings. Dedicated AIS hardware and downstream consumer
+integration are separate tasks and are not prerequisites for the SDR shell.
 
 ## Electrical — `PROJECTS/VICTRON-NODE-RED`
 

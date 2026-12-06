@@ -1,5 +1,51 @@
 # Session handoff
 
+## SDR implementation plan — 2026-12-06
+
+The owner requested research and a detailed implementation plan, superseding the
+child's earlier research-only stop. The child now provides an
+[implementation plan](../PROJECTS/SD-RADIO-AIS/docs/implementation-plan.md),
+[eleven-module workbook](../PROJECTS/SD-RADIO-AIS/docs/planning/module-workbook.md),
+[validation/operations workbook](../PROJECTS/SD-RADIO-AIS/docs/planning/validation-and-operations.md)
+and proposed architecture ADR. Recommended Compose services are NGINX, Python
+API, one receiver supervisor and an optional offline file worker. Build the
+entire eleven-page responsive shell first, then selected modules independently;
+VHF → AIS → Aircraft Voice → ADS-B is a supported example. This is planning,
+not installed application software or an accepted runtime architecture.
+
+The owner specifically chooses **a self-signed server certificate with browser
+warning bypass initially**, through at least the end of December 2028 (proposed
+expiry 2029-01-02 00:00 UTC). The owner already has an internal CA for a later
+switch. Do not create a new CA or require client trust installation now. This
+exception applies to the SDR browser entry, not Git/SSH or automated verification.
+Real-device browser/audio tests are an early foundation gate.
+
+A scoped [read-only SSH observation](../PROJECTS/SD-RADIO-AIS/docs/operations/2026-12-06-planning-observation.md)
+found an RTL2838 USB descriptor bound to `dvb_usb_rtl28xxu`, limited current USB
+permissions and no listener on 9443. The owner confirms the dongle is unused and
+authorizes SDR setup/testing, including release of the default DVB claim. No
+host driver/configuration, package, certificate, service, navigation input or
+SDR export was changed. No RF/audio/browser tests occurred. Parent-owned host
+bindings/certificate/USB startup and child-owned app containers remain separate;
+do not alter navigation's paused bench as part of this plan.
+
+The registry changes radio status from scaffold to planning; all six paths and
+remotes are preserved. Parent README, instructions, scopes, integration and
+roadmap now reflect the requirements. Parent `make check` passes for six entries
+and four existing tests; child checks pass with 13 reference hashes and local
+links. Focused coverage verifies eleven page sections in each child root document
+and eleven module cards with validation/readiness gates. These are documentation
+checks, not deployment acceptance.
+
+Child commit `ba53f2b8d3f48ae8c790339945cde39d13393c98` is pushed and confirmed
+as Gitea main, with a clean child worktree and verified CODEX author/committer,
+AI disclosure and Matthew co-author. This parent update is synchronized separately;
+compare HEAD with Gitea main for its current state. Next implementation work is
+F0/F1, the complete website foundation with synthetic audio and requested browser
+bypass. Live module work, real GPS and consumer exports retain their separate
+gates; no unattended scan/soak or reboot is scheduled.
+
+
 ## SDR website feature guide — 2026-12-06
 
 The owner requested a close review of every reference picture and clarified all
