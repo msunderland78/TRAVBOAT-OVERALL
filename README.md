@@ -123,6 +123,9 @@ interactive website on HTTPS **9443** with tuning/scanning, browser audio and
 possible decoded-data exports, following its supplied `Website-Pictures`.
 This is a [source/documentation scaffold](PROJECTS/SD-RADIO-AIS/README.md), not a
 deployed radio service; USB/reception and runtime choices remain unverified.
+The [eleven-page website guide](PROJECTS/SD-RADIO-AIS/docs/website-guide.md)
+prioritizes marine VHF/weather and details HF, unknown-device investigation,
+ADS-B mapping relative to boat GPS, receive-only backup AIS and satellite imagery.
 
 ## Repository boundaries
 

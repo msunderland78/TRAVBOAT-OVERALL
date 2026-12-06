@@ -1,5 +1,35 @@
 # Session handoff
 
+## SDR website feature guide — 2026-12-06
+
+The owner requested a close review of every reference picture and clarified all
+eleven pages. The child [website guide](../PROJECTS/SD-RADIO-AIS/docs/website-guide.md)
+now describes observed layouts/controls/data plus proposed interactions for
+incomplete or absent screenshots. All 12 images were inspected, including four
+sensor views; AM and ADS-B have no dedicated image but remain required pages.
+
+Preserve Marine VHF/weather as first priorities; HAM **HF** rather than the
+picture's VHF/UHF-only content; unknown-device discovery and troubleshooting;
+ADS-B mapping relative to received boat GPS; SDR AIS as receive-only backup to
+the dedicated transceiver, with optional display/web exports; and RF satellite
+capture/decoding/image display. The child records audio, shared-receiver
+arbitration, capture/replay, GPS/target age, offline-map and scheduling questions.
+GPS source/transport and all exports remain unconfigured. No runtime/architecture
+selection, BOATPI5 access, RF testing or service change occurred in this review.
+
+Parent scopes, integration notes, roadmap, README and instructions reflect these
+requirements. The registry remains accurate with the same path, remote, V3,
+planned port 9443 and scaffold status. Navigation remains at its existing
+stopping point.
+
+Both `make check` and whitespace checks pass; the child validates documentation
+links and all 13 original reference hashes. A focused coverage check confirms
+11 numbered page specifications and direct links to all 12 JPEGs. Child commit
+`9e1dc6668c307538f1048dd7e7efeb47f7ecca29` was pushed and confirmed as Gitea
+`main`, with required CODEX author/committer and Matthew co-author credit, and a
+clean worktree. This parent scope update is committed/synchronized independently;
+compare its local HEAD with Gitea `main` for current synchronization state.
+
 ## SDR initialization — 2026-12-06
 
 At the owner's request, `PROJECTS/SD-RADIO-AIS` is initialized independently as

@@ -60,6 +60,23 @@ plan. Confirm its exact model and connection path before configuring adapters;
 retain source identity when that hardware's data also appears on NMEA 2000.
 Coordinate its alarms with application alarms to avoid duplicate notifications.
 
+The SDR website additionally needs a designated boat GPS/position input for its
+ADS-B aircraft map. Source hardware, producer, transport and endpoints remain
+open; coordinate with the shared marine-data owners rather than adding an
+unplanned competing GPS source. Preserve fix validity, observation time and
+freshness; mark relative aircraft range/bearing unavailable when boat position
+is stale. Heading-based orientation needs a separately valid heading reference.
+The child can validate map behavior using synthetic/replay data before any live
+feed is enabled. Optional AIS maps and satellite pass planning may reuse the
+agreed position input.
+
+The owner defines SDR AIS as **receive-only backup** to the dedicated AIS
+transceiver, with possible outputs to displays/websites on BOATPI5. Define source
+priority, duplicates and receiver availability before export; no automatic
+failover or downstream feed is configured. Sensor-sniffer discoveries are
+diagnostic data until a device's fields/units are verified and explicitly mapped.
+See the child's [website guide](../PROJECTS/SD-RADIO-AIS/docs/website-guide.md).
+
 ## Interface expectations
 
 Navigation's owner-selected Finder workflow uses the parent

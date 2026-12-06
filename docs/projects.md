@@ -184,6 +184,20 @@ Backend, ARM64 versions/licenses, antenna, receiver arbitration, TLS/login and
 network bindings remain to be verified or selected. The parent coordinates
 shared host/NGINX/portal integration; application code belongs to the child.
 
+The owner's detailed page clarification is captured in the child's
+[website feature guide](../PROJECTS/SD-RADIO-AIS/docs/website-guide.md), based on
+all 12 supplied images and covering all eleven pages, including AM and ADS-B
+without dedicated pictures. Marine VHF and marine weather are first priorities.
+HAM is explicitly **HF**, despite the screenshot's VHF/UHF layout. Sensor Sniffer
+must find/investigate unknown radios and support capture/replay/decoder
+troubleshooting, not merely list known sensors. ADS-B mapping consumes the boat's
+received GPS position, with source/transport/freshness still to be defined.
+SDR AIS is receive-only backup to the dedicated marine AIS transceiver, with
+possible delivery to displays/websites on BOATPI5; automatic failover is not
+selected. Satellite work means RF capture, decoding and weather-image display.
+The child separates observed controls from proposed behavior and acceptance work;
+this guide review performed no host changes, RF tests or feed enablement.
+
 [RTL-SDR.com](https://www.rtl-sdr.com/) is a selected research source across the
 SDR scope. Use its articles and tutorials to discover receivers, software,
 decoders, antenna/filter approaches, satellite reception, and diagnostic tools.

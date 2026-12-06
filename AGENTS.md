@@ -132,6 +132,11 @@ requirements, not evidence of installed or tested hardware/software.
   tuning/scanning and browser audio; their V4 label is only reference content.
   Possible AIS/other exports remain future work. Read the child's handoff before
   receiver work; initialization made no host changes or hardware validation.
+  Its `docs/website-guide.md` now covers all eleven pages: prioritize marine VHF
+  and marine weather, preserve actual HAM HF and unknown-device investigation,
+  consume future boat GPS for ADS-B mapping, and treat SDR AIS as receive-only
+  backup to the dedicated transceiver. Satellite scope includes RF capture,
+  decoding and image display. GPS source/transport and exports remain unconfigured.
 - ESP32 hardware: **Waveshare ESP32-S3-POE-ETH-8DI-8DO**. Its eight digital
   outputs use transistor stages. Use the selected model's documentation and
   resource links; external relay/contactors require their own interface design.

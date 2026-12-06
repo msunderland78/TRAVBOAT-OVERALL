@@ -86,7 +86,12 @@ For radio/AIS, use [RTL-SDR.com](https://www.rtl-sdr.com/) for research and conf
 the specified Digital Yacht AIS-6000 against the manufacturer's AIT6000 model.
 First inventory the owner's USB-attached RTL-SDR Blog V3 on BOATPI5 and develop
 its receive-only HTTPS 9443 tuning/scanning/audio proof against the supplied
-pictures. Digital Yacht interfaces and a data path to shared consumers are
+pictures, prioritizing Marine VHF and Marine Weather. The child's
+[website guide](../PROJECTS/SD-RADIO-AIS/docs/website-guide.md) records all eleven
+pages, including HAM HF, unknown-signal investigation, ADS-B with boat GPS,
+receive-only AIS backup and satellite image capture/decoding. Boat-position
+source/transport, offline maps and stale-data behavior need integration work.
+Digital Yacht interfaces and a data path to shared consumers are
 separate later work, including duplicate-source and freshness handling.
 
 ## Phase 4 — alarms and controlled responses
