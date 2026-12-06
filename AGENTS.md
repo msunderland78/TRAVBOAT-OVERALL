@@ -125,6 +125,13 @@ boot/soak remain open. Both native/browser are again smooth by owner clarificati
 Preserve these owner decisions unless the user changes them. They are plans and
 requirements, not evidence of installed or tested hardware/software.
 
+- Radio is initialized independently as **TRAVBOAT-SDR** at `PROJECTS/SD-RADIO-AIS`.
+  The owner specifies an **RTL-SDR Blog V3** USB dongle directly attached to
+  BOATPI5, receive-only, with a future interactive website on HTTPS **9443**.
+  Follow the child's `Website-Pictures` for appearance and interaction, including
+  tuning/scanning and browser audio; their V4 label is only reference content.
+  Possible AIS/other exports remain future work. Read the child's handoff before
+  receiver work; initialization made no host changes or hardware validation.
 - ESP32 hardware: **Waveshare ESP32-S3-POE-ETH-8DI-8DO**. Its eight digital
   outputs use transistor stages. Use the selected model's documentation and
   resource links; external relay/contactors require their own interface design.

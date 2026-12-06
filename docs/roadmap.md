@@ -37,7 +37,11 @@ duplicate-track import/deletion issue. See its
 - [ ] Initialize each application's own repository and baseline when its work begins.
 
 Navigation was initialized on 2026-12-04 as `TRAVBOAT-NAVSOFT`; its supplied Gitea
-URL is registered. The other five repositories remain to be initialized/registered.
+URL is registered. Radio was initialized on 2026-12-06 as `TRAVBOAT-SDR`, with
+its Gitea URL, V3 USB receiver and planned HTTPS 9443 entry registered. Four
+repositories remain to be initialized/registered. Radio's next work is a bounded
+host/receiver inventory and current ARM64 backend/audio research, followed by a
+single receive-to-browser proof; see its [roadmap](../PROJECTS/SD-RADIO-AIS/docs/roadmap.md).
 
 ## Phase 1 — inventory and host baseline
 
@@ -80,8 +84,10 @@ using the same service. Resolve AIS source priority with the radio project.
 
 For radio/AIS, use [RTL-SDR.com](https://www.rtl-sdr.com/) for research and confirm
 the specified Digital Yacht AIS-6000 against the manufacturer's AIT6000 model.
-Inventory its interfaces and prove a data path to shared consumers alongside
-the SDR receiver/decoder proof, including duplicate-source and freshness handling.
+First inventory the owner's USB-attached RTL-SDR Blog V3 on BOATPI5 and develop
+its receive-only HTTPS 9443 tuning/scanning/audio proof against the supplied
+pictures. Digital Yacht interfaces and a data path to shared consumers are
+separate later work, including duplicate-source and freshness handling.
 
 ## Phase 4 — alarms and controlled responses
 
@@ -103,14 +109,14 @@ only after the core system's capacity and document retrieval are established.
 | --- | --- |
 | Ubuntu | Owner reports BOATPI5 runs Server 26.04; verify actual image/architecture/kernel, Docker/Compose versions, and update policy. |
 | Pi | Boot/data storage, cooling, power protection, attached interfaces, and physical recovery access. |
-| Git | Five remaining child URLs/initializations, branch preferences, and project licensing; navigation has its independent Gitea scaffold on main. |
+| Git | Four remaining child URLs/initializations, branch preferences, and project licensing; navigation and SDR have independent Gitea repositories on main. |
 | Network | Physical NIC names, switch trunk, VLAN IDs, subnets, DNS, multicast behavior, and WAN access method. |
 | Certificates | Issuing CA and trust distribution for the Pi, containers, and client browsers. |
 | Documents | Initial source set, privacy, storage volume, OCR/search needs, maintenance workflow. |
 | NMEA 2000 | Waveshare ESP32-S3-POE-ETH-8DI-8DO board revision, firmware/toolchain, CAN/backbone connection, power/PoE, digital I/O assignments and external switching interfaces, source inventory, Signal K mappings, and permitted transmission. |
 | Navigation | Deploy/evaluate both OpenCPN and qtVlm; review the supplied Webtop guide, ARM64 packaging, graphics/session behavior, chart licenses, input adapters, and browser presentation. |
 | Radar | Exact Quantum model/firmware, MFD relationship, Exodus Radar/mayara compatibility, Signal K integration, VLAN adaptation, and portal access. |
-| SDR/AIS | Confirm Digital Yacht AIS-6000/AIT6000 model and connection path; receiver/antenna inventory, simultaneous modes, AIS source/alarm priority, and recording retention. |
+| SDR/AIS | V3 USB receiver and HTTPS 9443 are selected; verify identity/driver/antenna, ARM64 backend, audio transport, TLS/login, receiver arbitration and retention. Separately confirm Digital Yacht AIS-6000/AIT6000 model/path and AIS source/alarm priority. |
 | Electrical | Cerbo GX MK3 firmware/image settings, connected Victron equipment, Pi integration interface, circuit map, existing flows, and control rules for 12, 24, and 48 V DC and 120/240 V AC. |
 | Portal | Users/roles, preferred visual style, TV browser/device, units, themes, and WAN control permissions. |
 | Integration | Shared Signal K host/deployment, adapter transports/plugins, endpoints/access, source priority, historical storage, alarm ownership, and retention. |

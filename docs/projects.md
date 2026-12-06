@@ -1,8 +1,9 @@
 # Initial application scopes
 
 All six workspace directories are retained. Navigation has an independent
-repository and isolated desktop proof; the other five remain planned. The first
-BOATPI5 inventory is recorded; application/hardware acceptance remains open.
+repository and running bench; radio now has an independent scaffold, while the
+other four remain planned. The first BOATPI5 inventory is recorded;
+application/hardware acceptance remains open.
 
 ## Documents — `PROJECTS/DOCUMENT-REPO`
 
@@ -168,6 +169,20 @@ Document bandwidth, heading/position dependencies, control ownership, and loss o
 signal behavior before integrating the portal.
 
 ## Radio — `PROJECTS/SD-RADIO-AIS`
+
+Initialized on 2026-12-06 as
+[TRAVBOAT-SDR](https://gitea.sundesign.local:3500/sundema/TRAVBOAT-SDR), with
+[README](../PROJECTS/SD-RADIO-AIS/README.md) and
+[handoff](../PROJECTS/SD-RADIO-AIS/docs/handoff.md). The owner specifies an
+**RTL-SDR Blog V3**, receive-only, directly USB-attached to BOATPI5. The required
+application entry is HTTPS **9443**, with interactive tuning/scanning and audio
+to the browser device's speakers. Supplied `Website-Pictures` define the visual
+and interaction target; their V4/example-system labels do not identify this
+hardware. Possible AIS and other decoded-data sharing remains future work.
+No receiver inspection, software deployment or live feed occurred at initialization.
+Backend, ARM64 versions/licenses, antenna, receiver arbitration, TLS/login and
+network bindings remain to be verified or selected. The parent coordinates
+shared host/NGINX/portal integration; application code belongs to the child.
 
 [RTL-SDR.com](https://www.rtl-sdr.com/) is a selected research source across the
 SDR scope. Use its articles and tutorials to discover receivers, software,

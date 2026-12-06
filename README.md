@@ -117,6 +117,13 @@ research source and include the specified Digital Yacht AIS hardware. See the
 [radio project scope](docs/projects.md#radio--projectssd-radio-ais) for references,
 the model-name clarification, and integration work.
 
+The SDR child is initialized as **TRAVBOAT-SDR**. Its owner-reported RTL-SDR
+Blog **V3** is USB-attached directly to BOATPI5. The target is a receive-only,
+interactive website on HTTPS **9443** with tuning/scanning, browser audio and
+possible decoded-data exports, following its supplied `Website-Pictures`.
+This is a [source/documentation scaffold](PROJECTS/SD-RADIO-AIS/README.md), not a
+deployed radio service; USB/reception and runtime choices remain unverified.
+
 ## Repository boundaries
 
 This repository owns the Pi/Ubuntu setup, network design, shared Compose and
@@ -128,7 +135,9 @@ Gitea repositories inside `PROJECTS/`.
 repository.** Child repositories are not submodules. Navigation is initialized
 independently at
 [TRAVBOAT-NAVSOFT](https://gitea.sundesign.local:3500/sundema/TRAVBOAT-NAVSOFT),
-with its URL recorded in the registry; the other five URLs remain unset. Cloning
+and radio independently at
+[TRAVBOAT-SDR](https://gitea.sundesign.local:3500/sundema/TRAVBOAT-SDR),
+with both URLs recorded in the registry; the other four URLs remain unset. Cloning
 this parent does not clone applications; `make bootstrap` creates missing workspace
 directories without populating or synchronizing them.
 

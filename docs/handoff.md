@@ -1,5 +1,36 @@
 # Session handoff
 
+## SDR initialization — 2026-12-06
+
+At the owner's request, `PROJECTS/SD-RADIO-AIS` is initialized independently as
+`TRAVBOAT-SDR` on `main`, targeting the supplied Gitea URL in the registry.
+The [child handoff](../PROJECTS/SD-RADIO-AIS/docs/handoff.md) records its README,
+AGENTS, source/deployment/config folders, requirements, roadmap, source catalog,
+checks and shared CODEX/Matthew commit attribution. The parent still ignores all
+of `PROJECTS/`; no submodule or nested application files were added here.
+
+Owner requirements are RTL-SDR Blog **V3**, USB-attached directly to BOATPI5,
+receive-only, and an interactive website on HTTPS **9443** following the supplied
+12 design pictures. Tuning/scanning, audio to the browser device and potential
+AIS/other decoded exports are the intended scope. Pictured V4/system data are
+references, not this installation. The Digital Yacht AIS-6000/likely AIT6000
+question remains separate. USB/reception, antenna, backend, permissions,
+audio transport and SDR TLS/login/network design remain open.
+
+This milestone made no BOATPI5 connection or service changes. Navigation remains
+at its stopping point below, with feeds disabled. Next SDR work is a bounded
+read-only host/receiver inventory and current ARM64 backend research. The registry,
+README, scopes, roadmap and instructions now reflect SDR; four children still
+await independent initialization.
+
+Child `make check` passes, including all 13 original reference hashes, source
+links, JSON, exclusions and shell syntax. Parent `make check` passes for six
+registry entries and four existing tests; whitespace checks pass in both repos.
+Child commit `5380b24a78bf3054921942c3a20c437494d9fab5` was pushed normally and
+confirmed as Gitea `main`, with a clean worktree and required CODEX/Matthew
+attribution. This parent metadata/closeout commit is synchronized separately;
+compare local HEAD with Gitea `main` for the current parent synchronization state.
+
 ## Navigation stopping point — 2026-12-05
 
 The owner requested a clean stopping point for OpenCPN. The working installation
