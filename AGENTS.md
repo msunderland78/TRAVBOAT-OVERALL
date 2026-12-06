@@ -23,6 +23,16 @@ changes in the repository that owns them.
 
 ## Navigation continuation checkpoint
 
+**Owner stopping point — 2026-12-05:** OpenCPN work is paused with the working
+bench left available. The child README/AGENTS/handoff capture the final setup;
+resume only the next owner-selected task. qtVlm remains on hold. Do not start an
+unattended burn-in, restart/redeploy just to resume, or mark incomplete software/
+boat gates accepted. Final read-only checks found both containers healthy and
+navigation, HTTPS, credentials, native socket and SMB active/enabled. The child
+records 12 Shared ENC catalogs, verified RNC extraction and ENC/raster groups;
+download defaults are unchanged. See the
+[closeout](PROJECTS/OpenCPN-qtVlm/docs/handoff.md#opencpn-stopping-point--2026-12-05).
+
 Current network selection is child `online-20261205` / `navigation-online.yaml`,
 using unchanged fast-web settings/images. The owner explicitly requests normal
 internet access behind the upstream firewall. A normal outbound Docker bridge on

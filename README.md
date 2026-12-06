@@ -24,6 +24,12 @@ name `TRAVCTY-BOAT` can differ from the repository name.
 
 ## Resuming work
 
+**OpenCPN is at the owner's stopping point.** Its working bench remains
+available; further work waits for the next selected task, and qtVlm stays on
+hold. The [child closeout](PROJECTS/OpenCPN-qtVlm/docs/handoff.md#opencpn-stopping-point--2026-12-05)
+captures access, runtime, files/charts, verified behavior and deferred issues.
+No unattended burn-in has started; full software/boat acceptance remains open.
+
 OpenCPN now has normal outbound internet as requested. The `online-20261205`
 profile fixes Chart Downloader's former DNS/default-route failure, retaining the
 existing images and inbound access protections. See
@@ -41,15 +47,18 @@ instructions and the established hardware/integration choices. Detailed scopes
 and source links live in [project notes](docs/projects.md); the
 [roadmap](docs/roadmap.md) tracks implementation work.
 
-Continue OpenCPN work in
+When the owner resumes OpenCPN, work in
 `PROJECTS/OpenCPN-qtVlm` using its
 [saved checklist](PROJECTS/OpenCPN-qtVlm/docs/handoff.md#next-session-checklist):
 the checkpoint now covers route editing/restarts, a GPX speed workaround,
 isolated chart startup, display resizing and the private HTTPS browser path.
 The child has login/trust references, mobile results and retained rollback setup.
 Clean host reboot now passes; bench certificates run through December 31, 2028.
-Current work covers files/objects and a disposable restore drill, with an observed
-duplicate-track import/deletion issue recorded in the child. The owner handles
+Files/objects and the disposable restore drill now have evidence, with an observed
+duplicate-track import/deletion issue recorded in the child. Chart Downloader
+uses one Shared ENC library across 12 catalogs; the legacy RNC collection is
+extracted/indexed and optional raster display uses saved chart groups. The final
+download-default recheck passes. The owner handles
 chart preferences/coverage and defers further access/VPN checks.
 Do not repeat completed route tests or start qtVlm while it is on hold.
 

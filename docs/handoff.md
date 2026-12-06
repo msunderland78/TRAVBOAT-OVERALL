@@ -1,5 +1,36 @@
 # Session handoff
 
+## Navigation stopping point — 2026-12-05
+
+The owner requested a clean stopping point for OpenCPN. The working installation
+is left available, with development/testing paused until the next selected task.
+qtVlm remains on hold. No unattended burn-in, navigation integration or further
+recovery exercise is scheduled. The child
+[final handoff](../PROJECTS/OpenCPN-qtVlm/docs/handoff.md#opencpn-stopping-point--2026-12-05),
+README, AGENTS, workbook, roadmap and operator/deployment records are reconciled.
+
+Fresh read-only checks found desktop/web containers healthy with unchanged
+identities/start times and zero restarts; navigation, HTTPS, credentials, native
+socket and SMB are active/enabled. Selected runtime remains `online-20261205`
+with the existing images and access policies. No service/runtime changes were
+made at closeout, and all navigation inputs/replay/outputs remain off.
+
+The child's final chart inventory is 12 catalogs sharing one ENC destination,
+3,481 unique stored bases, 3,413 indexed ENCs and 2,106 indexed RNCs. Download
+defaults are unchanged after chart-group creation. ENC only / Raster only groups
+allow quick switching; ENC only is selected. Existing RNC archives/manifests,
+private credentials/evidence and backups retain their documented paths.
+
+Deferred work includes burn-in, broad acceptance, final-service recovery/WAN-loss
+tests, full archive/upgrade rollback, known chart/object workflow issues and
+eventual synthetic then live navigation data. The earlier full preboot backup
+predates later web/SMB/network/chart changes; no new full archive was created.
+This is a usable bench pause, not completed boat commissioning. Earlier progress
+and next-step entries are historical where superseded by this stopping point.
+Both repository checks and whitespace checks pass; the child records the scoped
+test results and optional-dependency skips. Each repository is committed/synced
+independently under the established Codex/Matthew attribution policy.
+
 ## Navigation RNC extraction follow-up
 
 The owner's `NOAA_RNC.zip` is now extracted on BOATPI5 into the existing Finder

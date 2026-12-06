@@ -1,5 +1,12 @@
 # Roadmap and open decisions
 
+Navigation reached an owner-requested stopping point on 2026-12-05. OpenCPN's
+working bench remains available, development/testing is paused, and qtVlm stays
+on hold until the owner selects the next task. The
+[child closeout](../PROJECTS/OpenCPN-qtVlm/docs/handoff.md#opencpn-stopping-point--2026-12-05)
+records shared ENC defaults, verified RNC extraction, optional raster groups and
+the deferred acceptance/recovery/data work. No unattended soak is running.
+
 Encrypted Finder exchange is implemented under
 [ADR 0008](decisions/0008-navigation-exchange-smb.md), with actual Mac transfers,
 permission/authentication/source checks and independent service restart/reconnect.
