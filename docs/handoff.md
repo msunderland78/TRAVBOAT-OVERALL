@@ -1,5 +1,25 @@
 # Session handoff
 
+## SDR squelch controls fix — 2026-12-06
+
+Selected child release is `aircraft-controls-20261206`, API **0.5.1** / radio
+**0.5.0**. The owner reported audible Aircraft output, then a nonworking squelch
+Apply control. An earlier diagnostic session retained ownership; the child now
+provides explicit **Take control & apply settings**, preserving carrier/timer,
+and shows applied versus draft settings. Only API was recreated; radio,
+gateway/navigation runtime IDs and host/network/access policies are preserved.
+Before-controls selectors and an online SQLite backup retain rollback.
+
+Thirty software tests pass; Chromium proves actual squelch 30/0 closes/opens the
+gate on 119.850 MHz without changing carrier or extending the timer, with audio
+reconnection. Firefox/WebKit check handoff UI without RF commands. Source/Compose/
+NGINX and health checks pass. See [child operations](../PROJECTS/SD-RADIO-AIS/docs/operations/aircraft.md)
+and [evidence](../PROJECTS/SD-RADIO-AIS/docs/testing/2026-12-06-aircraft.md#squelch-control-handoff-fix).
+The owner should reload once; final test state is 119.850 MHz AM, open squelch,
+with a 30-minute duration. Do not run more automatic RF tests while they listen.
+Clear aircraft speech remains an open acceptance question.
+Child commit: `5e89b3dce67dc95032d4e95dd6d487ccc6250795`.
+
 ## SDR Aircraft Voice / DCA — 2026-12-06
 
 The owner selected Aircraft Radio and supplied five DCA/Potomac examples, with

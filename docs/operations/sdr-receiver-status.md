@@ -125,3 +125,14 @@ backup. The same local IPC/receiver arbitration and idle recovery apply.
 See [child operations](../../PROJECTS/SD-RADIO-AIS/docs/operations/aircraft.md)
 and [AM decision](../../PROJECTS/SD-RADIO-AIS/docs/decisions/0005-aircraft-am.md).
 Gateway, Wi-Fi, TLS/login, navigation and all marine feeds are preserved.
+
+
+The subsequent controls fix selects `aircraft-controls-20261206`, API 0.5.1 /
+unchanged radio 0.5.0. Only the API container was recreated; source selection
+changed via protected `service.env`, with its API image in `runtime.env`.
+Both previous selectors are retained with `.before-controls`, plus an online
+SQLite backup. The API recovery heartbeat idled acquisition as designed; the
+119.850 MHz test carrier was explicitly restored afterward. Radio, gateway and
+navigation runtime IDs/start times/images/restart counts are unchanged; all
+containers are healthy and parent units active. Squelch Apply now allows explicit
+control takeover without changing the carrier/timer. No shared policy changed.
