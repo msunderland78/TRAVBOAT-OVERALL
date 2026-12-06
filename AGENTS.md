@@ -21,7 +21,7 @@ do not add submodules, nested repository contents, or forced additions here.
 Read an application's own instructions before changing it. Commit and synchronize
 changes in the repository that owns them.
 
-## SDR foundation checkpoint — 2026-12-06
+## SDR Home status checkpoint — 2026-12-06
 
 The owner authorized starting the SDR implementation plan. All eleven page shells,
 login, presets/preferences, USB-presence metadata and synthetic audio now run on
@@ -33,8 +33,20 @@ Preserve the owner-requested direct self-signed leaf/browser bypass (expiry
 2029-01-02 UTC), with their existing internal CA later. The SDR login must match
 the BOATPI5 username/sudo password; it is a separate app hash requiring coordinated
 rotation. Do not place that password in images, arguments, logs or Compose env.
-Gateway/API have no USB or Docker socket. The default DVB binding remains;
-receiver setup, live radio, GPS and exports have not started. The owner hears the
+Gateway/API have no USB or Docker socket. The owner now selects **working Home
+status before Marine VHF**. The child has added a third non-root receiver
+container that opens only the selected dongle and publishes real tuner/gain/clock
+identity and health. Refresh reads cached observations without reopening USB.
+Read [ADR 0011](docs/decisions/0011-sdr-receiver-device-ownership.md) and
+[receiver host operations](docs/operations/sdr-receiver-status.md). The parent
+owns exact-serial udev permissions and a five-second resolver that releases only
+this device's DVB interface and maps its current USB node. Preserve `usbfs`
+userspace ownership and the unrelated Realtek CDC ACM device. Stop the resolver
+timer before deliberately stopping the receiver. The child's bias-tee-off patch
+must remain; no EEPROM was written and voltage was not physically measured.
+Selected release is `home-status-20261206`. Receiver/browser stale recovery and
+exclusive access pass; acquisition, surveys, live radio, GPS and exports remain
+unimplemented. Physical hotplug/host boot and RF acceptance remain open. The owner hears the
 synthetic tone; physical-browser acceptance and the remaining child gates are
 still open. Navigation was not restarted or changed by this milestone.
 
@@ -156,11 +168,11 @@ requirements, not evidence of installed or tested hardware/software.
   decoding and image display. GPS source/transport and exports remain unconfigured.
   The child now has an implementation plan: build all eleven page shells first,
   then owner-selected modules independently while accepted features stay usable.
-  Compose/NGINX/Python API/radio/optional jobs are proposed, not deployed. The
-  owner confirms the dongle is unused and authorizes its SDR setup/testing,
+  NGINX/Python API and the status-only radio container now run; optional jobs
+  remain planned. The owner confirms the dongle is unused and authorizes its SDR setup/testing,
   including releasing the observed default DVB claim. Initial SDR HTTPS uses a
   self-signed server certificate and browser bypass through December 2028
-  (proposed expiry 2029-01-02 UTC); the owner's existing internal CA comes later.
+  (installed expiry 2029-01-02 UTC); the owner's existing internal CA comes later.
   Do not create a new CA or require client trust installation for that phase.
   This scoped browser exception does not change Git/SSH verification or navigation
   TLS. The parent owns SDR host bindings/certificate/USB/boot integration; the

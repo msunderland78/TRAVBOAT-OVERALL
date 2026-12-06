@@ -83,16 +83,21 @@ The [child foundation](../PROJECTS/SD-RADIO-AIS/docs/operations/foundation.md)
 runs a dedicated NGINX gateway on private HTTPS 9443 and an unpublished Python
 API. Parent [ADR 0010](decisions/0010-sdr-private-foundation.md) owns binding,
 source policy, certificate/settings files, boot service and metadata-only USB
-observation. The child owns application images/Compose and proxy routes. Single-
-owner receiver and optional offline worker services remain planned. Navigation's
+observation. The child owns application images/Compose and proxy routes. Its
+single-owner receiver now supplies actual Home identity/readiness without sample
+acquisition. Parent [ADR 0011](decisions/0011-sdr-receiver-device-ownership.md)
+adds exact-serial permissions, scoped DVB release and USB-node reconciliation;
+the API reads receiver observations through a read-only state mount. Optional
+offline workers, acquisition and decoder integration remain planned. Navigation's
 NGINX/backend TLS and normal outbound network remain unchanged.
 
 The initial direct self-signed certificate/browser bypass covers all December
 2028 (expiry 2029-01-02 UTC); the owner's internal CA will follow. No new CA or
 client trust installation is required; automated/Git/SSH verification remains.
 The independent SDR app login matches the owner's BOATPI5 username/sudo password;
-rotation requires updating both. The default DVB binding is unchanged, although
-the unused dongle is authorized for setup/testing. GPS, AIS exports and shared
+rotation requires updating both. Only the selected dongle's default DVB binding
+was released; another Realtek CDC ACM device remains unchanged. The receiver
+has no network or shared marine-data endpoint. GPS, AIS exports and shared
 marine consumers remain a separate disabled integration boundary.
 
 ## Interface expectations

@@ -39,12 +39,12 @@ duplicate-track import/deletion issue. See its
 Navigation was initialized on 2026-12-04 as `TRAVBOAT-NAVSOFT`; its supplied Gitea
 URL is registered. Radio was initialized on 2026-12-06 as `TRAVBOAT-SDR`, with
 its Gitea URL, V3 USB receiver and planned HTTPS 9443 entry registered. Four
-repositories remain to be initialized/registered. Radio now has research, a
-scoped read-only USB/host observation and an implementation plan. Its next
-implementation milestone is the full eleven-page shell with independent module
-states, synthetic browser audio and owner-requested self-signed certificate
-bypass; selected live modules follow shared receiver setup. Parent deployment
-bindings/certificates/USB startup remain to implement. See its
+repositories remain to be initialized/registered. Radio now has research, an
+implementation plan and deployed eleven-page website with synthetic audio and
+owner-requested self-signed certificate bypass. Live Home identity/readiness now
+uses a dedicated receiver container and parent-owned exact-device permissions/
+reconciliation. The owner selects Home feedback before Marine VHF. Acquisition,
+physical reconnect/boot and selected live modules remain open. See its
 [roadmap](../PROJECTS/SD-RADIO-AIS/docs/roadmap.md).
 
 ## Phase 1 — inventory and host baseline
@@ -89,9 +89,11 @@ using the same service. Resolve AIS source priority with the radio project.
 For radio/AIS, use [RTL-SDR.com](https://www.rtl-sdr.com/) for research and confirm
 the specified Digital Yacht AIS-6000 against the manufacturer's AIT6000 model.
 The eleven-page HTTPS 9443 foundation is now deployed, with presets, local login,
-USB metadata and synthetic audio. Finish physical-browser feedback, then validate
-the shared receiver and selected live modules, prioritizing Marine VHF/weather.
-Actual RF acquisition, antenna and library/mode validation remain open. The child's
+synthetic audio and live Home USB/tuner/gain/clock/version status. Exact-device
+ownership and stale/browser recovery pass. Finish Home feedback before Marine
+VHF, then validate acquisition and selected live modules; Marine VHF/weather
+remain priorities. Physical hotplug/boot, antenna and RF/mode validation remain
+open. The child's
 [website guide](../PROJECTS/SD-RADIO-AIS/docs/website-guide.md) records all eleven
 pages, including HAM HF, unknown-signal investigation, ADS-B with boat GPS,
 receive-only AIS backup and satellite image capture/decoding. Boat-position
@@ -126,7 +128,7 @@ only after the core system's capacity and document retrieval are established.
 | NMEA 2000 | Waveshare ESP32-S3-POE-ETH-8DI-8DO board revision, firmware/toolchain, CAN/backbone connection, power/PoE, digital I/O assignments and external switching interfaces, source inventory, Signal K mappings, and permitted transmission. |
 | Navigation | Deploy/evaluate both OpenCPN and qtVlm; review the supplied Webtop guide, ARM64 packaging, graphics/session behavior, chart licenses, input adapters, and browser presentation. |
 | Radar | Exact Quantum model/firmware, MFD relationship, Exodus Radar/mayara compatibility, Signal K integration, VLAN adaptation, and portal access. |
-| SDR/AIS | V3 USB receiver and HTTPS 9443 are selected; website foundation deployed; finish device/browser acceptance, verify tuner/antenna/library, live audio, receiver arbitration and capture retention. Separately confirm Digital Yacht AIS-6000/AIT6000 model/path and AIS source/alarm priority. |
+| SDR/AIS | V3 USB receiver and HTTPS 9443 are selected; website and Home receiver identity/readiness deployed; finish Home feedback, physical reconnect/boot, acquisition, antenna, live audio, task arbitration and capture retention. Separately confirm Digital Yacht AIS-6000/AIT6000 model/path and AIS source/alarm priority. |
 | Electrical | Cerbo GX MK3 firmware/image settings, connected Victron equipment, Pi integration interface, circuit map, existing flows, and control rules for 12, 24, and 48 V DC and 120/240 V AC. |
 | Portal | Users/roles, preferred visual style, TV browser/device, units, themes, and WAN control permissions. |
 | Integration | Shared Signal K host/deployment, adapter transports/plugins, endpoints/access, source priority, historical storage, alarm ownership, and retention. |

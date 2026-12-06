@@ -69,7 +69,7 @@
         }
       ],
       "proposed_portal_route": "/radio/",
-      "status": "foundation-bench"
+      "status": "receiver-status-bench"
     },
     {
       "id": "electrical",

@@ -1,0 +1,3 @@
+# Replace the serial placeholder with the inventoried identity in private host configuration.
+# Do not apply this example until the exact selected device has been verified.
+SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="0bda", ATTR{idProduct}=="2838", ATTR{serial}=="SELECTED_SERIAL", GROUP="travboat-sdr", MODE="0660"

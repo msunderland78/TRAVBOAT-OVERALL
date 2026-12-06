@@ -122,10 +122,14 @@ Blog **V3** is USB-attached directly to BOATPI5. The target is a receive-only,
 interactive website on HTTPS **9443** with tuning/scanning, browser audio and
 possible decoded-data exports, following its supplied `Website-Pictures`.
 The [website foundation](PROJECTS/SD-RADIO-AIS/README.md) now runs as NGINX and
-Python API containers with all eleven pages, local login, presets/preferences,
-USB metadata and synthetic audio. Live reception/decoders, GPS and exports remain
-disabled. The owner authorized setup/testing of the unused dongle; its default
-DVB binding remains unchanged. Follow the [implementation plan](PROJECTS/SD-RADIO-AIS/docs/implementation-plan.md)
+Python API containers with all eleven pages, local login, presets/preferences
+and synthetic audio. A third receiver container now supplies Home with actual
+USB/tuner/gain/clock status, driver versions and service health. Host health is
+also displayed. The owner selected Home before Marine VHF; Refresh does not
+reopen or retune USB. The parent released only the selected dongle's DVB claim
+and manages exact-node permissions under
+[ADR 0011](docs/decisions/0011-sdr-receiver-device-ownership.md). Acquisition,
+reception surveys, live audio/decoders, GPS and exports remain disabled. Follow the [implementation plan](PROJECTS/SD-RADIO-AIS/docs/implementation-plan.md)
 for selected live modules after shared receiver validation. Initial HTTPS uses a
 direct self-signed leaf/browser bypass, expiring 2029-01-02 UTC; the owner's
 existing internal CA follows later. The owner requests the BOATPI5 username/sudo

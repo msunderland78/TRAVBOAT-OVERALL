@@ -37,6 +37,19 @@ class HostStatusTest(unittest.TestCase):
             self.assertEqual(result["usb"], [])
             self.assertEqual(result["source"], "sysfs metadata only")
 
+    def test_host_values_preserve_units_and_missing_observations(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / "uptime").write_text("1234.56 2400.00")
+            (root / "loadavg").write_text("0.25 0.5 1.25 1/200 321")
+            (root / "meminfo").write_text("MemTotal: 2048 kB\nMemAvailable: 1024 kB\n")
+            (root / "temp").write_text("43000")
+            (root / "type").write_text("cpu-thermal")
+            data = probe.host_observation(root, root)
+            self.assertEqual(data["uptime_seconds"], 1234)
+            self.assertEqual(data["memory_available_bytes"], 1048576)
+            self.assertEqual(data["temperature_c"], 43)
+
 
 if __name__ == "__main__":
     unittest.main()

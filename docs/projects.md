@@ -1,7 +1,7 @@
 # Initial application scopes
 
 All six workspace directories are retained. Navigation has an independent
-repository and running bench; radio now has an independent scaffold, while the
+repository and running bench; radio has a website and receiver status bench, while the
 other four remain planned. The first BOATPI5 inventory is recorded;
 application/hardware acceptance remains open.
 
@@ -180,8 +180,12 @@ to the browser device's speakers. Supplied `Website-Pictures` define the visual
 and interaction target; their V4/example-system labels do not identify this
 hardware. Possible AIS and other decoded-data sharing remains future work.
 The website foundation is now deployed: NGINX/Python Compose services, eleven
-responsive page shells, local login, presets/preferences, metadata-only USB
-status and synthetic browser audio. Radio/decoder services remain future work.
+responsive page shells, local login, presets/preferences and synthetic browser
+audio. A third receiver container now supplies actual Home identity/readiness,
+including tuner/gains/clocks/versions. Home also displays host health and marks
+stale readings unavailable. The owner selected Home before Marine VHF. Refresh
+reads cached state without reopening USB; acquisition/surveys/decoders remain
+future work.
 The [implementation plan](../PROJECTS/SD-RADIO-AIS/docs/implementation-plan.md)
 allows independently selected sections; unfinished pages keep honest disabled
 controls. Marine VHF/weather remain priorities.
@@ -191,9 +195,12 @@ owner's existing CA later. The SDR app account matches BOATPI5's username/sudo
 password at the owner's request and requires separate password rotation.
 [ADR 0010](decisions/0010-sdr-private-foundation.md) records parent-owned private
 bindings, TLS/startup and metadata timer; child code owns the application.
-Navigation's existing services are unchanged. The RTL2838 descriptor/default
-DVB binding is observed, but antenna, userspace library, RF acquisition and
-receiver arbitration remain unverified. No GPS/AIS feed is enabled.
+[ADR 0011](decisions/0011-sdr-receiver-device-ownership.md) adds exact-device
+permissions and scoped DVB release/reconciliation. The pinned userspace library
+opens the receiver and rejects a competing open; stale/recovery checks pass.
+Navigation and the other Realtek CDC ACM device remain unchanged. Antenna, RF
+acquisition, task arbitration and physical hotplug/boot acceptance remain open.
+No GPS/AIS feed is enabled.
 
 The owner's detailed page clarification is captured in the child's
 [website feature guide](../PROJECTS/SD-RADIO-AIS/docs/website-guide.md), based on
@@ -241,8 +248,8 @@ interrupt an SDR-based AIS feed. Keep dedicated AIS hardware integration distinc
 from SDR reception/scanning. Separate decoded messages, audio, spectrum displays,
 and large IQ recordings. Initial SDR experiments are receive-only; document the
 AIS transponder's installation and configuration as its own hardware task.
-Initial SDR milestone: the complete website foundation with synthetic audio,
-followed by shared receiver ownership and owner-selected radio modules, measured
+The website foundation and Home identity/readiness milestone are deployed.
+Remaining shared acquisition work and owner-selected radio modules need measured
 Pi load and bounded recordings. Dedicated AIS hardware and downstream consumer
 integration are separate tasks and are not prerequisites for the SDR shell.
 

@@ -4,6 +4,10 @@
 - Status: Accepted for the website foundation; RF and marine feeds remain disabled
 - Owners: Overall repository for host integration; TRAVBOAT-SDR for the application
 
+Later [ADR 0011](0011-sdr-receiver-device-ownership.md) adds the dedicated receiver
+and exact-device host permissions for live Home identity/readiness. It supersedes
+the two-container/no-driver-change scope below; HTTPS/login policy is unchanged.
+
 ## Context
 
 The owner authorized starting the child's implementation plan: all eleven page

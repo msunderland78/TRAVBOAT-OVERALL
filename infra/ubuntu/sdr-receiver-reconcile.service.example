@@ -1,0 +1,12 @@
+[Unit]
+Description=Resolve the selected SDR USB device and reconcile its receiver container
+Requires=docker.service
+After=docker.service sdr.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /usr/local/libexec/travboat-sdr-receiver-reconcile.py
+TimeoutStartSec=60
+NoNewPrivileges=yes
+ProtectHome=yes
+PrivateTmp=yes

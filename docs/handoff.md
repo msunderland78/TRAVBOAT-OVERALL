@@ -1,5 +1,48 @@
 # Session handoff
 
+## SDR Home receiver status deployed — 2026-12-06
+
+The owner selected Home status before Marine VHF. The child now displays actual
+USB/tuner/gain/clock identity, access/owner state, versions and service health,
+plus BOATPI5 uptime, memory, load/temperature and kernel. The selected receiver
+opens once and holds exclusive access without acquiring samples. Refresh and
+page navigation read cached state. Reception surveys, voice/decoders, GPS and
+exports remain unimplemented; all eleven website routes remain usable.
+
+Read [ADR 0011](decisions/0011-sdr-receiver-device-ownership.md),
+[host operations](operations/sdr-receiver-status.md) and the
+[child handoff](../PROJECTS/SD-RADIO-AIS/docs/handoff.md). Selected source is
+`/srv/travboat-sdr/releases/home-status-20261206`. The parent now owns exact-serial
+udev permissions and an enabled five-second USB resolver/timer. It releases only
+the selected DVB interface and maps/recreates only the non-root receiver
+container. Preserve `usbfs` userspace ownership. A separate Realtek CDC ACM device
+remains unchanged; there is no global blacklist or broad USB mount. Stop the
+timer before deliberately stopping the receiver. The child retains its pinned
+driver and bias-tee-off patch; no EEPROM write or physical voltage test occurred.
+The API/gateway have no USB; the receiver has no network or Docker socket.
+
+Fourteen child tests, eight parent tests and Home checks in three browser engines
+pass. Actual competing-open rejection, receiver pause/stale/recovery and browser
+connection loss/recovery pass without reopening USB. All five SDR/navigation
+containers are healthy, with navigation IDs/start times and zero restarts
+preserved. Navigation/web/native socket/SMB remain active. No navigation service,
+certificate, feed or networking changed. SDR TLS/login/database/synthetic tone
+policy is also unchanged.
+
+This completes live Home identity/readiness, not RF acceptance. Physical USB
+reconnect, acquisition/loss, antenna suitability, receiver host boot/rollback,
+surveys and live audio remain open. Next useful work is owner Home feedback,
+then remaining acquisition work for the selected live module. Keep Home working
+as acquisition and later Marine VHF are added. No scan, soak or reboot is scheduled.
+
+Child commit **de84592c705cc046d67937001ad47a9b50dd01ac** is pushed and confirmed as Gitea
+main with CODEX author/committer, AI disclosure and Matthew co-author. The child
+worktree is clean. Parent host source/operations and registry changes synchronize
+separately; compare its HEAD with Gitea for the current revision. All six paths
+are preserved and the child tree remains ignored. Earlier checkpoints below are
+historical.
+
+
 ## SDR website foundation deployed — 2026-12-06
 
 The owner authorized starting the child's implementation plan. The eleven-page
