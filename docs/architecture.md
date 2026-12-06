@@ -10,8 +10,9 @@ with owner-requested private HTTPS added by
 TLS under [ADR 0006](decisions/0006-navigation-native-tls.md). The dedicated SDR
 website foundation is accepted under
 [ADR 0010](decisions/0010-sdr-private-foundation.md), with exact-device receiver
-status under [ADR 0011](decisions/0011-sdr-receiver-device-ownership.md). Actual
-RF acquisition and marine integration remain planned.
+status under [ADR 0011](decisions/0011-sdr-receiver-device-ownership.md). Bounded
+NFM acquisition uses local IPC under [ADR 0012](decisions/0012-sdr-local-acquisition-ipc.md).
+Received-voice acceptance and marine-data integration remain open.
 
 ## Target and ownership
 
@@ -23,9 +24,10 @@ Full host commissioning remains pending. Docker/Compose is available for suitabl
 workloads; host services may be needed for devices, multicast, or native graphics.
 NGINX is the intended HTTP entry point. A private HTTPS navigation bench entry
 is installed, alongside the independent SDR entry on private HTTPS 9443. SDR runs
-child-owned NGINX/API and an isolated receiver status container, with parent-owned
-binding, self-signed leaf, startup, host metadata and exact-device USB permissions/
-reconciliation. The receiver holds one dongle without acquiring samples. The general portal and full host
+child-owned NGINX/API and an isolated receiver/DSP container, with parent-owned
+binding, self-signed leaf, startup, host metadata, protected IPC directory and
+exact-device USB permissions/reconciliation. The receiver holds one dongle and
+acquires only on explicit, bounded tasks. The general portal and full host
 commissioning remain open.
 
 The overall repository owns integration, shared infrastructure, the portal

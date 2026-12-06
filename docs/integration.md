@@ -84,11 +84,15 @@ runs a dedicated NGINX gateway on private HTTPS 9443 and an unpublished Python
 API. Parent [ADR 0010](decisions/0010-sdr-private-foundation.md) owns binding,
 source policy, certificate/settings files, boot service and metadata-only USB
 observation. The child owns application images/Compose and proxy routes. Its
-single-owner receiver now supplies actual Home identity/readiness without sample
+single-owner receiver supplies Home identity/readiness and bounded NFM
 acquisition. Parent [ADR 0011](decisions/0011-sdr-receiver-device-ownership.md)
-adds exact-serial permissions, scoped DVB release and USB-node reconciliation;
-the API reads receiver observations through a read-only state mount. Optional
-offline workers, acquisition and decoder integration remain planned. Navigation's
+adds exact-serial permissions, scoped DVB release and USB-node reconciliation.
+The API reads receiver observations through a read-only state mount and uses a
+protected Unix socket for commands/PCM under
+[ADR 0012](decisions/0012-sdr-local-acquisition-ipc.md). Browser control is
+operator-authenticated with explicit task takeover; one MP3 encoder serves up to
+four listeners. API/receiver recovery returns idle. Optional offline workers,
+other radio modes and decoder integration remain planned. Navigation's
 NGINX/backend TLS and normal outbound network remain unchanged.
 
 The initial direct self-signed certificate/browser bypass covers all December

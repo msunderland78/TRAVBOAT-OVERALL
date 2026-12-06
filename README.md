@@ -125,12 +125,15 @@ The [website foundation](PROJECTS/SD-RADIO-AIS/README.md) now runs as NGINX and
 Python API containers with all eleven pages, local login, presets/preferences
 and synthetic audio. A third receiver container now supplies Home with actual
 USB/tuner/gain/clock status, driver versions and service health. Host health is
-also displayed. The owner selected Home before Marine VHF; Refresh does not
-reopen or retune USB. The parent released only the selected dongle's DVB claim
-and manages exact-node permissions under
-[ADR 0011](docs/decisions/0011-sdr-receiver-device-ownership.md). Acquisition,
-reception surveys, live audio/decoders, GPS and exports remain disabled. Follow the [implementation plan](PROJECTS/SD-RADIO-AIS/docs/implementation-plan.md)
-for selected live modules after shared receiver validation. Initial HTTPS uses a
+also displayed. After approving Home, the owner selected Marine VHF. Live NFM
+tuning, U.S. channels, scan/seek/stop, task handover, spectrum/activity and shared
+browser audio are now deployed for testing. Intelligible voice/coverage acceptance
+remains open; Refresh/page navigation never reopen or retune USB. Parent
+[ADR 0011](docs/decisions/0011-sdr-receiver-device-ownership.md) owns exact-device
+USB permissions; [ADR 0012](docs/decisions/0012-sdr-local-acquisition-ipc.md) adds
+protected local control/PCM IPC. Home survey, full-band sweep, other modules,
+GPS and exports remain unfinished. Follow the child
+[implementation plan](PROJECTS/SD-RADIO-AIS/docs/implementation-plan.md). Initial HTTPS uses a
 direct self-signed leaf/browser bypass, expiring 2029-01-02 UTC; the owner's
 existing internal CA follows later. The owner requests the BOATPI5 username/sudo
 password for the independent SDR app login. Parent [ADR 0010](docs/decisions/0010-sdr-private-foundation.md)

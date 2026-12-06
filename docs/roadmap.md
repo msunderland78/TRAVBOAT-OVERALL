@@ -43,8 +43,9 @@ repositories remain to be initialized/registered. Radio now has research, an
 implementation plan and deployed eleven-page website with synthetic audio and
 owner-requested self-signed certificate bypass. Live Home identity/readiness now
 uses a dedicated receiver container and parent-owned exact-device permissions/
-reconciliation. The owner selects Home feedback before Marine VHF. Acquisition,
-physical reconnect/boot and selected live modules remain open. See its
+reconciliation. The owner approved Home and selected Marine VHF; bounded NFM
+acquisition/audio, task control and scanning are deployed. Voice/coverage,
+physical reconnect/boot and other selected modules remain open. See its
 [roadmap](../PROJECTS/SD-RADIO-AIS/docs/roadmap.md).
 
 ## Phase 1 — inventory and host baseline
@@ -90,10 +91,11 @@ For radio/AIS, use [RTL-SDR.com](https://www.rtl-sdr.com/) for research and conf
 the specified Digital Yacht AIS-6000 against the manufacturer's AIT6000 model.
 The eleven-page HTTPS 9443 foundation is now deployed, with presets, local login,
 synthetic audio and live Home USB/tuner/gain/clock/version status. Exact-device
-ownership and stale/browser recovery pass. Finish Home feedback before Marine
-VHF, then validate acquisition and selected live modules; Marine VHF/weather
-remain priorities. Physical hotplug/boot, antenna and RF/mode validation remain
-open. The child's
+ownership and stale/browser recovery pass. Home was approved; Marine VHF now
+has bounded acquisition/audio, channel scanning and task handover. Validate
+received voice and refine VHF before the next owner-selected module; weather
+remains a priority. Physical hotplug/boot, antenna/coverage, sustained load and
+other RF modes remain open. The child's
 [website guide](../PROJECTS/SD-RADIO-AIS/docs/website-guide.md) records all eleven
 pages, including HAM HF, unknown-signal investigation, ADS-B with boat GPS,
 receive-only AIS backup and satellite image capture/decoding. Boat-position
@@ -128,7 +130,7 @@ only after the core system's capacity and document retrieval are established.
 | NMEA 2000 | Waveshare ESP32-S3-POE-ETH-8DI-8DO board revision, firmware/toolchain, CAN/backbone connection, power/PoE, digital I/O assignments and external switching interfaces, source inventory, Signal K mappings, and permitted transmission. |
 | Navigation | Deploy/evaluate both OpenCPN and qtVlm; review the supplied Webtop guide, ARM64 packaging, graphics/session behavior, chart licenses, input adapters, and browser presentation. |
 | Radar | Exact Quantum model/firmware, MFD relationship, Exodus Radar/mayara compatibility, Signal K integration, VLAN adaptation, and portal access. |
-| SDR/AIS | V3 USB receiver and HTTPS 9443 are selected; website and Home receiver identity/readiness deployed; finish Home feedback, physical reconnect/boot, acquisition, antenna, live audio, task arbitration and capture retention. Separately confirm Digital Yacht AIS-6000/AIT6000 model/path and AIS source/alarm priority. |
+| SDR/AIS | V3 USB receiver and HTTPS 9443 are selected; website/Home and first Marine VHF acquisition/audio/scan/control deployed; finish intelligible voice/coverage, physical reconnect/boot, sustained load and capture retention. Separately confirm Digital Yacht AIS-6000/AIT6000 model/path and AIS source/alarm priority. |
 | Electrical | Cerbo GX MK3 firmware/image settings, connected Victron equipment, Pi integration interface, circuit map, existing flows, and control rules for 12, 24, and 48 V DC and 120/240 V AC. |
 | Portal | Users/roles, preferred visual style, TV browser/device, units, themes, and WAN control permissions. |
 | Integration | Shared Signal K host/deployment, adapter transports/plugins, endpoints/access, source priority, historical storage, alarm ownership, and retention. |

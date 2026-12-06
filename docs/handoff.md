@@ -1,5 +1,46 @@
 # Session handoff
 
+## SDR Marine VHF deployed — 2026-12-06
+
+The owner approved Home and selected Marine VHF. The child now runs bounded NFM
+acquisition, U.S. channels, scan/seek/stop, explicit control takeover, live spectrum/
+activity and shared browser audio. Voice/coverage acceptance remains open. Home
+continues to show live task and receiver/host status. See the
+[child handoff](../PROJECTS/SD-RADIO-AIS/docs/handoff.md) and
+[VHF validation](../PROJECTS/SD-RADIO-AIS/docs/testing/2026-12-06-vhf.md).
+
+Selected source is `/srv/travboat-sdr/releases/vhf-20261206`, API/radio 0.3.0.
+Parent [ADR 0012](decisions/0012-sdr-local-acquisition-ipc.md) records the added
+root:10001 mode-2770 local IPC directory/socket 0660. Radio remains networkless,
+exact-device-only and non-root; limits are 1.5 CPUs/256 MiB/48 PIDs. Parent host
+service/resolver source, gateway/TLS/login policy and SQLite schema are unchanged.
+The pre-VHF selectors retain Home source/images. Recovery returns idle; no RF
+autostart, unattended scan, soak, host reboot or navigation restart was requested.
+
+Twenty-one child tests and eight parent tests pass. Actual IQ/MP3, retune/Stop,
+control contention/takeover, scan progression, API restart and receiver kill with
+scoped idle recovery pass. Four listeners share one encoder; a fifth is rejected.
+Chromium/Firefox/WebKit playback works across Home/VHF navigation and retuning.
+Thirty-six deployed runtime files match reviewed local sources; Compose/NGINX
+validation passes. All five containers are healthy and navigation container
+IDs/start times/restart counts remain unchanged; SDR/navigation units are active.
+
+Owner-reported antenna is the supplied telescopic elements, about 3–4 feet each,
+with the boat system presently about five miles from water. CH 16 was quiet in
+a short test. A bounded weather-frequency comparison found stronger signals at
+162.450/162.550 MHz; no intelligible weather speech is established and its page
+remains unfinished. Next useful work is owner listening feedback, then VHF
+refinement or the next selected module. Full-band sweep/Home survey, physical
+Safari/iOS, USB hotplug, host boot/power loss, full rollback, sustained load and
+hardware transport-loss measurement remain open. GPS/AIS/Signal K exports stay off.
+The first owner Start attempt exposed an old open browser shell loading a new
+VHF panel. A full Firefox reload restored controls and showed Playing live NFM
+on CH 16 with squelch 0. The owner confirms hearing live hiss with squelch open; recognizable voice
+remains unconfirmed. Leave their bounded listening task alone. Future upgrade procedures require a full browser reload.
+Verified child Gitea `main`: `0aeb71a255cbc1aa38c46d12ca1789bd72887be1` (VHF implementation
+and owner-confirmed live hiss).
+Earlier checkpoints below are historical.
+
 ## SDR Home receiver status deployed — 2026-12-06
 
 The owner selected Home status before Marine VHF. The child now displays actual

@@ -3,7 +3,7 @@
 Installed 2026-12-06 under [ADR 0011](../decisions/0011-sdr-receiver-device-ownership.md).
 The website's private HTTPS/login/storage policy remains in the
 [foundation record](sdr-private-foundation.md). The child owns the
-[current runtime and validation record](../../PROJECTS/SD-RADIO-AIS/docs/operations/home-status.md).
+[current runtime and validation record](../../PROJECTS/SD-RADIO-AIS/docs/operations/vhf.md).
 
 ## Current files and services
 
@@ -25,18 +25,28 @@ The website's private HTTPS/login/storage policy remains in the
 - `/var/lib/travboat-sdr/radio-state/status.json` is written by container UID
   10002 and mounted read-only by the API. The directory is 0755, file 0644.
 
-Selected source is `/srv/travboat-sdr/releases/home-status-20261206`, selected
+Selected source is `/srv/travboat-sdr/releases/vhf-20261206`, selected
 through private `service.env`; `runtime.env` selects the versioned API/radio
 images and state paths. The receiver uses child `compose.receiver.yaml` plus
 the generated exact-device override. API/gateway still have no USB access.
-The receiver has no network, read-only root, no capabilities, 0.5 CPU/128 MiB/
-32-PID limits and bounded logs. No host-wide SDR package or module blacklist
+The receiver has no network, read-only root, no capabilities, 1.5 CPU/256 MiB/
+48-PID limits and bounded logs. No host-wide SDR package or module blacklist
 was installed. `usbfs` is expected while the receiver owns the USB interface.
 
 Home reports the live identity and readiness of the opened receiver. A current
 heartbeat is not evidence of acquisition. API observations expire after twelve
-seconds; host metadata expires after ninety. Actual RF, reception surveys and
-all marine exports remain disabled. Browser refresh reads cached files only.
+seconds; host metadata expires after ninety. Actual VHF NFM acquisition is now
+available through explicit, time-bounded commands. Reception surveys, other
+modules and all marine exports remain disabled. Refresh reads cached files only.
+
+The parent provisioned `/var/lib/travboat-sdr/ipc` root:10001 mode 2770 for the
+child's `receiver.sock` mode 0660. API/radio mount this directory; radio has group
+10001 plus its exact USB group. There is no new network endpoint. API still has
+no USB/Docker socket; radio still has no network or host credentials. The child
+owns the protocol/validation/PCM encoding. See [ADR 0012](../decisions/0012-sdr-local-acquisition-ipc.md).
+Command audit is bounded at 256 KiB plus two backups in radio-state. API heartbeat
+loss or restart returns RF to idle; recovery never automatically resumes listening.
+Website Stop ends acquisition, without stopping the container or host resolver.
 
 ## Deliberate stop, upgrade and rollback
 
@@ -67,16 +77,27 @@ certificate and inbound policy were unchanged. The child has a pre-change online
 database backup. Full rollback/physical hotplug/host boot are procedures still
 awaiting acceptance, not completed tests.
 
+The immediate pre-VHF selectors `runtime.env.before-vhf` and
+`service.env.before-vhf` retain the Home release/images. Child
+[VHF operations](../../PROJECTS/SD-RADIO-AIS/docs/operations/vhf.md) describe that
+rollback; no schema/credential/certificate change accompanies VHF.
+
 ## Evidence and remaining work
 
 Parent `make check` passes eight tests including exact selector, absence,
 ambiguity and host-unit conversion fixtures. Child checks pass fourteen tests
-and three browser engines. Actual USB busy rejection, pause/stale/recovery and
-browser connection loss pass without acquiring samples. Both navigation
+and three browser engines at the Home checkpoint; current VHF adds seven child
+tests (21 total), actual sampling/MP3, retune/Stop, four listeners/one encoder,
+controller conflict/takeover, scan progression, API restart and radio kill/recovery
+to idle. The earlier USB busy rejection, pause/stale/recovery and browser
+connection-loss checks remain recorded in the child's Home validation. Both navigation
 containers retain their IDs/start times and zero restarts; navigation/web/native
 socket/SMB remain active. No navigation deployment or feed was changed.
 
 Raw evidence, actual serial/node details and screenshots remain in the child's
-ignored `local/validation/home-status/`. Identity/readiness is the current Home
-milestone. Acquisition, physical reconnection, antenna/coverage, receiver boot,
-RF surveys, voice and downstream AIS/GPS integration remain separate work.
+ignored `local/validation/home-status/` and `local/validation/vhf/`. The first VHF
+implementation is deployed, with voice/coverage acceptance open. Physical
+reconnection, receiver boot/power loss, full rollback, sustained load, RF surveys
+and downstream AIS/GPS integration remain separate work. Read-only closeout found
+all five containers healthy, navigation identities/start times/restarts unchanged,
+and SDR/navigation units active.

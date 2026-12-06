@@ -69,7 +69,7 @@
         }
       ],
       "proposed_portal_route": "/radio/",
-      "status": "receiver-status-bench"
+      "status": "vhf-bench"
     },
     {
       "id": "electrical",

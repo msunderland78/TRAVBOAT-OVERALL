@@ -183,9 +183,11 @@ The website foundation is now deployed: NGINX/Python Compose services, eleven
 responsive page shells, local login, presets/preferences and synthetic browser
 audio. A third receiver container now supplies actual Home identity/readiness,
 including tuner/gains/clocks/versions. Home also displays host health and marks
-stale readings unavailable. The owner selected Home before Marine VHF. Refresh
-reads cached state without reopening USB; acquisition/surveys/decoders remain
-future work.
+stale readings unavailable. The owner approved Home and selected Marine VHF.
+Live NFM, U.S. channel choices, scan/seek/stop, control handover, current-passband
+spectrum/activity and browser MP3 are deployed for testing. Refresh/page navigation
+read cached state without reopening or retuning USB. Intelligible received voice,
+surveys/full-band sweep and other modules remain open.
 The [implementation plan](../PROJECTS/SD-RADIO-AIS/docs/implementation-plan.md)
 allows independently selected sections; unfinished pages keep honest disabled
 controls. Marine VHF/weather remain priorities.
@@ -198,9 +200,11 @@ bindings, TLS/startup and metadata timer; child code owns the application.
 [ADR 0011](decisions/0011-sdr-receiver-device-ownership.md) adds exact-device
 permissions and scoped DVB release/reconciliation. The pinned userspace library
 opens the receiver and rejects a competing open; stale/recovery checks pass.
-Navigation and the other Realtek CDC ACM device remain unchanged. Antenna, RF
-acquisition, task arbitration and physical hotplug/boot acceptance remain open.
-No GPS/AIS feed is enabled.
+Navigation and the other Realtek CDC ACM device remain unchanged.
+[ADR 0012](decisions/0012-sdr-local-acquisition-ipc.md) adds protected local IPC
+without new ports or USB access in the API. Bounded acquisition, browser audio,
+task arbitration and scoped idle recovery pass. Antenna/voice/coverage, physical
+hotplug/boot and sustained-load acceptance remain open. No GPS/AIS feed is enabled.
 
 The owner's detailed page clarification is captured in the child's
 [website feature guide](../PROJECTS/SD-RADIO-AIS/docs/website-guide.md), based on
@@ -248,8 +252,8 @@ interrupt an SDR-based AIS feed. Keep dedicated AIS hardware integration distinc
 from SDR reception/scanning. Separate decoded messages, audio, spectrum displays,
 and large IQ recordings. Initial SDR experiments are receive-only; document the
 AIS transponder's installation and configuration as its own hardware task.
-The website foundation and Home identity/readiness milestone are deployed.
-Remaining shared acquisition work and owner-selected radio modules need measured
+The website foundation, Home status and first Marine VHF implementation are deployed.
+Remaining operational gates and owner-selected radio modules need measured
 Pi load and bounded recordings. Dedicated AIS hardware and downstream consumer
 integration are separate tasks and are not prerequisites for the SDR shell.
 
