@@ -192,6 +192,11 @@ selected Weather after moving upstairs: all seven NOAA carriers, browser audio,
 scan/seek and bounded channel comparison now run in release 0.4.0. Strong
 162.450/162.550 MHz carriers pass; the owner confirms clear continuous weather
 speech on WX5 / 162.450 MHz. See [weather validation](../PROJECTS/SD-RADIO-AIS/docs/testing/2026-12-06-weather.md).
+The owner next selected Aircraft Voice using five DCA/Potomac frequencies. AM
+reception, U.S. 25 kHz direct/step selection, presets, scan/seek/stop and shared
+audio now run in release 0.5.0; see
+[Aircraft evidence](../PROJECTS/SD-RADIO-AIS/docs/testing/2026-12-06-aircraft.md).
+Intelligible aircraft speech, 8.33 kHz channel mapping and ADS-B remain open.
 The [implementation plan](../PROJECTS/SD-RADIO-AIS/docs/implementation-plan.md)
 allows independently selected sections; unfinished pages keep honest disabled
 controls. Marine VHF/weather remain priorities.

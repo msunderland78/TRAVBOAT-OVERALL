@@ -3,7 +3,7 @@
 Installed 2026-12-06 under [ADR 0011](../decisions/0011-sdr-receiver-device-ownership.md).
 The website's private HTTPS/login/storage policy remains in the
 [foundation record](sdr-private-foundation.md). The child owns the
-[current runtime and validation record](../../PROJECTS/SD-RADIO-AIS/docs/operations/weather.md).
+[current runtime and validation record](../../PROJECTS/SD-RADIO-AIS/docs/operations/aircraft.md).
 
 ## Current files and services
 
@@ -114,3 +114,14 @@ The owner's move is followed by a verified recent boot, Wi-Fi default route,
 all five healthy containers and active parent units. Weather comparison and
 browser playback pass, and the owner confirms clear continuous WX5 weather
 speech. Other operational gates remain qualified in the child validation.
+
+## Aircraft AM update — 2026-12-06
+
+Selected child release is `aircraft-20261206`, API/radio 0.5.0. AM adds no
+container, host unit, USB permission, network port or driver. API/radio images
+were replaced; protected `runtime.env.before-aircraft` and
+`service.env.before-aircraft` retain Weather selectors, with an online SQLite
+backup. The same local IPC/receiver arbitration and idle recovery apply.
+See [child operations](../../PROJECTS/SD-RADIO-AIS/docs/operations/aircraft.md)
+and [AM decision](../../PROJECTS/SD-RADIO-AIS/docs/decisions/0005-aircraft-am.md).
+Gateway, Wi-Fi, TLS/login, navigation and all marine feeds are preserved.

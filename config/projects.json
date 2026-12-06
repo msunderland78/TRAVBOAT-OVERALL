@@ -69,7 +69,7 @@
         }
       ],
       "proposed_portal_route": "/radio/",
-      "status": "vhf-weather-bench"
+      "status": "voice-bench"
     },
     {
       "id": "electrical",

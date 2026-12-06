@@ -139,7 +139,10 @@ tuning, U.S. channels, scan/seek/stop, task handover, spectrum/activity and shar
 browser audio are now deployed for testing. The owner then selected Weather:
 seven NOAA carriers, scan/seek and bounded channel comparison are deployed as
 0.4.0; see [weather evidence](PROJECTS/SD-RADIO-AIS/docs/testing/2026-12-06-weather.md).
-The owner confirms clear continuous WX5 weather speech; CH 16 voice and broader
+Aircraft Voice now adds AM, five DCA/Potomac examples, direct U.S. 25 kHz tuning,
+presets and scanning in release 0.5.0. See
+[Aircraft evidence](PROJECTS/SD-RADIO-AIS/docs/testing/2026-12-06-aircraft.md).
+The owner confirms clear continuous WX5 weather speech; aircraft/CH 16 voice and broader
 coverage acceptance remain open; Refresh/page navigation never reopen or retune USB. Parent
 [ADR 0011](docs/decisions/0011-sdr-receiver-device-ownership.md) owns exact-device
 USB permissions; [ADR 0012](docs/decisions/0012-sdr-local-acquisition-ipc.md) adds

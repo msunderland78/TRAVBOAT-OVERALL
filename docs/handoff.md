@@ -1,5 +1,33 @@
 # Session handoff
 
+## SDR Aircraft Voice / DCA — 2026-12-06
+
+The owner selected Aircraft Radio and supplied five DCA/Potomac examples, with
+a reported listening location about three miles west of DCA. Child release
+`aircraft-20261206`, API/radio 0.5.0, adds AM through the existing receiver/MP3
+path. U.S. 25 kHz direct/step selection, presets and scanning are available;
+Weather/VHF retain NFM. No new container, USB permission, driver, port or host
+service is introduced. Protected before-aircraft selectors and an online database
+backup retain the Weather rollback path. Navigation/gateway/network/TLS/login
+remain unchanged; all marine data exports remain disabled.
+
+Software tests pass (27), native ARM64 images build, and five RF carriers were
+tuned in confirmed AM. Short observations showed activity on 119.850/124.700;
+ATIS 132.650 was weaker than weather. Chromium live audio, AM↔NFM handover,
+navigation, step-selection, Stop and mobile layout checks pass. Firefox/WebKit
+listener-only checks pass; final source/Compose/NGINX audit and service health
+pass, with gateway/navigation runtimes unchanged. See
+[child operations](../PROJECTS/SD-RADIO-AIS/docs/operations/aircraft.md) and
+[validation](../PROJECTS/SD-RADIO-AIS/docs/testing/2026-12-06-aircraft.md).
+Potomac Approach 119.850 MHz was left on a 30-minute timer with squelch open for
+the owner's listening feedback; do not resume automated retuning while they
+listen. Intelligible aircraft speech remains to confirm. 8.33 kHz labels,
+adjustable filters and ADS-B are not implemented by this milestone.
+Child Gitea main is verified at `256e32d370858239af3dab9fb530f253d526ac1e`,
+with CODEX author/committer and the owner co-author trailer.
+Earlier checkpoints below are historical; Aircraft work supersedes the earlier
+instruction to leave the Weather task undisturbed.
+
 ## Upstairs boot and SDR Weather — 2026-12-06
 
 The owner moved BOATPI5 upstairs and requested weather radio. A recent boot,

@@ -38,7 +38,7 @@ automatic failover or assume
 plugging Ethernet in switches management back. Temporary controller changes
 were restored; credentials and raw evidence remain private.
 
-## SDR Marine VHF and Weather checkpoint — 2026-12-06
+## SDR voice listening checkpoint — 2026-12-06
 
 The owner authorized starting the SDR implementation plan. All eleven page shells,
 login, presets/preferences, USB-presence metadata and synthetic audio now run on
@@ -66,7 +66,12 @@ this device's DVB interface and maps its current USB node. Preserve `usbfs`
 userspace ownership and the unrelated Realtek CDC ACM device. Stop the resolver
 timer before deliberately stopping the receiver. The child's bias-tee-off patch
 must remain; no EEPROM was written and voltage was not physically measured.
-Selected release is `weather-20261206`, API/radio 0.4.0. Parent provisions the
+The owner then selected Aircraft Voice with five DCA/Potomac frequencies and
+reports a location about three miles west of DCA. Release `aircraft-20261206`,
+API/radio 0.5.0, adds AM through the same receiver/audio path. Direct U.S. 25 kHz
+selection, presets and scanning are enabled; 8.33 kHz mapping and ADS-B remain
+unfinished. See [child Aircraft operations](PROJECTS/SD-RADIO-AIS/docs/operations/aircraft.md).
+Intelligible aircraft speech remains to confirm. Parent provisions the
 root:10001 mode-2770 IPC directory, with socket 0660, under
 [ADR 0012](docs/decisions/0012-sdr-local-acquisition-ipc.md). Radio remains
 networkless, exact-device-only and capability-free; limits are 1.5 CPU/256 MiB.
