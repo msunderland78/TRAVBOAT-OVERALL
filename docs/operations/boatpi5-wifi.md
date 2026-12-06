@@ -1,9 +1,47 @@
 # BOATPI5 Wi-Fi assessment and address continuity
 
-Date: 2026-12-06. Status: hardware/scan and isolated configuration checks pass;
-the owner's WPA3 fast-transition SSID does **not** associate with the current
-Pi software/driver combination. No persistent network change has been applied.
+Date: 2026-12-06. Status: the owner's replacement SSID passes 5 GHz WPA2-Personal
+association, isolated DHCP/gateway checks and a Wi-Fi-only active/backup bond
+probe. The original WPA3 fast-transition SSID still has the failure recorded
+below. No persistent network change or production-address migration is applied.
 The overall repository owns host networking; SDR owns the motivating radio work.
+
+## Replacement SSID validated
+
+The owner supplied a new SSID/password after the FT-SAE failure. Its observed
+security is **WPA2-Personal/CCMP**, not WPA3; the probe used `WPA-PSK` with PMF
+optional. Do not describe this successful connection as WPA3 or FT validation.
+Exact credentials and SSID remain in private storage.
+
+Three bounded checks pass on the actual onboard radio:
+
+1. Standalone association completes on **5180 MHz/channel 36**, reporting
+   `key_mgmt=WPA2-PSK`, CCMP, approximately **−46 dBm**, 80 MHz width and a
+   reported 390 Mbit/s link rate. The link rate is not measured throughput.
+2. With only the Wi-Fi radio temporarily moved into a separate Linux network
+   namespace, DHCP supplies an address in the expected VLAN 5 subnet. All four
+   gateway pings return through `wlan0`, with no Ethernet interface available
+   inside that namespace. The gateway's MAC also matches the one observed on
+   wired VLAN 5. RTT is approximately 7.6–155.8 ms in this short probe.
+3. A second isolated namespace uses `wlan0` as the sole member of an
+   active/backup `bond0`, with active MAC policy and 100 ms carrier monitoring.
+   The normal supplicant command associates without an extra bridge argument;
+   DHCP on `bond0` and four of four gateway pings pass. RTT is approximately
+   9.0–117.6 ms. This proves Wi-Fi membership/traffic in the bond, not wired
+   failover, failback, roaming, throughput or application-session continuity.
+
+DHCP release packets were sent after both namespace probes. Temporary units,
+bond, namespaces, credentials and extracted `iw` files were removed; `wlan0`
+was restored to the host. The production IPv4 address and Ethernet routes did
+not change. Standalone association briefly created an automatic IPv6 link-local
+address; no production IPv6 address/default route was configured by the probe.
+All five app/navigation container IDs/start times are unchanged, health is
+healthy, restart counts are zero and parent units remain active.
+
+No persistent Wi-Fi connection is enabled yet. The next step is the reviewed
+production bond/address migration and actual wired-to-wireless testing below.
+The original FT-SAE incompatibility no longer blocks testing this replacement
+network, but ordinary WPA3-SAE remains untested.
 
 ## Purpose and existing network
 
@@ -27,7 +65,7 @@ not implied. Verify the AP actually bridges to the same broadcast domain and
 allows the required local/routed access; SSID visibility does not prove that.
 See the [SSID/VLAN mapping explanation](https://documentation.meraki.com/Wireless/Design_and_Configure/Configuration_Guides/Client_Addressing_and_Bridging/VLAN_Tagging_on_MR_Access_Points).
 
-## Observed hardware and authentication
+## Initial hardware and FT-SAE authentication findings
 
 | Item | Observed result |
 | --- | --- |
@@ -67,12 +105,12 @@ are relevant background, not validated fixes for this Ubuntu installation.
 The latter's upstream patch changes D-Bus reporting, not this standalone
 FT-selection gate. No kernel, firmware or supplicant package was replaced.
 
-The next useful comparison is an AP offering ordinary WPA3-SAE on VLAN 5,
+The initial proposed comparison was an AP offering ordinary WPA3-SAE on VLAN 5,
 either alongside FT-SAE or on a separate SSID without mandatory FT. That keeps
-WPA3 and required management-frame protection. The owner has been asked which
-AP option is available; no AP configuration change has been made. If the AP
-must remain unchanged, investigate a supported Pi-side FT fix before proposing
-a package/driver replacement. Do not assume plain SAE has passed yet.
+WPA3 and required management-frame protection. The owner instead supplied the
+replacement WPA2 network tested above. No AP setting was changed by the agent.
+If FT remains a requirement, investigate a supported Pi-side fix before
+proposing a package/driver replacement. Do not assume plain SAE has passed yet.
 
 ## Keeping the existing address
 
@@ -111,8 +149,10 @@ Ethernet primary, active MAC policy, five gratuitous ARPs and 100 ms link
 monitoring. Generated configuration contains `Bond=bond0` on both members,
 `PrimarySlave=true` on Ethernet and SAE/required PMF for Wi-Fi. See
 [Netplan's reference](https://netplan.readthedocs.io/en/stable/netplan-yaml/).
-This proves configuration generation only. No bond exists on the live host,
-and actual association while enslaved, failover, failback and boot are untested.
+This proves configuration generation only. The subsequent isolated Wi-Fi-only
+bond probe above establishes association/DHCP/gateway traffic while enslaved.
+No production bond exists on the host; wired failover, failback and boot remain
+untested.
 Carrier monitoring alone also does not prove gateway reachability.
 
 If this specific Wi-Fi driver cannot operate reliably as a bond member, a
@@ -123,14 +163,16 @@ during association or failover; measure interruption and browser recovery.
 
 ## Implementation and validation gates
 
-1. Resolve authentication and prove `wpa_state=COMPLETED`, selected 5 GHz
-   frequency, SAE/FT-SAE and PMF on the actual Pi. Confirm the installation's
-   regulatory country before setting one; the current global domain is `00`.
+1. Authentication on the replacement WPA2 SSID now passes. Preserve its actual
+   security settings; a future WPA3 change needs separate SAE/PMF validation.
+   Confirm the installation's regulatory country before setting one; the
+   current global domain is `00`.
    An association test does not prove fast roaming between access points.
-2. Verify AP VLAN mapping, client isolation and reachability. Use a separate
-   temporary, non-conflicting address or an isolated test path, with explicit
-   source/interface checks so replies cannot silently use Ethernet. Do not
-   assign the production address simultaneously to wired and wireless links.
+2. Isolated DHCP and gateway reachability now pass on the expected VLAN 5
+   subnet. Still verify client isolation and inbound/routed application access.
+   Retain explicit source/interface checks so replies cannot silently use
+   Ethernet. Do not assign the production address simultaneously to wired
+   and wireless links.
 3. Review all Netplan inputs, service address/interface dependencies, DNS,
    firewall rules, Docker bindings and startup ordering. Prepare a parent-owned
    configuration and backup/restore procedure. Keep credentials in root-only
@@ -162,7 +204,8 @@ not retuned or stopped by these network checks.
 After the probes, all five SDR/navigation containers are healthy with zero
 restart counts, and their parent units/timers/socket are active. Private raw
 evidence and probe helpers are in the SDR checkout's ignored
-`local/validation/wifi/` and `local/dev/wifi-*.py`. The Wi-Fi credential is in
-ignored mode-0600 `local/access/wifi.json`; never add it or debug logs to Git.
-Connection to the owner's SSID, Wi-Fi application reachability, failover and
-third-floor reception remain open.
+`local/validation/wifi/` and `local/dev/wifi-*.py`. Replacement results use the
+`boatpi-*` names, including association, path, bond and service snapshots.
+Wi-Fi credentials are in ignored mode-0600 `local/access/wifi*.json`; never add
+them or debug logs to Git. Permanent connection, Wi-Fi application reachability,
+failover and third-floor reception remain open.

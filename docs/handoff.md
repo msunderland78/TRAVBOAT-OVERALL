@@ -1,5 +1,26 @@
 # Session handoff
 
+## Replacement Wi-Fi SSID passes — 2026-12-06
+
+The owner's new SSID advertises WPA2-Personal/CCMP and works on 5 GHz channel 36
+at approximately −46 dBm. This does not establish WPA3/FT support. Standalone
+association, an isolated DHCP lease in the expected VLAN 5 subnet and four of
+four gateway pings pass. A second network-namespace probe with `wlan0` as the
+only active/backup bond member also passes association, DHCP and gateway pings.
+See [the updated assessment](operations/boatpi5-wifi.md) for exact limits.
+
+DHCP releases were sent, namespaces/bond/probe configuration removed,
+and Wi-Fi restored to the host. Production address/routes remain on Ethernet;
+no persistent wireless configuration or production bond was installed. All five
+container IDs/start times are unchanged, healthy and zero-restart; parent units
+are active. No RF task, navigation release or host package changed.
+Next: prepare the recoverable production bond/address migration, then prove
+actual wired loss/failback and application access before moving upstairs.
+The initial assessment below is historical where superseded by this result.
+Both repositories' `make check` passes; parent includes eight passing tests.
+The child handoff is verified on Gitea `main` at
+`6b64c7b3c0a4807e358f6fc2002cd817018e892f`.
+
 ## BOATPI5 Wi-Fi assessment — 2026-12-06
 
 The owner wants to move the basement SDR receiver upstairs using their VLAN 5,

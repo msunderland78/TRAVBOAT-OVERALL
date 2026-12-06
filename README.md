@@ -25,7 +25,8 @@ name `TRAVCTY-BOAT` can differ from the repository name.
 ## Resuming work
 
 BOATPI5's proposed move upstairs over VLAN 5 Wi-Fi is under assessment.
-5 GHz scanning works; the current WPA3 fast-transition SSID fails association.
+The replacement SSID passes 5 GHz WPA2 association, DHCP/gateway checks and an
+isolated Wi-Fi bond probe; the original WPA3 fast-transition SSID failed.
 The [network assessment](docs/operations/boatpi5-wifi.md) records evidence and
 the proposed way to retain the existing IP through wired/Wi-Fi failover.
 Ethernet and running applications remain unchanged.
