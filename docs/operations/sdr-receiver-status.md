@@ -157,3 +157,19 @@ The child verified live PPM 0/+1/0, 8 kHz status and browser playback at 119.100
 AM, manual 28 dB and open squelch, then returned its task idle/unclaimed with 0 ppm.
 The owner can reload and Start from their browser. Do not perform further retunes
 while they compare reception. See [child evidence](../../PROJECTS/SD-RADIO-AIS/docs/testing/2026-12-06-aircraft-filter.md).
+
+
+## Voice waterfall update — 2026-12-06
+
+Selected child release is `waterfall-20261206`, API 0.5.3 / unchanged radio 0.5.2.
+The waterfall is a browser display of existing FFT snapshots. No additional USB,
+IPC, radio image, network listener or host service was added. Only API was
+recreated; the API heartbeat recovery rule stops reception until an explicit
+Start command. The owner was told to reload and restart their listening task.
+
+Protected `/etc/travboat/sdr/{runtime.env,service.env}.before-waterfall` and an
+online SQLite backup retain the prior source/API image selection. The resolver
+timer was paused during the API update and restored afterward. Rollback restores
+those selectors and recreates API only; it has not been exercised. Retain the
+radio image `travboat/sdr-radio:aircraft-filter-20261206` and its current USB map.
+See [child waterfall operations](../../PROJECTS/SD-RADIO-AIS/docs/operations/aircraft.md#waterfall).

@@ -1,5 +1,31 @@
 # Session handoff
 
+## SDR voice waterfall — 2026-12-06
+
+Selected child release is **`waterfall-20261206`, API 0.5.3 / radio 0.5.2**.
+The owner requested a waterfall around the tuned frequency. Aircraft, Marine
+VHF and Weather now show two minutes of browser-local FFT snapshot history,
+with display span/color/Pause/Clear controls. These controls do not tune RF or
+change audio. Existing ~1 Hz snapshots / 1.5 kHz spacing remain unchanged;
+higher-resolution/continuous streaming is separate future work.
+
+33 child software tests and offline Chromium/Firefox/WebKit waterfall behavior
+checks pass. Actual HTTPS page/navigation/390-pixel layout checks pass with no
+receiver commands; the receiver was idle, so actual live-row acceptance remains
+pending. Source audit (38 files), Compose/NGINX and all container/unit health
+checks pass. Parent `make check` passes (14 tests). Only API was recreated;
+radio, gateway and navigation IDs/start times/restarts remain unchanged.
+
+The existing API recovery rule stopped acquisition. Immediately before deployment
+the owner was listening to WX1 / 162.550 MHz, automatic gain, open squelch, PPM 0.
+They were asked to reload Weather and Start again; no diagnostic client claimed
+the receiver. Do not automatically retune to validate the graph. Protected
+`.before-waterfall` selectors and online database backup retain rollback;
+shared host/network/TLS/login/USB policies and the receiver image are unchanged.
+See [child evidence](../PROJECTS/SD-RADIO-AIS/docs/testing/2026-12-06-waterfall.md).
+Child commit: `ec23cbde1a8e6b5fabe4d28585c9e1823d319fba`.
+Earlier checkpoints below are historical.
+
 ## SDR aircraft filter/calibration refinement — 2026-12-06
 
 Selected child release is **`aircraft-filter-20261206`, API/radio 0.5.2**.
