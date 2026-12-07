@@ -1,5 +1,39 @@
 # Session handoff
 
+## SDR owner stopping point: aviation working — 2026-12-06
+
+The owner confirms aviation radio is now working and requests stopping for today
+after the documentation handoff. Clear WX5 weather speech was already confirmed.
+Resume only the next owner-selected task; leave the working services, settings
+and existing timers unchanged. No unattended tests, `rtl_test` benchmark, tuning,
+scan, soak, redeployment or host reboot is requested. Natural RF timer expiry is
+expected and must not trigger automatic listening restart.
+
+The owner purchased an **FM filter**, expected this week. Its model, response,
+connectors and reception effect are not yet recorded; it has not arrived or been
+installed/tested. Today's aviation success precedes that filter. If selected
+later, identify the actual device and record a matched before/after comparison.
+
+Read-only closeout at **22:53:32 EST / 03:53:32 UTC December 7** found Aircraft
+Voice on **119.100 MHz AM**, **8 kHz RF**, **32.8 dB manual gain**, **4 dB squelch**,
+**0 ppm saved/applied**, both RTL/tuner AGC **off**, with **323 seconds** remaining.
+Zero software queue drops were observed in that snapshot. All five SDR/navigation
+containers were healthy, with zero automatic restart counts, and all seven checked
+units active. Exact selectors still choose **`calibration-20261206`, API/radio 0.6.0**.
+These session settings do not change new-page defaults or prove every frequency's
+coverage. No RF/service/network/access/feed mutation occurred during closeout.
+
+Child README/AGENTS/handoff, Aircraft operations/validation, roadmap/module status
+and parent summaries now record the owner confirmation, filter purchase and pause.
+CH 16 voice, broader coverage/physical-browser/operational gates and unimplemented
+modules remain open. Child documentation checks and parent `make check` pass;
+there was no new RF/browser/software-test campaign. Preserve navigation's own
+paused state and the current Wi-Fi/USB/TLS/login boundaries. See
+[child closeout](../PROJECTS/SD-RADIO-AIS/docs/handoff.md) and
+[owner evidence](../PROJECTS/SD-RADIO-AIS/docs/testing/2026-12-06-aircraft.md#owner-listening-confirmation-and-closeout).
+Child commit: 6c4baf5155171e5d1b61b1062a77783d850542a4.
+Earlier checkpoints below are historical where superseded.
+
 ## SDR automated clock research — 2026-12-06
 
 The child investigated `rtl_test -p` and verified its installed ARM64 binary,

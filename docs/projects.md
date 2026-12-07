@@ -196,7 +196,10 @@ The owner next selected Aircraft Voice using five DCA/Potomac frequencies. AM
 reception, U.S. 25 kHz direct/step selection, presets, scan/seek/stop and shared
 audio now run in release 0.5.0; see
 [Aircraft evidence](../PROJECTS/SD-RADIO-AIS/docs/testing/2026-12-06-aircraft.md).
-Intelligible aircraft speech, 8.33 kHz channel mapping and ADS-B remain open.
+At the 2026-12-06 closeout the owner confirms aviation reception is working.
+An FM filter is purchased and expected this week; model/installation/evaluation
+are pending. SDR work is paused until the next owner-selected task. Broader
+coverage/browser gates, 8.33 kHz channel mapping and ADS-B remain open.
 The [implementation plan](../PROJECTS/SD-RADIO-AIS/docs/implementation-plan.md)
 allows independently selected sections; unfinished pages keep honest disabled
 controls. Marine VHF/weather remain priorities.

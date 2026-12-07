@@ -40,6 +40,15 @@ were restored; credentials and raw evidence remain private.
 
 ## SDR voice listening checkpoint — 2026-12-06
 
+**Owner stopping point:** aviation reception is now working by owner confirmation,
+and SDR work is paused for today. The child README/AGENTS/handoff record the
+working settings and remaining gates. Resume only the next owner-selected task;
+leave services/settings and existing timers unchanged. No unattended tests,
+`rtl_test` benchmark, retuning, scan, soak, redeployment or reboot is requested.
+The owner purchased an **FM filter**, expected this week; model, installation
+and benefit are not yet established. Do not attribute current success to that
+uninstalled filter. See the [child closeout](PROJECTS/SD-RADIO-AIS/docs/handoff.md).
+
 The owner authorized starting the SDR implementation plan. All eleven page shells,
 login, presets/preferences, USB-presence metadata and synthetic audio now run on
 BOATPI5 HTTPS 9443. See [ADR 0010](docs/decisions/0010-sdr-private-foundation.md),
@@ -83,7 +92,8 @@ calibrating; the owner’s example 27 ppm is not a measured setting for this V3.
 Direct U.S. 25 kHz
 selection, presets and scanning are enabled; 8.33 kHz mapping and ADS-B remain
 unfinished. See [child Aircraft operations](PROJECTS/SD-RADIO-AIS/docs/operations/aircraft.md).
-Intelligible aircraft speech remains to confirm. Parent provisions the
+The owner now confirms aviation listening works; broader coverage and remaining
+physical-browser/operational gates remain open. Parent provisions the
 root:10001 mode-2770 IPC directory, with socket 0660, under
 [ADR 0012](docs/decisions/0012-sdr-local-acquisition-ipc.md). Radio remains
 networkless, exact-device-only and capability-free; limits are 1.5 CPU/256 MiB.

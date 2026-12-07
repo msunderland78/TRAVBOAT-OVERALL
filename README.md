@@ -148,8 +148,11 @@ calibration marker. Applied PPM persists for the dongle across voice pages/resta
 Display controls include zoom/color/Pause/Clear. DNR/noise blanking are not
 implemented. See
 [Aircraft evidence](PROJECTS/SD-RADIO-AIS/docs/testing/2026-12-06-aircraft.md).
-The owner confirms clear continuous WX5 weather speech; aircraft/CH 16 voice and broader
-coverage acceptance remain open; Refresh/page navigation never reopen or retune USB. Parent
+The owner confirms clear continuous WX5 weather speech and now reports working
+aviation reception. SDR work is paused for today (2026-12-06). An owner-purchased
+FM filter is expected this week, with model, installation and evaluation pending.
+CH 16 voice and broader coverage/physical-browser acceptance remain open.
+Refresh/page navigation never reopen or retune USB. Parent
 [ADR 0011](docs/decisions/0011-sdr-receiver-device-ownership.md) owns exact-device
 USB permissions; [ADR 0012](docs/decisions/0012-sdr-local-acquisition-ipc.md) adds
 protected local control/PCM IPC. Home survey, full-band sweep, other modules,
