@@ -1,5 +1,22 @@
 # Session handoff
 
+## SDR automated clock research — 2026-12-06
+
+The child investigated `rtl_test -p` and verified its installed ARM64 binary,
+pinned library linkage/source and BOATPI5 clock synchronization using read-only
+checks. It estimates sample rate against host time, needs exclusive USB for a
+real benchmark, and is not an automatic RF calibration authority. Observed
+chrony skew was 1.032 ppm; that is not a dongle measurement. See
+[child research](../PROJECTS/SD-RADIO-AIS/docs/research/automated-clock-calibration.md).
+
+No device-owning benchmark, RF command, runtime/package change, time-service
+change or restart occurred. WX5 reception and saved 0 ppm continue under the
+existing `calibration-20261206` release. A bounded ten-minute procedure is
+documented, not started or scheduled. Parent ownership/network/navigation and
+all service selectors are unchanged. Child documentation checks and parent
+`make check` pass; code/runtime tests were not rerun for research prose.
+Child commit: f0faa7d028938504a79cb60f8d44fb899322ac13.
+
 ## SDR fine spectrum and shared PPM — 2026-12-06
 
 Selected child release: **`calibration-20261206`, API/radio 0.6.0**. The owner
