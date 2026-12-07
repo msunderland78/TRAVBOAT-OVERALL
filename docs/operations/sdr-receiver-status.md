@@ -25,7 +25,7 @@ The website's private HTTPS/login/storage policy remains in the
 - `/var/lib/travboat-sdr/radio-state/status.json` is written by container UID
   10002 and mounted read-only by the API. The directory is 0755, file 0644.
 
-Selected source is `/srv/travboat-sdr/releases/vhf-20261206`, selected
+Selected source is `/srv/travboat-sdr/releases/calibration-20261206`, selected
 through private `service.env`; `runtime.env` selects the versioned API/radio
 images and state paths. The receiver uses child `compose.receiver.yaml` plus
 the generated exact-device override. API/gateway still have no USB access.
@@ -173,3 +173,14 @@ timer was paused during the API update and restored afterward. Rollback restores
 those selectors and recreates API only; it has not been exercised. Retain the
 radio image `travboat/sdr-radio:aircraft-filter-20261206` and its current USB map.
 See [child waterfall operations](../../PROJECTS/SD-RADIO-AIS/docs/operations/aircraft.md#waterfall).
+
+## Fine spectrum and saved calibration — 2026-12-06
+
+Child API/radio 0.6.0 now supplies fine FFT data and serial-bound persisted PPM.
+The radio-owned `radio-state/calibration.json` is mode 0600; preserve it with
+application backups. It does not change EEPROM or host driver configuration.
+Source/image selectors `.before-calibration` and an online database backup retain
+the previous API 0.5.3/radio 0.5.2 runtime. Only API/radio were recreated; gateway,
+navigation, USB policy, network and access configuration remain unchanged. See
+[child operations](../../PROJECTS/SD-RADIO-AIS/docs/operations/calibration.md)
+for measurement limitations, persistence behavior and scoped rollback.

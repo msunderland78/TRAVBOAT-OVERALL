@@ -1,5 +1,36 @@
 # Session handoff
 
+## SDR fine spectrum and shared PPM — 2026-12-06
+
+Selected child release: **`calibration-20261206`, API/radio 0.6.0**. The owner
+provided two SDR# calibration photos. The child now has shared spectrum/waterfall
+zoom to ±1 kHz, true 23.4375 Hz FFT spacing, a marker/explicit PPM draft workflow,
+and serial-bound software correction persisted across voice pages and restarts.
+Display controls never tune RF; saved correction does not write EEPROM.
+
+WX5 measured about −141 Hz at 0 ppm and −23 Hz at +1. WX1 was near zero at 0,
+about +211 Hz at +1. Final baseline remains **0 ppm**; station-dependent offsets
+are unresolved and no exact absolute calibration or need for 27 ppm is claimed.
+See [child evidence](../PROJECTS/SD-RADIO-AIS/docs/testing/2026-12-06-calibration.md)
+and [operations](../PROJECTS/SD-RADIO-AIS/docs/operations/calibration.md).
+
+40 child tests, offline and actual-live three-engine browser checks, 39-file
+source audit, Compose/NGINX and resource/health checks pass. Scoped receiver
+restart proved nonzero saved correction recovery to idle and inheritance on
+explicit Start; final zero was saved/read back/backed up. Parent checks pass 14
+tests. API/radio were deployed and radio intentionally restarted once for this
+check. Gateway/navigation IDs/start times/restarts and host network/TLS/login/USB
+policy are unchanged. Protected `.before-calibration` selectors and SQLite backup
+retain rollback. Preserve radio-owned mode-0600 `radio-state/calibration.json`
+with app backups. No new parent service or integration is introduced.
+
+Final task is WX5 162.450 MHz NFM, manual 28 dB, open squelch, PPM 0, bounded to
+30 minutes. Diagnostic client logged out; owner can reload, Listen live and Take
+control & apply settings, or Start WX5 if expired. Do not automatically retune
+while they inspect. No unattended scan, soak or host reboot. Earlier checkpoints
+below are historical where superseded.
+Child commit: ba50bb4f9a204bd1a8a3668481b99d78d7495457.
+
 ## SDR voice waterfall — 2026-12-06
 
 Selected child release is **`waterfall-20261206`, API 0.5.3 / radio 0.5.2**.
