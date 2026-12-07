@@ -136,3 +136,24 @@ SQLite backup. The API recovery heartbeat idled acquisition as designed; the
 navigation runtime IDs/start times/images/restart counts are unchanged; all
 containers are healthy and parent units active. Squelch Apply now allows explicit
 control takeover without changing the carrier/timer. No shared policy changed.
+
+
+## Aircraft 8 kHz / manual gain refinement — 2026-12-06
+
+Current selected child release is `aircraft-filter-20261206`, API/radio 0.5.2.
+Both images and the protected source selector changed. AM uses 8 kHz total RF
+bandwidth, checked PPM readback and explicit RTL digital AGC off. Numeric gain
+selects manual tuner mode; new Aircraft selections default to 28 dB when supported.
+Audio leveling remains separate and DNR/noise blanking are not implemented.
+
+Protected `/etc/travboat/sdr/{runtime.env,service.env}.before-filter` and an
+online SQLite backup retain rollback to API 0.5.1 / radio 0.5.0. The resolver timer
+was paused during the scoped API/radio replacement and restarted afterward.
+All five containers are healthy and all seven checked services/timers active;
+gateway/navigation identities, start times and restart counts remain unchanged.
+No shared network, TLS/login, USB permissions, driver or marine-feed changes.
+
+The child verified live PPM 0/+1/0, 8 kHz status and browser playback at 119.100 MHz
+AM, manual 28 dB and open squelch, then returned its task idle/unclaimed with 0 ppm.
+The owner can reload and Start from their browser. Do not perform further retunes
+while they compare reception. See [child evidence](../../PROJECTS/SD-RADIO-AIS/docs/testing/2026-12-06-aircraft-filter.md).

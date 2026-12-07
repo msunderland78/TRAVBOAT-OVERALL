@@ -140,7 +140,9 @@ browser audio are now deployed for testing. The owner then selected Weather:
 seven NOAA carriers, scan/seek and bounded channel comparison are deployed as
 0.4.0; see [weather evidence](PROJECTS/SD-RADIO-AIS/docs/testing/2026-12-06-weather.md).
 Aircraft Voice now adds AM, five DCA/Potomac examples, direct U.S. 25 kHz tuning,
-presets and scanning in release 0.5.0. See
+presets and scanning. Current API/radio 0.5.2 adds the owner-selected 8 kHz AM
+filter, explicit RTL AGC off/manual-gain starting settings and checked PPM
+calibration feedback. DNR/noise blanking are not implemented. See
 [Aircraft evidence](PROJECTS/SD-RADIO-AIS/docs/testing/2026-12-06-aircraft.md).
 The owner confirms clear continuous WX5 weather speech; aircraft/CH 16 voice and broader
 coverage acceptance remain open; Refresh/page navigation never reopen or retune USB. Parent

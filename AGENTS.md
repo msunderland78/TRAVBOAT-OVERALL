@@ -68,8 +68,12 @@ timer before deliberately stopping the receiver. The child's bias-tee-off patch
 must remain; no EEPROM was written and voltage was not physically measured.
 The owner then selected Aircraft Voice with five DCA/Potomac frequencies and
 reports a location about three miles west of DCA. Current release
-`aircraft-controls-20261206`, API 0.5.1 / radio 0.5.0, includes AM through the
-same receiver/audio path and an explicit settings-control handoff. Direct U.S. 25 kHz
+`aircraft-filter-20261206`, API/radio 0.5.2, includes AM through the
+same receiver/audio path and an explicit settings-control handoff. AM now uses
+8 kHz total RF bandwidth. RTL AGC is explicitly off, numeric RF gain disables
+tuner AGC, and new Aircraft selections start at manual 28 dB when supported.
+PPM readback is checked; calibration is distinct from per-channel fine tuning.
+DNR/noise blanking remain future child work. Direct U.S. 25 kHz
 selection, presets and scanning are enabled; 8.33 kHz mapping and ADS-B remain
 unfinished. See [child Aircraft operations](PROJECTS/SD-RADIO-AIS/docs/operations/aircraft.md).
 Intelligible aircraft speech remains to confirm. Parent provisions the

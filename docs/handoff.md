@@ -1,5 +1,31 @@
 # Session handoff
 
+## SDR aircraft filter/calibration refinement — 2026-12-06
+
+Selected child release is **`aircraft-filter-20261206`, API/radio 0.5.2**.
+The owner requested 8 kHz AM bandwidth, PPM verification and manual RF gain.
+The child now publishes applied bandwidth/calibration/AGC configuration, uses a
+fixed 8 kHz AM filter and explicitly disables RTL digital AGC. Numeric gain
+selects manual tuner mode; new Aircraft selections start at 28 dB when supported.
+Separate audio leveling remains active; DNR/noise blanking are future work.
+
+33 child tests, native ARM64 builds, deployed source/Compose/NGINX and three
+browser-engine playback/layout checks pass. Live PPM 0/+1/0 at 119.100 MHz
+preserves carrier/timer and resumes audio. Absolute RF calibration and improved
+human intelligibility are not established. Zero software drops in the short
+snapshot; receiver used about half of one core/70 MiB. Parent checks pass (14).
+
+Only API/radio were recreated. Gateway/navigation identities/start times/restarts
+and shared network/TLS/login/USB policies are unchanged. The resolver timer was
+restored; all checked containers/units healthy. Protected `.before-filter`
+selectors and online database backup retain the prior runtime for rollback.
+The diagnostic task was stopped/unclaimed with PPM 0. Owner should reload/start
+from their browser; do not run further automated tuning during listening.
+See [child evidence](../PROJECTS/SD-RADIO-AIS/docs/testing/2026-12-06-aircraft-filter.md)
+and [operations](operations/sdr-receiver-status.md).
+Child commit: `5cf4391a8bf95e406a4d51a19c36e6b1ca1d3e10`.
+Earlier checkpoints below are historical.
+
 ## SDR squelch controls fix — 2026-12-06
 
 Selected child release is `aircraft-controls-20261206`, API **0.5.1** / radio
