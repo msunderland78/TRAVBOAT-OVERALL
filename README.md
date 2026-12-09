@@ -140,7 +140,7 @@ browser audio are now deployed for testing. The owner then selected Weather:
 seven NOAA carriers, scan/seek and bounded channel comparison are deployed as
 0.4.0; see [weather evidence](PROJECTS/SD-RADIO-AIS/docs/testing/2026-12-06-weather.md).
 Aircraft Voice now adds AM, five DCA/Potomac examples, direct U.S. 25 kHz tuning,
-presets and scanning. Current API/radio 0.6.0 retains the owner-selected 8 kHz AM
+presets and scanning. API/radio 0.6.0 added the owner-selected 8 kHz AM
 filter, explicit RTL AGC off/manual-gain starting settings and checked PPM
 calibration feedback. Voice pages now show a two-minute local snapshot waterfall
 with shared fine zoom down to ±1 kHz, 23.44 Hz FFT spacing and a weather
@@ -148,9 +148,17 @@ calibration marker. Applied PPM persists for the dongle across voice pages/resta
 Display controls include zoom/color/Pause/Clear. DNR/noise blanking are not
 implemented. See
 [Aircraft evidence](PROJECTS/SD-RADIO-AIS/docs/testing/2026-12-06-aircraft.md).
-The owner confirms clear continuous WX5 weather speech and now reports working
-aviation reception. SDR work is paused for today (2026-12-06). An owner-purchased
-FM filter is expected this week, with model, installation and evaluation pending.
+The owner confirms clear continuous WX5 weather speech and working aviation
+reception (2026-12-06). **Current SDR release: `voice-upgrade-20261209`,
+API/radio 0.9.0, deployed 2026-12-09.** After a Claude review of the receiver
+design, the owner selected four upgrade items; three are deployed: a converter
+headroom readout with a bounded gain measurement, a replaced squelch detector
+and an FM de-emphasis setting that is off by default. None of it has been
+measured on a real signal or heard yet; those checks are owed with the owner
+present, and AM audio work waits for an owner decision about recordings. The
+owner reports a Flamingo+ FM v2 filter and ferrite chokes fitted; their effect
+is not yet measured. See the
+[child deployment record](PROJECTS/SD-RADIO-AIS/docs/testing/2026-12-09-deployment.md).
 CH 16 voice and broader coverage/physical-browser acceptance remain open.
 Refresh/page navigation never reopen or retune USB. Parent
 [ADR 0011](docs/decisions/0011-sdr-receiver-device-ownership.md) owns exact-device

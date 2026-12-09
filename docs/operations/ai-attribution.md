@@ -48,6 +48,27 @@ Their future initialization must use the updated `templates/project/AGENTS.md`
 and README plus the parent helper or an equivalent local copy. Preserve unrelated
 upstream authorship and keep local manuals/reference archives out of the parent.
 
+## Claude-generated work — 2026-12-09
+
+The owner directed that Claude's commits carry the same joint attribution as
+Codex's. For Claude-generated work, use:
+
+- Author: `CLAUDE <noreply@anthropic.com>`
+- Committer: `CLAUDE <noreply@anthropic.com>`
+- Commit-message trailer: `AI-Generated-By: Anthropic Claude`
+- Owner trailer: `Co-authored-by: Matthew Sunderland <210285349+msunderland78@users.noreply.github.com>`
+- Claude Code's own trailer: `Co-Authored-By: Claude … <noreply@anthropic.com>`
+
+`scripts/commit-ai.sh` sets the Codex identity and is not used for Claude.
+Claude sets the identity for the single commit with the `GIT_AUTHOR_NAME`,
+`GIT_AUTHOR_EMAIL`, `GIT_COMMITTER_NAME` and `GIT_COMMITTER_EMAIL` environment
+variables and adds the trailers with `git commit --trailer`. Git configuration
+is not changed and the owner's identity is not replaced. Verify the result with
+`git log -1 --format=fuller` before pushing. The rules for mixed, human and
+upstream work above apply unchanged, with a `Co-authored-by: CLAUDE
+<noreply@anthropic.com>` trailer disclosing Claude on human-authored work.
+How GitHub displays the `noreply@anthropic.com` identity has not been checked.
+
 ## Gitea and GitHub identities
 
 The existing Gitea credential authenticates pushes as `sundema`. The author and

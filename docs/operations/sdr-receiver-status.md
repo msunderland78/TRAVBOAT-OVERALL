@@ -3,7 +3,9 @@
 Installed 2026-12-06 under [ADR 0011](../decisions/0011-sdr-receiver-device-ownership.md).
 The website's private HTTPS/login/storage policy remains in the
 [foundation record](sdr-private-foundation.md). The child owns the
-[current runtime and validation record](../../PROJECTS/SD-RADIO-AIS/docs/operations/aircraft.md).
+[current release and rollback record](../../PROJECTS/SD-RADIO-AIS/docs/operations/README.md#current-release-and-rollback).
+The selected release is `voice-upgrade-20261209`; see the
+[latest section](#voice-upgrade--2026-12-09).
 
 ## Current files and services
 
@@ -184,3 +186,32 @@ the previous API 0.5.3/radio 0.5.2 runtime. Only API/radio were recreated; gatew
 navigation, USB policy, network and access configuration remain unchanged. See
 [child operations](../../PROJECTS/SD-RADIO-AIS/docs/operations/calibration.md)
 for measurement limitations, persistence behavior and scoped rollback.
+
+## Voice upgrade — 2026-12-09
+
+Child release `voice-upgrade-20261209`, API/radio 0.9.0, was deployed by Claude
+with the owner's approval. It adds a converter headroom readout and bounded gain
+measurement, a replaced squelch detector and an Off-by-default FM de-emphasis
+setting. No parent-owned file changed: the resolver, its units, the udev rule,
+bindings, certificate, IPC directory and access policy are as before.
+
+Procedure used, following the upgrade rule above: release directory created
+from the pushed child commit and verified; both images built natively;
+online database backup; resolver timer stopped; live selectors copied to
+`runtime.env.before-voice-upgrade` and `service.env.before-voice-upgrade`; new
+selection validated with `docker compose config` and installed mode 0600; API
+recreated alone through Compose; radio recreated by removing only
+`receiver-device.signature` and running the resolver service; timer started.
+
+Result: API and radio healthy on the new images; receiver open and idle with
+the saved calibration and the bias tee locked off; resolver ready; the gateway
+and both navigation containers kept their container IDs and start times. The
+receiver was idle before and after, and no receiver command was sent. Rollback
+restores the two `.before-voice-upgrade` selectors and repeats the same two
+recreations; it is written down in the child and not exercised.
+
+Not yet observed: boot with the new selection. At the next boot `sdr.service`
+runs Compose from the new release directory and is expected to recreate the
+gateway once, as earlier release changes did. See the
+[child deployment record](../../PROJECTS/SD-RADIO-AIS/docs/testing/2026-12-09-deployment.md)
+for the checks, the DSP cost measured on the device and the limits.

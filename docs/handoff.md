@@ -1,5 +1,67 @@
 # Session handoff
 
+## SDR voice upgrade deployed — 2026-12-09
+
+At the owner's request Claude reviewed the SDR project and receiver design,
+wrote the review and a seven-item upgrade plan into the child's `CLAUDE REVIEW/`
+folder, built the owner-selected items one at a time, and, when the owner
+approved it, deployed them. The owner also asked that the whole project's
+records capture this, and stated that **`AGENTS.md` is used in place of
+`CLAUDE.md`**.
+
+**BOATPI5 now runs child release `voice-upgrade-20261209`, API/radio 0.9.0**
+(child commit `2051ba6`; records in child commit `e99f151`). It adds a converter
+headroom readout with a bounded gain measurement, a replaced squelch detector
+and FM de-emphasis as an Off-by-default setting. Upgrade item 3, AM audio, is
+not started: it needs recordings of weak transmissions, which is the owner's
+decision. Items 5–7 are to be discussed first.
+
+- Only the child's API and radio containers were recreated. The gateway and both
+  navigation containers kept their container IDs and start times. No
+  parent-owned unit, udev rule, binding, certificate, network or access setting
+  changed. No reboot.
+- The receiver was idle before and was left idle. No receiver command was sent.
+  **Nothing on this release has been measured on a real signal or heard.**
+- Rollback: protected `.before-voice-upgrade` selectors, the retained
+  `calibration-20261206` images and directory, and an online database backup.
+  Written down, not exercised.
+- Checked: container health and limits, receiver open and idle, the site through
+  the gateway with TLS verified, the three voice pages and the child's
+  eleven-page smoke runner in three browser engines against the deployed site.
+- See [receiver host operations](operations/sdr-receiver-status.md#voice-upgrade--2026-12-09)
+  and the [child deployment record](../PROJECTS/SD-RADIO-AIS/docs/testing/2026-12-09-deployment.md).
+
+**Owed, with the owner present:** a gain measurement on ATIS 132.650 and on a
+weather channel; listening on DCA Tower at squelch 3 and 6; an A/B of
+de-emphasis on a weather channel; the FM-filter with/without comparison. The
+owner reports a **Flamingo+ FM v2** filter and ferrite chokes fitted; these are
+reports, not measurements. Boot recovery with the new selection is unobserved.
+
+Recorded this session as standing policy: `AGENTS.md` in place of `CLAUDE.md`;
+the Claude commit attribution in [AI attribution](operations/ai-attribution.md);
+and the owner-approved public-key pin Claude uses to reach Gitea from the Mac
+Studio, which lacks the internal CA, in [Git notes](operations/git-and-secrets.md).
+
+### Needs the owner's attention: navigation file share is down
+
+Found while checking units, unrelated to the SDR work and **not touched**:
+`navigation-smb.service` on BOATPI5 has been failed since **06:37 EST on
+2026-12-09**. The journal shows the daily unattended upgrade replacing `dbus`
+and `libc6` at 06:36–06:37 and the share being restarted several times within
+seconds. One start aborted with a core dump while the C library was being
+replaced, and systemd then stopped retrying (`start-limit-hit`; the unit allows
+three starts a minute). The unit is still enabled, so a boot would start it. The
+Finder share has presumably been unavailable since then; that was not tested.
+`navigation.service`, the web entry, the native VNC socket and both navigation
+containers are active and healthy.
+
+Likely remedy, for the owner to authorize: `systemctl reset-failed
+navigation-smb.service` and `systemctl start navigation-smb.service`, then
+check the share from the Mac. Longer term, decide whether unattended upgrades
+should restart this unit or whether its start limit should tolerate them. The
+same upgrade replaced the host C library; long-running host services started
+before it keep the old copy until they restart. No reboot was requested or made.
+
 ## SDR owner stopping point: aviation working — 2026-12-06
 
 The owner confirms aviation radio is now working and requests stopping for today

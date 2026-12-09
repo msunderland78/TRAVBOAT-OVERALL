@@ -9,6 +9,10 @@ deployment procedures when initializing its independent repository.
 - Review and stage intended files explicitly; preserve unrelated work.
 - Codex-generated commits must have author and committer
   `CODEX <noreply@openai.com>` and the `AI-Generated-By: OpenAI Codex` trailer.
+- Claude-generated commits must have author and committer
+  `CLAUDE <noreply@anthropic.com>`, the `AI-Generated-By: Anthropic Claude`
+  trailer and the same owner co-author trailer. This file is used in place of
+  `CLAUDE.md`; do not create one.
   Include `Co-authored-by: Matthew Sunderland <210285349+msunderland78@users.noreply.github.com>`
   for owner-directed collaborative work. This policy covers every TRAVBOAT
   sub-project, including newly initialized repositories.

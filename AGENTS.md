@@ -1,5 +1,11 @@
 # Working on TRAVBOAT
 
+**`AGENTS.md` is the standing instruction file for every AI agent working in
+this project, Codex and Claude alike. The owner uses it in place of `CLAUDE.md`
+(decided 2026-12-09): do not create a separate `CLAUDE.md` here or in a child
+repository. Keep this file, each child's `AGENTS.md` and the READMEs current
+whenever state, rules or requirements change.**
+
 ## Purpose and scope
 
 This is the overall boat integration repository, `TRAVBOAT-OVERALL`. Start each
@@ -38,16 +44,40 @@ automatic failover or assume
 plugging Ethernet in switches management back. Temporary controller changes
 were restored; credentials and raw evidence remain private.
 
-## SDR voice listening checkpoint — 2026-12-06
+## SDR current state — 2026-12-09
 
-**Owner stopping point:** aviation reception is now working by owner confirmation,
-and SDR work is paused for today. The child README/AGENTS/handoff record the
-working settings and remaining gates. Resume only the next owner-selected task;
-leave services/settings and existing timers unchanged. No unattended tests,
-`rtl_test` benchmark, retuning, scan, soak, redeployment or reboot is requested.
-The owner purchased an **FM filter**, expected this week; model, installation
-and benefit are not yet established. Do not attribute current success to that
-uninstalled filter. See the [child closeout](PROJECTS/SD-RADIO-AIS/docs/handoff.md).
+BOATPI5 runs child release **`voice-upgrade-20261209`, API/radio 0.9.0**,
+deployed 2026-12-09 with the owner's approval. `calibration-20261206` (0.6.0) is
+retained for rollback through the protected `.before-voice-upgrade` selectors.
+Only the child's API and radio containers were recreated; the gateway, both
+navigation containers and every parent-owned unit, rule, binding and certificate
+are unchanged. See [receiver host operations](docs/operations/sdr-receiver-status.md#voice-upgrade--2026-12-09)
+and the [child deployment record](PROJECTS/SD-RADIO-AIS/docs/testing/2026-12-09-deployment.md).
+
+At the owner's request Claude reviewed the SDR project and receiver design and
+proposed a seven-item upgrade plan (child `CLAUDE REVIEW/`). The owner selected
+items 1–4, one at a time; items 5–7 are to be discussed first. Deployed: a
+converter headroom readout with a bounded gain measurement, a replaced squelch
+detector, and FM de-emphasis as an Off-by-default setting. Item 3 (AM audio)
+waits for the owner's decision about recording weak transmissions.
+
+**Nothing on this release has been measured on a real signal or heard.** The
+receiver was left idle. A gain measurement on ATIS and a weather channel,
+listening at squelch 3 and 6, the de-emphasis A/B and the FM-filter comparison
+are owed with the owner present. Do not start reception, measurements, scans,
+`rtl_test`, soaks, deployments or reboots without the owner asking.
+
+The owner reports a **Flamingo+ FM v2** broadcast-FM filter fitted and ferrite
+chokes on several cables (owner reports, 2026-12-09, not measurements). The
+aviation success of 2026-12-06 predates the filter.
+
+## SDR voice listening checkpoint — 2026-12-06 (historical)
+
+**Owner stopping point:** aviation reception was confirmed working by the owner
+and SDR work paused for that day. The child README/AGENTS/handoff record the
+working settings and remaining gates. The unattended-work rule above still
+stands. At that time the FM filter had been purchased but not installed; see the
+current state above. See the [child handoff](PROJECTS/SD-RADIO-AIS/docs/handoff.md).
 
 The owner authorized starting the SDR implementation plan. All eleven page shells,
 login, presets/preferences, USB-presence metadata and synthetic audio now run on
@@ -76,8 +106,9 @@ userspace ownership and the unrelated Realtek CDC ACM device. Stop the resolver
 timer before deliberately stopping the receiver. The child's bias-tee-off patch
 must remain; no EEPROM was written and voltage was not physically measured.
 The owner then selected Aircraft Voice with five DCA/Potomac frequencies and
-reports a location about three miles west of DCA. Current release
-`calibration-20261206`, API/radio 0.6.0, includes AM through the
+reports a location about three miles west of DCA. Release
+`calibration-20261206`, API/radio 0.6.0 (superseded on 2026-12-09 by
+`voice-upgrade-20261209`, 0.9.0), includes AM through the
 same receiver/audio path and an explicit settings-control handoff. AM now uses
 8 kHz total RF bandwidth. RTL AGC is explicitly off, numeric RF gain disables
 tuner AGC, and new Aircraft selections start at manual 28 dB when supported.
@@ -311,6 +342,13 @@ future work. Do not reopen settled model/voltage/runtime choices as unknowns.
   `bash scripts/commit-ai.sh -m "Message"` (or `-F message-file`). The helper
   acts on the current repository. Carry this policy into each child's own
   instructions when it is initialized. See `docs/operations/ai-attribution.md`.
+- Attribute Claude-generated work to **CLAUDE <noreply@anthropic.com>** as both
+  author and committer, with `AI-Generated-By: Anthropic Claude`, the same owner
+  `Co-authored-by` trailer, and Claude Code's own
+  `Co-Authored-By: Claude … <noreply@anthropic.com>` line. The owner directed
+  this on 2026-12-09, mirroring the Codex policy. `scripts/commit-ai.sh` is
+  Codex-specific; Claude sets the identity for the single commit through
+  `GIT_AUTHOR_*`/`GIT_COMMITTER_*` and adds trailers with `git commit --trailer`.
 - Keep the owner's Git identity available for human work. Do not globally or
   locally replace it with the AI identity, use `GITEA_EMAIL` for AI authorship,
   relabel imported/upstream commits, or label unrelated human work as AI work.

@@ -197,8 +197,16 @@ reception, U.S. 25 kHz direct/step selection, presets, scan/seek/stop and shared
 audio now run in release 0.5.0; see
 [Aircraft evidence](../PROJECTS/SD-RADIO-AIS/docs/testing/2026-12-06-aircraft.md).
 At the 2026-12-06 closeout the owner confirms aviation reception is working.
-An FM filter is purchased and expected this week; model/installation/evaluation
-are pending. SDR work is paused until the next owner-selected task. Broader
+On 2026-12-09 the owner reports a Flamingo+ FM v2 filter and ferrite chokes
+fitted; a matched with/without comparison is owed. The same day Claude reviewed
+the receiver design (child `CLAUDE REVIEW/`), the owner selected upgrade items
+1–4, and release `voice-upgrade-20261209` (API/radio 0.9.0) was deployed with
+items 1, 2 and 4: converter headroom readout and gain measurement, a replaced
+squelch detector and an Off-by-default FM de-emphasis setting. They are tested
+offline and checked idle on BOATPI5 but not yet measured on a real signal or
+heard; see the
+[deployment record](../PROJECTS/SD-RADIO-AIS/docs/testing/2026-12-09-deployment.md).
+AM audio work (item 3) waits for an owner decision on recordings. Broader
 coverage/browser gates, 8.33 kHz channel mapping and ADS-B remain open.
 The [implementation plan](../PROJECTS/SD-RADIO-AIS/docs/implementation-plan.md)
 allows independently selected sections; unfinished pages keep honest disabled

@@ -77,6 +77,19 @@ connection failure before the TLS handshake is not fixed by a CA certificate.
 Check the configured hostname/port and network path before changing trust.
 Do not work around errors using `http.sslVerify=false` or `curl -k`.
 
+## Owner's Mac Studio without the internal CA — 2026-12-09
+
+The owner's Mac Studio does not have the internal CA that issued Gitea's
+certificate, so ordinary verification fails there. The owner instructed Claude
+to trust the internal Gitea server from that workstation. Claude does so
+narrowly: each Git command pins the server's public key
+(`http.pinnedPubkey`), which authenticates the server without the CA chain, and
+passes the token through an askpass helper. Nothing is written to Git
+configuration, the keychain or the remote URL. This is an owner-approved
+exception for that one workstation and server; it is not permission to disable
+verification elsewhere. Installing the internal CA on the Mac removes the need
+for it and remains the proper fix.
+
 ## Known workstation connection issue
 
 **Normal shared-daemon access restored on 2026-12-04.** Start Codex CLI from
