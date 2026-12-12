@@ -1,5 +1,28 @@
 # Session handoff
 
+## SDR website deployed: thirteen pages — 2026-12-12
+
+At the owner's explicit request, child `marine-pages-20261212` is deployed from
+source `90e7100`, API 0.10.1 with unchanged radio 0.10.0. NAVTEX and HF Weather Fax
+are now visible as disabled inbox/gallery previews; RF/decoder setup remains
+deferred. Only API was recreated. Radio, gateway and both navigation containers,
+parent units/timers/bindings/certificates and saved account data remain unchanged.
+Receiver stayed idle; no receiver command or recording was requested. The existing
+failed navigation SMB unit was not touched.
+
+Native ARM64 smoke, verified HTTPS and thirteen-route Chromium/Firefox/WebKit
+checks passed, including phone/tablet layouts and zero receiver commands. Child
+87 tests/lint/structure checks and parent `make check` (14 tests) pass. No actual
+audio/RF, physical-browser, rollback or boot acceptance was performed.
+
+Protected `.before-marine-pages` selectors and online SQLite backup retain the
+`recording-20261212` rollback. This is API-only rollback under the resolver lock;
+preserve radio/device signature and timers. See
+[child evidence](../PROJECTS/SD-RADIO-AIS/docs/testing/2026-12-12-marine-pages-deployment.md)
+and [host record](operations/sdr-receiver-status.md#marine-pages--2026-12-12).
+Current registry, scope and root documents now distinguish deployed previews
+from deferred radio operation. Paused navigation work remains paused.
+
 ## SDR NAVTEX and Weather Fax scope extension — 2026-12-12
 
 The owner added NAVTEX maritime text and Weather Fax (HF) chart reception as

@@ -1,8 +1,8 @@
 # Roadmap and open decisions
 
 **SDR scope extension, 2026-12-12:** NAVTEX and Weather Fax (HF) are child pages
-12–13, with temporary inbox/gallery pages built in source and radio configuration
-deferred. Not deployed; BOATPI5 still runs `recording-20261212` with eleven pages.
+12–13, with temporary inbox/gallery pages deployed and radio configuration
+deferred. BOATPI5 runs `marine-pages-20261212`, API 0.10.1/radio 0.10.0, thirteen pages.
 Later work: verify MF/HF sampling/antennas and stations, choose decoders, test text
 and chart replay, then perform owner-selected RF acceptance. Parent integration
 is unchanged; no alarms, navigation feeds or chart exports are enabled. See the

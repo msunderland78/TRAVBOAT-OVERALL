@@ -131,7 +131,7 @@ Blog **V3** is USB-attached directly to BOATPI5. The target is a receive-only,
 interactive website on HTTPS **9443** with tuning/scanning, browser audio and
 possible decoded-data exports, following its supplied `Website-Pictures`.
 The [website foundation](PROJECTS/SD-RADIO-AIS/README.md) now runs as NGINX and
-Python API containers with all eleven pages, local login, presets/preferences
+Python API containers with all thirteen pages, local login, presets/preferences
 and synthetic audio. A third receiver container now supplies Home with actual
 USB/tuner/gain/clock status, driver versions and service health. Host health is
 also displayed. After approving Home, the owner selected Marine VHF. Live NFM
@@ -149,14 +149,16 @@ Display controls include zoom/color/Pause/Clear. DNR/noise blanking are not
 implemented. See
 [Aircraft evidence](PROJECTS/SD-RADIO-AIS/docs/testing/2026-12-06-aircraft.md).
 The owner confirms clear continuous WX5 weather speech and working aviation
-reception (2026-12-06). **Current SDR release: `recording-20261212`,
-API/radio 0.10.0, deployed 2026-12-12 (adds explicit channel recordings on
-Aircraft Voice to `voice-upgrade-20261209`, 0.9.0, of 2026-12-09).** After a Claude review of the receiver
+reception (2026-12-06). **Current SDR release: `marine-pages-20261212`,
+API 0.10.1/radio 0.10.0, deployed 2026-12-12. It adds NAVTEX/fax page previews
+and retains Aircraft Voice recording controls from `recording-20261212`.**
+After a Claude review of the receiver
 design, the owner selected four upgrade items; three are deployed: a converter
 headroom readout with a bounded gain measurement, a replaced squelch detector
-and an FM de-emphasis setting that is off by default. None of it has been
-measured on a real signal or heard yet; those checks are owed with the owner
-present, and AM audio work waits for an owner decision about recordings. The
+and an FM de-emphasis setting that is off by default. The owner reports that
+gain/squelch helped a little and de-emphasis worked well on weather; controlled
+signal/resource measurements remain owed. AM audio work waits for real recordings
+and the owner's choice after offline comparison. The
 owner reports a Flamingo+ FM v2 filter and ferrite chokes fitted; their effect
 is not yet measured. See the
 [child deployment record](PROJECTS/SD-RADIO-AIS/docs/testing/2026-12-09-deployment.md).
@@ -177,12 +179,13 @@ ADS-B mapping relative to boat GPS, receive-only backup AIS, satellite imagery,
 NAVTEX text and HF Weather Fax charts.
 
 **Added to scope on 2026-12-12:** NAVTEX (`/navtex`) and Weather Fax (HF)
-(`/weather-fax`) bring the child's source website to thirteen pages. Temporary
-inbox/chart-gallery pages are built with reception and decoding disabled, and are
-not deployed. Radio configuration, MF/HF antenna/sampling validation and decoder
+(`/weather-fax`) bring the deployed website to thirteen pages. Temporary
+inbox/chart-gallery pages are deployed with reception and decoding disabled.
+Radio configuration, MF/HF antenna/sampling validation and decoder
 selection follow later. NAVTEX carries maritime text; HF fax carries charts and
 is separate from weather voice and direct satellite reception. The existing
-`recording-20261212` deployment, parent services and navigation remain unchanged.
+radio, gateway, parent services and navigation remain unchanged; only API was
+replaced. See the [deployment record](PROJECTS/SD-RADIO-AIS/docs/testing/2026-12-12-marine-pages-deployment.md).
 See [research](PROJECTS/SD-RADIO-AIS/docs/research/navtex-and-weather-fax.md) and
 [validation](PROJECTS/SD-RADIO-AIS/docs/testing/2026-12-12-marine-bulletins.md).
 

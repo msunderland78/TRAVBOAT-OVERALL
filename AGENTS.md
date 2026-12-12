@@ -46,16 +46,14 @@ were restored; credentials and raw evidence remain private.
 
 ## SDR current state — 2026-12-12
 
-BOATPI5 runs child release **`recording-20261212`, API/radio 0.10.0**, deployed
-2026-12-12 with the owner's approval. It adds explicit channel recordings on
-Aircraft Voice to `voice-upgrade-20261209` (0.9.0, deployed 2026-12-09), which
-is retained for rollback through the protected `.before-recording` selectors;
-`calibration-20261206` (0.6.0) remains behind `.before-voice-upgrade`. In both
-deployments:
-Only the child's API and radio containers were recreated; the gateway, both
-navigation containers and every parent-owned unit, rule, binding and certificate
-are unchanged. See [receiver host operations](docs/operations/sdr-receiver-status.md#voice-upgrade--2026-12-09)
-and the [child deployment record](PROJECTS/SD-RADIO-AIS/docs/testing/2026-12-09-deployment.md).
+BOATPI5 runs child release **`marine-pages-20261212`, API 0.10.1/radio 0.10.0**,
+deployed 2026-12-12 at the owner’s request. Thirteen pages include disabled NAVTEX
+and HF fax placeholders. Only API was recreated; radio/gateway/navigation IDs,
+parent units/rules/bindings/certificates are unchanged. The receiver stayed idle.
+Rollback to `recording-20261212` uses protected `.before-marine-pages` selectors;
+older voice-upgrade/calibration releases and selectors remain. See
+[host operations](docs/operations/sdr-receiver-status.md#marine-pages--2026-12-12) and
+[child evidence](PROJECTS/SD-RADIO-AIS/docs/testing/2026-12-12-marine-pages-deployment.md).
 
 At the owner's request Claude reviewed the SDR project and receiver design and
 proposed a seven-item upgrade plan (child `CLAUDE REVIEW/`). The owner selected
@@ -86,14 +84,14 @@ aviation success of 2026-12-06 predates the filter.
 ## SDR scope extension — 2026-12-12
 
 The owner added **NAVTEX** maritime text and **Weather Fax (HF)** chart reception
-as separate pages 12–13. Source now has thirteen destinations; the two new pages
-are disabled placeholders, not deployed. Actual radio configuration/decoder work
+as separate pages 12–13. All thirteen destinations are deployed; the two new pages
+are disabled placeholders. Actual radio configuration/decoder work
 is explicitly deferred. The child owns research, UI, MF/HF sampling/decoding and
 bounded bulletin/chart storage. See the [child scope](PROJECTS/SD-RADIO-AIS/docs/requirements.md)
 and [format research](PROJECTS/SD-RADIO-AIS/docs/research/navtex-and-weather-fax.md).
 No new parent service, port, feed, alarm or export is enabled. Preserve one-receiver
-arbitration and the current eleven-page deployed release; do not start RF or deploy
-just to show these new pages without the owner's deployment request.
+arbitration. The owner requested the website deployment; further RF/configuration
+work remains deferred until selected.
 
 ## SDR voice listening checkpoint — 2026-12-06 (historical)
 

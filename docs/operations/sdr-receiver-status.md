@@ -4,8 +4,8 @@ Installed 2026-12-06 under [ADR 0011](../decisions/0011-sdr-receiver-device-owne
 The website's private HTTPS/login/storage policy remains in the
 [foundation record](sdr-private-foundation.md). The child owns the
 [current release and rollback record](../../PROJECTS/SD-RADIO-AIS/docs/operations/README.md#current-release-and-rollback).
-The selected release is `recording-20261212`; see the
-[latest section](#recording--2026-12-12).
+The selected release is `marine-pages-20261212` (API 0.10.1/radio 0.10.0); see the
+[latest section](#marine-pages--2026-12-12).
 
 ## Current files and services
 
@@ -245,3 +245,32 @@ restarted about two hours earlier (14:33 EST) without a host reboot, and
 `sdr.service` had recreated the gateway then. `navigation-smb.service` remains
 failed. See the
 [child deployment record](../../PROJECTS/SD-RADIO-AIS/docs/testing/2026-12-12-deployment.md).
+
+## Marine pages — 2026-12-12
+
+Owner-requested child release `marine-pages-20261212` deploys API 0.10.1 from
+`90e7100`, with the existing radio 0.10.0 image/container. Thirteen pages now include
+NAVTEX and HF Weather Fax previews; RF/decoder setup is deferred. No new service,
+port, feed, alarm, device rule or certificate was added.
+
+The API image was built natively on ARM64 and tested without network/USB. An online
+SQLite backup and `.before-marine-pages` copies of both protected selectors were
+retained. Candidate Compose configuration passed. Under the existing
+`/run/lock/travboat-sdr-receiver.lock`, the release/API selectors changed and only
+API was recreated. The radio selector and `receiver-device.signature` were kept;
+the resolver timer remained active. The lock temporarily excludes resolver runs.
+
+All five containers are healthy. Radio, gateway and both navigation container IDs,
+start times, image IDs and restart counts are unchanged. Parent bindings/access,
+device selector and certificate/key hashes are unchanged. Receiver stayed idle with
+the same boot ID/revision; no receiver command was sent. Saved users, presets and
+preferences survived unchanged. Verified HTTPS reports API 0.10.1. All thirteen
+routes passed Chromium/Firefox/WebKit checks with zero receiver commands. The
+pre-existing failed `navigation-smb.service` was left untouched.
+
+Immediate rollback, not exercised: with receiver idle and the resolver lock held,
+restore both `.before-marine-pages` selectors (0600) and recreate only API using
+`recording-20261212` Compose files. Keep radio, signature and timers intact. The
+child [deployment record](../../PROJECTS/SD-RADIO-AIS/docs/testing/2026-12-12-marine-pages-deployment.md)
+records exact images, backup, Compose inputs, checks and limitations. No reboot,
+RF/audio or physical-browser acceptance was attempted.

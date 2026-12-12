@@ -179,7 +179,7 @@ application entry is HTTPS **9443**, with interactive tuning/scanning and audio
 to the browser device's speakers. Supplied `Website-Pictures` define the visual
 and interaction target; their V4/example-system labels do not identify this
 hardware. Possible AIS and other decoded-data sharing remains future work.
-The website foundation is now deployed: NGINX/Python Compose services, eleven
+The website foundation is now deployed: NGINX/Python Compose services, thirteen
 responsive page shells, local login, presets/preferences and synthetic browser
 audio. A third receiver container now supplies actual Home identity/readiness,
 including tuner/gains/clocks/versions. Home also displays host health and marks
@@ -203,10 +203,12 @@ the receiver design (child `CLAUDE REVIEW/`), the owner selected upgrade items
 1–4, and release `voice-upgrade-20261209` (API/radio 0.9.0) was deployed with
 items 1, 2 and 4: converter headroom readout and gain measurement, a replaced
 squelch detector and an Off-by-default FM de-emphasis setting. They are tested
-offline and checked idle on BOATPI5 but not yet measured on a real signal or
-heard; see the
+offline and checked idle on BOATPI5. The owner subsequently reported some
+gain/squelch improvement and good weather de-emphasis; controlled measurements
+remain owed. See the
 [deployment record](../PROJECTS/SD-RADIO-AIS/docs/testing/2026-12-09-deployment.md).
-AM audio work (item 3) waits for an owner decision on recordings. Broader
+Aircraft Voice recording controls were deployed on 2026-12-12; no recordings
+exist yet. AM audio work (item 3) waits for real recordings and offline comparison. Broader
 coverage/browser gates, 8.33 kHz channel mapping and ADS-B remain open.
 The [implementation plan](../PROJECTS/SD-RADIO-AIS/docs/implementation-plan.md)
 allows independently selected sections; unfinished pages keep honest disabled
@@ -242,7 +244,8 @@ selected. Satellite work means RF capture, decoding and weather-image display.
 NAVTEX adds a text inbox with station/subject/serial, raw text, age, duplicate and
 partial-message handling. Weather Fax adds HF capture/decode, gallery/view/correction,
 replay and source/chart-time provenance. Both use bounded storage and the same
-exclusive receiver; their source placeholders are not yet deployed. Radio setup,
+exclusive receiver; their disabled placeholders are deployed in
+`marine-pages-20261212`. Radio setup,
 regional station packs, decoder choice and actual reception are deferred. See the
 [format research](../PROJECTS/SD-RADIO-AIS/docs/research/navtex-and-weather-fax.md).
 The child separates observed controls from proposed behavior and acceptance work;

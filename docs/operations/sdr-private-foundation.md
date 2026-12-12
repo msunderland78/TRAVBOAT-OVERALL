@@ -2,7 +2,7 @@
 
 Installed 2026-12-06 under [ADR 0010](../decisions/0010-sdr-private-foundation.md).
 This records the original foundation. The selected source has since moved on
-(currently `/srv/travboat-sdr/releases/voice-upgrade-20261209`; see receiver
+(currently `/srv/travboat-sdr/releases/marine-pages-20261212`; see receiver
 operations); the later
 [receiver operations](sdr-receiver-status.md) supersede the no-receiver/default-DVB
 statements below. HTTPS, login, database and inbound policy are unchanged.

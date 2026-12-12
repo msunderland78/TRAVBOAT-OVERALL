@@ -41,8 +41,8 @@ interface and failure behavior still need specification.
 
 The 2026-12-12 scope extension adds NAVTEX text and HF Weather Fax charts to the
 SDR application. It reuses the existing website and exclusive receiver boundary;
-no architecture/service change is selected. Disabled source placeholders bring
-the shell to thirteen pages, while the deployed release still has eleven. Future
+no architecture/service change is selected. Disabled placeholders bring the deployed
+shell to thirteen pages in `marine-pages-20261212`; only API was replaced. Future
 MF/HF decoder and storage work belongs to the child, with cross-project consumers
 separately agreed in [integration](integration.md).
 

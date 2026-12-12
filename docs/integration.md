@@ -36,7 +36,7 @@ before enabling physical outputs; circuit assignments remain open.
 
 The SDR child now includes NAVTEX text and HF radiofacsimile charts in its scope.
 It owns future acquisition/decoding, raw evidence, bulletin/image provenance and
-bounded storage. The two new pages are disabled placeholders in source, not deployed;
+bounded storage. The two new pages are deployed placeholders with disabled controls;
 radio configuration is deferred. Local viewing and future offline replay remain
 within the child; no parent endpoint or service is required for these pages.
 NAVTEX messages do not automatically become shared alarms, and fax charts are not
