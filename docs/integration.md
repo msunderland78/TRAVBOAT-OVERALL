@@ -32,6 +32,18 @@ outputs, define one command owner per circuit and the interface between the two
 projects. Record startup, watchdog, communications-loss, and feedback behavior
 before enabling physical outputs; circuit assignments remain open.
 
+## NAVTEX and HF Weather Fax ownership
+
+The SDR child now includes NAVTEX text and HF radiofacsimile charts in its scope.
+It owns future acquisition/decoding, raw evidence, bulletin/image provenance and
+bounded storage. The two new pages are disabled placeholders in source, not deployed;
+radio configuration is deferred. Local viewing and future offline replay remain
+within the child; no parent endpoint or service is required for these pages.
+NAVTEX messages do not automatically become shared alarms, and fax charts are not
+sent to navigation by default. Any future consumer must agree transport, source,
+issue/valid/reception time, freshness and duplicate policy in a separate task.
+One V3 remains shared with VHF/AIS; opening either page must not retune it.
+
 ## Signal K responsibilities
 
 Signal K integration is shared work across `NMEA2000-ESP32` and

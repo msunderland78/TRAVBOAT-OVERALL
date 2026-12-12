@@ -1,5 +1,32 @@
 # Session handoff
 
+## SDR NAVTEX and Weather Fax scope extension — 2026-12-12
+
+The owner added NAVTEX maritime text and Weather Fax (HF) chart reception as
+separate SDR pages 12–13, requesting documentation and temporary pages now and
+radio configuration later. Child source commit:
+`e79507cc1e8e20bffa4c2bb35f51f805c3221c77`. The child source has disabled
+inbox/gallery placeholders,
+navigation/Home cards and start-page preferences; no decoder or RF configuration.
+Its README/AGENTS, requirements, guides, research, plans and roadmap are aligned.
+See the [child handoff](../PROJECTS/SD-RADIO-AIS/docs/handoff.md) and
+[validation](../PROJECTS/SD-RADIO-AIS/docs/testing/2026-12-12-marine-bulletins.md).
+
+Parent README/AGENTS, `config/projects.json`, project scopes, roadmap and
+architecture/integration notes now record the thirteen-page source scope. Shared
+host/portal/service ownership is unchanged. Future bulletins/charts stay child-owned;
+no new feeds, alarms or navigation exports are enabled by this work.
+
+Child checks: 87 API/unit tests and thirteen-route Chromium/Firefox/WebKit checks
+pass offline, including disabled commands, direct/keyboard/history navigation,
+phone/tablet layouts and blocked external assets. Child `make check` and parent
+`make check` (14 tests) pass; whitespace checks pass in both repositories.
+**Not deployed:** BOATPI5 was not contacted and remains on the eleven-page
+`recording-20261212` release, API/radio 0.10.0. No receiver, host, service/timer or
+paused navigation change. Next: an owner-requested page deployment, then separately
+selected MF/HF sampling/antenna, station/decoder and real reception work.
+
+
 ## SDR recording release deployed — 2026-12-12
 
 **BOATPI5 now runs child release `recording-20261212`, API/radio 0.10.0**,

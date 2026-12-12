@@ -49,6 +49,9 @@
     {
       "id": "radio",
       "name": "Software-defined radio and AIS",
+      "website_scope_pages": 13,
+      "source_placeholder_modules": ["navtex", "weather-fax"],
+      "deferred_radio_features": ["NAVTEX maritime text", "HF Weather Fax charts"],
       "path": "PROJECTS/SD-RADIO-AIS",
       "repository_url": "https://gitea.sundesign.local:3500/sundema/TRAVBOAT-SDR.git",
       "planned_runtime_host": "BOATPI5",

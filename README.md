@@ -92,7 +92,7 @@ and marine-data services needed by that plan.
 | NMEA 2000 and ESP32 | `NMEA2000-ESP32` | Acquire CAN/NMEA 2000 data through ESP32/adapters, integrate ingestion and data mapping with Signal K, and supply alarms and separately governed relay actions. |
 | Navigation | `OpenCPN-qtVlm` | Deploy and evaluate OpenCPN and qtVlm on BOATPI5, chart availability, incoming boat data, and navigation presentation in the portal. |
 | Raymarine radar | `RAYMARINE-RADAR` | Integrate Quantum Ethernet multicast through an 802.1Q VLAN interface, starting with Exodus Radar's browser interface and Signal K boat-data integration. |
-| Software-defined radio | `SD-RADIO-AIS` | VHF, AIS, NOAA weather, aviation voice, FM/AM, amateur radio, weather satellites, diagnostic spectrum scanning, and Digital Yacht AIS hardware integration. |
+| Software-defined radio | `SD-RADIO-AIS` | VHF, AIS, NOAA weather, aviation voice, FM/AM, amateur radio, weather satellites, NAVTEX text, HF weather fax charts, diagnostic spectrum scanning, and Digital Yacht AIS hardware integration. |
 | Victron and Node-RED | `VICTRON-NODE-RED` | Node-RED running on the Victron Cerbo GX MK3, electrical telemetry, and explicit control policies for 12, 24, and 48 V DC circuits and 120/240 V AC circuits. |
 
 The navigation software is spelled **qtVlm**, with a lowercase `l` (ell) after
@@ -171,9 +171,20 @@ direct self-signed leaf/browser bypass, expiring 2029-01-02 UTC; the owner's
 existing internal CA follows later. The owner requests the BOATPI5 username/sudo
 password for the independent SDR app login. Parent [ADR 0010](docs/decisions/0010-sdr-private-foundation.md)
 records private binding, host startup and credential/TLS boundaries.
-The [eleven-page website guide](PROJECTS/SD-RADIO-AIS/docs/website-guide.md)
+The [thirteen-page website guide](PROJECTS/SD-RADIO-AIS/docs/website-guide.md)
 prioritizes marine VHF/weather and details HF, unknown-device investigation,
-ADS-B mapping relative to boat GPS, receive-only backup AIS and satellite imagery.
+ADS-B mapping relative to boat GPS, receive-only backup AIS, satellite imagery,
+NAVTEX text and HF Weather Fax charts.
+
+**Added to scope on 2026-12-12:** NAVTEX (`/navtex`) and Weather Fax (HF)
+(`/weather-fax`) bring the child's source website to thirteen pages. Temporary
+inbox/chart-gallery pages are built with reception and decoding disabled, and are
+not deployed. Radio configuration, MF/HF antenna/sampling validation and decoder
+selection follow later. NAVTEX carries maritime text; HF fax carries charts and
+is separate from weather voice and direct satellite reception. The existing
+`recording-20261212` deployment, parent services and navigation remain unchanged.
+See [research](PROJECTS/SD-RADIO-AIS/docs/research/navtex-and-weather-fax.md) and
+[validation](PROJECTS/SD-RADIO-AIS/docs/testing/2026-12-12-marine-bulletins.md).
 
 ## Repository boundaries
 

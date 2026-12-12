@@ -229,8 +229,9 @@ recovered SDR and navigation services. No GPS/AIS feed is enabled.
 
 The owner's detailed page clarification is captured in the child's
 [website feature guide](../PROJECTS/SD-RADIO-AIS/docs/website-guide.md), based on
-all 12 supplied images and covering all eleven pages, including AM and ADS-B
-without dedicated pictures. Marine VHF and marine weather are first priorities.
+all 12 supplied images and covering all thirteen pages. AM/ADS-B have no
+dedicated pictures; NAVTEX and HF Weather Fax were added without pictures on
+2026-12-12. Marine VHF and marine weather are first priorities.
 HAM is explicitly **HF**, despite the screenshot's VHF/UHF layout. Sensor Sniffer
 must find/investigate unknown radios and support capture/replay/decoder
 troubleshooting, not merely list known sensors. ADS-B mapping consumes the boat's
@@ -238,6 +239,12 @@ received GPS position, with source/transport/freshness still to be defined.
 SDR AIS is receive-only backup to the dedicated marine AIS transceiver, with
 possible delivery to displays/websites on BOATPI5; automatic failover is not
 selected. Satellite work means RF capture, decoding and weather-image display.
+NAVTEX adds a text inbox with station/subject/serial, raw text, age, duplicate and
+partial-message handling. Weather Fax adds HF capture/decode, gallery/view/correction,
+replay and source/chart-time provenance. Both use bounded storage and the same
+exclusive receiver; their source placeholders are not yet deployed. Radio setup,
+regional station packs, decoder choice and actual reception are deferred. See the
+[format research](../PROJECTS/SD-RADIO-AIS/docs/research/navtex-and-weather-fax.md).
 The child separates observed controls from proposed behavior and acceptance work;
 this guide review performed no host changes, RF tests or feed enablement.
 
@@ -265,8 +272,8 @@ the transponder's other interfaces, or an SDR decoder.
 Inventory receivers, frequency ranges, antennas, filters, gain control, USB
 bandwidth, and decoder support. Requested modes include marine VHF, AIS, NOAA
 weather, aviation voice, AM/FM broadcast, amateur radio, weather satellite
-reception, and diagnostic scans. SDR receiver and demodulator coverage are not yet
-established; do not promise every mode on one receiver at once.
+reception, NAVTEX text, HF Weather Fax and diagnostic scans. SDR receiver and
+demodulator coverage are not yet established; do not promise every mode on one receiver at once.
 
 Define SDR receiver scheduling and priority, particularly whether scanning can
 interrupt an SDR-based AIS feed. Keep dedicated AIS hardware integration distinct

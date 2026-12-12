@@ -83,6 +83,18 @@ The owner reports a **Flamingo+ FM v2** broadcast-FM filter fitted and ferrite
 chokes on several cables (owner reports, 2026-12-09, not measurements). The
 aviation success of 2026-12-06 predates the filter.
 
+## SDR scope extension — 2026-12-12
+
+The owner added **NAVTEX** maritime text and **Weather Fax (HF)** chart reception
+as separate pages 12–13. Source now has thirteen destinations; the two new pages
+are disabled placeholders, not deployed. Actual radio configuration/decoder work
+is explicitly deferred. The child owns research, UI, MF/HF sampling/decoding and
+bounded bulletin/chart storage. See the [child scope](PROJECTS/SD-RADIO-AIS/docs/requirements.md)
+and [format research](PROJECTS/SD-RADIO-AIS/docs/research/navtex-and-weather-fax.md).
+No new parent service, port, feed, alarm or export is enabled. Preserve one-receiver
+arbitration and the current eleven-page deployed release; do not start RF or deploy
+just to show these new pages without the owner's deployment request.
+
 ## SDR voice listening checkpoint — 2026-12-06 (historical)
 
 **Owner stopping point:** aviation reception was confirmed working by the owner
@@ -260,12 +272,13 @@ requirements, not evidence of installed or tested hardware/software.
   tuning/scanning and browser audio; their V4 label is only reference content.
   Possible AIS/other exports remain future work. Read the child's handoff before
   receiver work; initialization made no host changes or hardware validation.
-  Its `docs/website-guide.md` now covers all eleven pages: prioritize marine VHF
+  Its `docs/website-guide.md` now covers all thirteen pages: prioritize marine VHF
   and marine weather, preserve actual HAM HF and unknown-device investigation,
   consume future boat GPS for ADS-B mapping, and treat SDR AIS as receive-only
   backup to the dedicated transceiver. Satellite scope includes RF capture,
-  decoding and image display. GPS source/transport and exports remain unconfigured.
-  The child now has an implementation plan: build all eleven page shells first,
+  decoding and image display; NAVTEX adds text bulletins and HF Weather Fax adds
+  radio charts. GPS source/transport and exports remain unconfigured.
+  The child has an implementation plan: retain all thirteen page shells,
   then owner-selected modules independently while accepted features stay usable.
   NGINX/Python API and the NFM receiver container now run; optional jobs
   remain planned. The owner confirms the dongle is unused and authorizes its SDR setup/testing,

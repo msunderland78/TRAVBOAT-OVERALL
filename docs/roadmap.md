@@ -1,5 +1,13 @@
 # Roadmap and open decisions
 
+**SDR scope extension, 2026-12-12:** NAVTEX and Weather Fax (HF) are child pages
+12–13, with temporary inbox/gallery pages built in source and radio configuration
+deferred. Not deployed; BOATPI5 still runs `recording-20261212` with eleven pages.
+Later work: verify MF/HF sampling/antennas and stations, choose decoders, test text
+and chart replay, then perform owner-selected RF acceptance. Parent integration
+is unchanged; no alarms, navigation feeds or chart exports are enabled. See the
+[child roadmap](../PROJECTS/SD-RADIO-AIS/docs/roadmap.md).
+
 Navigation reached an owner-requested stopping point on 2026-12-05. OpenCPN's
 working bench remains available, development/testing is paused, and qtVlm stays
 on hold until the owner selects the next task. The
@@ -105,10 +113,10 @@ has bounded acquisition/audio, channel scanning and task handover. Validate
 received voice and refine VHF before the next owner-selected module; weather
 remains a priority. Physical hotplug/boot, antenna/coverage, sustained load and
 other RF modes remain open. The child's
-[website guide](../PROJECTS/SD-RADIO-AIS/docs/website-guide.md) records all eleven
+[website guide](../PROJECTS/SD-RADIO-AIS/docs/website-guide.md) records all thirteen
 pages, including HAM HF, unknown-signal investigation, ADS-B with boat GPS,
-receive-only AIS backup and satellite image capture/decoding. Boat-position
-source/transport, offline maps and stale-data behavior need integration work.
+receive-only AIS backup, satellite image capture/decoding, NAVTEX text and HF fax
+charts. Boat-position source/transport, offline maps and stale-data behavior need integration work.
 Digital Yacht interfaces and a data path to shared consumers are
 separate later work, including duplicate-source and freshness handling.
 
