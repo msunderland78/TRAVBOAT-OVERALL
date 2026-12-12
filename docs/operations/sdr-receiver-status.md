@@ -4,8 +4,8 @@ Installed 2026-12-06 under [ADR 0011](../decisions/0011-sdr-receiver-device-owne
 The website's private HTTPS/login/storage policy remains in the
 [foundation record](sdr-private-foundation.md). The child owns the
 [current release and rollback record](../../PROJECTS/SD-RADIO-AIS/docs/operations/README.md#current-release-and-rollback).
-The selected release is `voice-upgrade-20261209`; see the
-[latest section](#voice-upgrade--2026-12-09).
+The selected release is `recording-20261212`; see the
+[latest section](#recording--2026-12-12).
 
 ## Current files and services
 
@@ -215,3 +215,33 @@ runs Compose from the new release directory and is expected to recreate the
 gateway once, as earlier release changes did. See the
 [child deployment record](../../PROJECTS/SD-RADIO-AIS/docs/testing/2026-12-09-deployment.md)
 for the checks, the DSP cost measured on the device and the limits.
+
+## Recording — 2026-12-12
+
+Child release `recording-20261212`, API/radio 0.10.0, was deployed by Claude
+with the owner's approval. It adds explicit, bounded channel recordings on
+Aircraft Voice. No parent-owned file changed: the resolver, its units, the udev
+rule, bindings, certificate, IPC directory and access policy are as before.
+
+The procedure was the same as for the voice upgrade: release directory from the
+pushed child commit, native image builds, online database backup, resolver timer
+stopped, live selectors copied to `runtime.env.before-recording` and
+`service.env.before-recording`, new selection validated and installed mode 0600,
+API recreated alone, radio recreated by removing only
+`receiver-device.signature` and running the resolver service, timer started.
+
+Result: API and radio healthy on the new images; receiver open and idle; resolver
+ready; the gateway and both navigation containers kept their container IDs. No
+receiver command was sent.
+
+New in the parent's view: when the owner first records, the radio container
+creates `/var/lib/travboat-sdr/radio-state/recordings/` (UID 10002) and may fill
+it to 512 MB. It refuses to record if that would leave under 1 GB free. These
+files are private signal data; do not publish or back them up off the host
+without the owner asking.
+
+Observed before the switch and not investigated: all containers had been
+restarted about two hours earlier (14:33 EST) without a host reboot, and
+`sdr.service` had recreated the gateway then. `navigation-smb.service` remains
+failed. See the
+[child deployment record](../../PROJECTS/SD-RADIO-AIS/docs/testing/2026-12-12-deployment.md).

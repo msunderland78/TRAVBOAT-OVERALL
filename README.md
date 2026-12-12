@@ -149,8 +149,9 @@ Display controls include zoom/color/Pause/Clear. DNR/noise blanking are not
 implemented. See
 [Aircraft evidence](PROJECTS/SD-RADIO-AIS/docs/testing/2026-12-06-aircraft.md).
 The owner confirms clear continuous WX5 weather speech and working aviation
-reception (2026-12-06). **Current SDR release: `voice-upgrade-20261209`,
-API/radio 0.9.0, deployed 2026-12-09.** After a Claude review of the receiver
+reception (2026-12-06). **Current SDR release: `recording-20261212`,
+API/radio 0.10.0, deployed 2026-12-12 (adds explicit channel recordings on
+Aircraft Voice to `voice-upgrade-20261209`, 0.9.0, of 2026-12-09).** After a Claude review of the receiver
 design, the owner selected four upgrade items; three are deployed: a converter
 headroom readout with a bounded gain measurement, a replaced squelch detector
 and an FM de-emphasis setting that is off by default. None of it has been

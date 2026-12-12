@@ -1,5 +1,21 @@
 # Session handoff
 
+## SDR recording release deployed — 2026-12-12
+
+**BOATPI5 now runs child release `recording-20261212`, API/radio 0.10.0**,
+deployed with the owner's approval. Only the child's API and radio containers
+were recreated; the gateway and both navigation containers kept their IDs, and
+no parent-owned unit, rule, binding or certificate changed. The receiver was
+idle before and after; nothing has been recorded. Rollback is through the
+`.before-recording` selectors. See
+[receiver host operations](operations/sdr-receiver-status.md#recording--2026-12-12).
+
+Observed and not investigated: every container had been restarted at about
+14:33 EST the same day without a host reboot. `navigation-smb.service` is still
+failed (`start-limit-hit` since 2026-12-09) and was not touched.
+
+The section below was written earlier the same day, before deployment.
+
 ## SDR item 3 started in child source — 2026-12-12
 
 No host change; BOATPI5 was not contacted and still runs child release

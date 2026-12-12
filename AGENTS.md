@@ -44,11 +44,14 @@ automatic failover or assume
 plugging Ethernet in switches management back. Temporary controller changes
 were restored; credentials and raw evidence remain private.
 
-## SDR current state — 2026-12-09
+## SDR current state — 2026-12-12
 
-BOATPI5 runs child release **`voice-upgrade-20261209`, API/radio 0.9.0**,
-deployed 2026-12-09 with the owner's approval. `calibration-20261206` (0.6.0) is
-retained for rollback through the protected `.before-voice-upgrade` selectors.
+BOATPI5 runs child release **`recording-20261212`, API/radio 0.10.0**, deployed
+2026-12-12 with the owner's approval. It adds explicit channel recordings on
+Aircraft Voice to `voice-upgrade-20261209` (0.9.0, deployed 2026-12-09), which
+is retained for rollback through the protected `.before-recording` selectors;
+`calibration-20261206` (0.6.0) remains behind `.before-voice-upgrade`. In both
+deployments:
 Only the child's API and radio containers were recreated; the gateway, both
 navigation containers and every parent-owned unit, rule, binding and certificate
 are unchanged. See [receiver host operations](docs/operations/sdr-receiver-status.md#voice-upgrade--2026-12-09)
@@ -65,10 +68,12 @@ used this release on the air. The readout, gain measurement and squelch "helped
 a little"; two gain measurements on DCA ATIS suggested 28.0 and then 29.7 dB;
 de-emphasis "worked great" on weather channels and remains Off by default. The
 owner approved recordings and started item 3 (AM audio). Its first step, an
-explicit Record control on Aircraft Voice, is in the child's source as API/radio
-0.10.0 and **not deployed**; BOATPI5 is unchanged and was not contacted. It
-stores bounded recordings under the existing radio state directory and needs no
-parent-owned change. See the child's `docs/operations/recording.md`.
+explicit Record control on Aircraft Voice, was deployed the same day as
+`recording-20261212`. The receiver was idle before and after; nothing has been
+recorded yet. It stores bounded recordings (at most 512 MB) under the existing
+radio state directory and needed no parent-owned change. See the child's
+`docs/operations/recording.md` and
+[deployment record](PROJECTS/SD-RADIO-AIS/docs/testing/2026-12-12-deployment.md).
 
 The FM-filter comparison and on-device CPU/timing observations are still owed.
 Do not start reception, measurements, scans, `rtl_test`, soaks, deployments or
