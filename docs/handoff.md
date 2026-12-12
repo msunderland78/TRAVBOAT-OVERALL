@@ -1,5 +1,17 @@
 # Session handoff
 
+## SDR item 3 started in child source — 2026-12-12
+
+No host change; BOATPI5 was not contacted and still runs child release
+`voice-upgrade-20261209`, API/radio 0.9.0. The owner reports having used it on
+the air (gain measured at 28.0 then 29.7 dB on DCA ATIS; de-emphasis works well
+on weather) and approved recordings for upgrade item 3. The child's source is
+now 0.10.0 with an explicit, bounded Record control on Aircraft Voice, not
+deployed. When deployed it writes under the existing radio state directory
+(`recordings/`, at most 512 MB) and needs no parent unit, rule, mount or
+certificate change. See the [child handoff](../PROJECTS/SD-RADIO-AIS/docs/handoff.md).
+The `navigation-smb.service` failure noted below was not re-checked.
+
 ## SDR voice upgrade deployed — 2026-12-09
 
 At the owner's request Claude reviewed the SDR project and receiver design,

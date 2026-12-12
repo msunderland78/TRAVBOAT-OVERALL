@@ -58,14 +58,21 @@ At the owner's request Claude reviewed the SDR project and receiver design and
 proposed a seven-item upgrade plan (child `CLAUDE REVIEW/`). The owner selected
 items 1–4, one at a time; items 5–7 are to be discussed first. Deployed: a
 converter headroom readout with a bounded gain measurement, a replaced squelch
-detector, and FM de-emphasis as an Off-by-default setting. Item 3 (AM audio)
-waits for the owner's decision about recording weak transmissions.
+detector, and FM de-emphasis as an Off-by-default setting.
 
-**Nothing on this release has been measured on a real signal or heard.** The
-receiver was left idle. A gain measurement on ATIS and a weather channel,
-listening at squelch 3 and 6, the de-emphasis A/B and the FM-filter comparison
-are owed with the owner present. Do not start reception, measurements, scans,
-`rtl_test`, soaks, deployments or reboots without the owner asking.
+**Update 2026-12-12 (owner reports, not agent measurements):** the owner has
+used this release on the air. The readout, gain measurement and squelch "helped
+a little"; two gain measurements on DCA ATIS suggested 28.0 and then 29.7 dB;
+de-emphasis "worked great" on weather channels and remains Off by default. The
+owner approved recordings and started item 3 (AM audio). Its first step, an
+explicit Record control on Aircraft Voice, is in the child's source as API/radio
+0.10.0 and **not deployed**; BOATPI5 is unchanged and was not contacted. It
+stores bounded recordings under the existing radio state directory and needs no
+parent-owned change. See the child's `docs/operations/recording.md`.
+
+The FM-filter comparison and on-device CPU/timing observations are still owed.
+Do not start reception, measurements, scans, `rtl_test`, soaks, deployments or
+reboots without the owner asking.
 
 The owner reports a **Flamingo+ FM v2** broadcast-FM filter fitted and ferrite
 chokes on several cables (owner reports, 2026-12-09, not measurements). The
